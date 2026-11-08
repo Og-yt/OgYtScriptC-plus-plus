@@ -8,10 +8,10 @@
 
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
-#include "../WindowsAPIs/PCGUIDtoGUID.hpp"
+#include "../PCGUIDtoGUID.hpp"
 
 inline bool handle_wlan_get_available_net_work_list_sub_func(LINE line_num, MESSAGE result_text, BUFFER buffer)
 {

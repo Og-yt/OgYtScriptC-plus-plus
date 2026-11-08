@@ -8,8 +8,8 @@
 #include <sstream>
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 inline bool handle_wlan_extract_psd_ie_data_list_sub_func(STRFORMAT strFormat, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {

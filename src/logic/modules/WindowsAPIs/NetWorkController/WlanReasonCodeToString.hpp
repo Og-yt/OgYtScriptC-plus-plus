@@ -6,8 +6,8 @@
 
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 inline bool handle_wlan_reason_code_to_string_def(DWORD reasonCode, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {

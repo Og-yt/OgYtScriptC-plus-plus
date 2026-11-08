@@ -6,10 +6,10 @@
 
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
-#include "../WindowsAPIs/PCGUIDtoGUID.hpp"
+#include "../PCGUIDtoGUID.hpp"
 
 #pragma comment(lib, "wlanapi.lib")
 #pragma comment(lib, "ole32.lib")

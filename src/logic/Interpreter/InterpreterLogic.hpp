@@ -2,10 +2,8 @@
 #define INTERPRETER_LOGIC_HPP
 
 #include <gtkmm.h>
-#include <string>
 #include <map>
 #include <regex>
-#include <sstream>
 #include "molds/moldConfig.hpp"
 #include "molds/type.hpp"
 #include "input/PRINT.hpp"

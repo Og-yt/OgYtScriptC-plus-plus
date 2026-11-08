@@ -6,8 +6,8 @@
 
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 inline bool handle_wlan_get_security_settings_sub_func(WLAN_SECURABLE_OBJECT secObject, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {

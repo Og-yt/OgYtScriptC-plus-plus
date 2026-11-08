@@ -7,8 +7,8 @@
 
 #include <string>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 #include "WlanAutoConfigOptionCodeEnum.hpp"
 #include "WlanOptionCodeValueTypeEnum.hpp"

@@ -21,5 +21,6 @@
 #include "WindowsAPIs/Security.hpp"              // セキュリティ操作
 #include "WindowsAPIs/ServiceInterfaceControls.hpp"
 #include "WindowsAPIs/BluetoothControls.hpp"
+#include "WindowsAPIs/NetWorkControls.hpp"
 
 #endif // WINDOWSAPI_HPP

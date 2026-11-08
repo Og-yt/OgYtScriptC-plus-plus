@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <wlanapi.h>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 WLAN_OPCODE_VALUE_TYPE WlanOpCodeValueTypeEnum(DWORD value, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {

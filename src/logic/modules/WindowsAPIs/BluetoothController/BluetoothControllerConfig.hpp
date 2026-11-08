@@ -16,5 +16,6 @@
 #include "BluetoothSdpEnumAttributes.hpp"
 #include "BluetoothSdpGetAttributeValue.hpp"
 #include "BluetoothSdpGetContainerElementData.hpp"
+#include "BluetoothSdpGetElementData.hpp"
 
 #endif // BLUETOOTHCONTROLLERCONFIG_HPP

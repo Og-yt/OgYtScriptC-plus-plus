@@ -608,6 +608,55 @@ namespace BluetoothControl
         BluetoothError::handle_bluetooth_call_error(line_num, result_text, buffer, "BluetoothSdpGetContainerElementData");
         return false;
     }
+
+    /* BluetoothSdpGetElementData */
+    inline bool handle_bluetooth_sdp_get_element_data(const std::string &line,
+                                                      int line_num,
+                                                      std::string &result_text,
+                                                      Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                      bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "BluetoothSdpGetElementData()");
+            return false;
+        }
+
+        static const std::regex bluetooth_sdp_get_element_data_re("BluetoothSdpGetElementData\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, bluetooth_sdp_get_element_data_re))
+        {
+            try
+            {
+                SDPSTREAM sdpStream = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05};
+
+                if (!sdpStream.empty())
+                {                    
+                    handle_bluetooth_sdp_get_element_data_sub_func(sdpStream.data(), static_cast<ULONG>(sdpStream.size()), line_num, result_text, buffer);
+                }
+                else
+                {
+                    result_text += "No SDP stream provided.\n";
+                }
+
+                return true;
+            }
+            catch (EX_IA ia)
+            {
+                BluetoothError::handle_bluetooth_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                BluetoothError::handle_bluetooth_exception(line_num, result_text, buffer, "BluetoothSdpGetElementData");
+                return false;
+            }
+        }
+
+        BluetoothError::handle_bluetooth_call_error(line_num, result_text, buffer, "BluetoothSdpGetElementData");
+        return false;
+    }
 }
 
 #endif // BLUETOOTHCONTROLS_HPP

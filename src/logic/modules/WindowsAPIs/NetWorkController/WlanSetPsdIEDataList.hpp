@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <wlanapi.h>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 #pragma comment(lib, "wlanapi.lib")
 

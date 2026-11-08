@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <wlanapi.h>
 
-#include "../../ErrorLogic.hpp"
-#include "../../ErrorMessages/Messages.hpp"
+#include "../../../ErrorLogic.hpp"
+#include "../../../ErrorMessages/Messages.hpp"
 
 inline bool handle_wlan_get_profile_list_sub_func(LINE line_num, MESSAGE result_text, BUFFER  buffer)
 {

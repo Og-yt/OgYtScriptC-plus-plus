@@ -1,5 +1,5 @@
-#ifndef NETWORK_HPP
-#define NETWORK_HPP
+#ifndef NETWORKCONTROLS_HPP
+#define NETWORKCONTROLS_HPP
 
 #include <windows.h>
 #include <wlanapi.h>
@@ -8,12 +8,12 @@
 #include <regex>
 #include <memory>
 
-#include "../ErrorLogic.hpp"
-#include "../ErrorMessages/Messages.hpp"
+#include "../../ErrorLogic.hpp"
+#include "../../ErrorMessages/Messages.hpp"
 
-#include "NetWork/NetWorkConfig.hpp"
+#include "NetWorkController/NetWorkConfigController.hpp"
 
-#include "WindowsAPIs/LPCWSTRToString.hpp"
+#include "LPCWSTRToString.hpp"
 
 namespace NetWorkControl
 {
@@ -469,4 +469,4 @@ namespace NetWorkControl
     }
 }
 
-#endif // NETWORK_HPP
+#endif // NETWORCONTROLSK_HPP
