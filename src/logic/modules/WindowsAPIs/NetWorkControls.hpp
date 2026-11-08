@@ -55,6 +55,34 @@ namespace NetWorkControl
             NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "StartNetwork");
             return false;
         }
+
+        inline bool handle_stop_net_work(const std::string &line,
+                                         int line_num,
+                                         std::string &result_text,
+                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                         bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "StopNetwork()");
+                return false;
+            }
+
+            static const std::regex stop_net_work_re("StopNetwork\\(\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match ,stop_net_work_re))
+            {
+                try
+                {
+                    //
+                }
+                catch (EX_IA ia)
+                {
+                    NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                }
+            }
+        }
     }
 
     inline bool handle_wlan_enumerator_interfaces(const std::string &line,

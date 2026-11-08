@@ -2,6 +2,8 @@
 #define OGYTGONETDEF_H
 
 typedef int (*GONETWORK)(void);
+typedef int (*FETCHHTTPSFN)(char *, unsigned char **, size_t *);
+typedef void (*FREERESPONSEFN)(unsigned char *);
 
 typedef const std::string GODLL;
 typedef const char GOCHAR;

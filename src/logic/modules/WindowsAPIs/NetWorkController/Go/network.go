@@ -1,16 +1,29 @@
 package main
 
+/*
+#include <stdlib.h>
+*/
 import "C"
 
 import (
+	"context"
+	"fmt"
+	"io"
 	"net"
+	"net/http"
 	"sync"
+	"time"
+	"unsafe"
 )
 
 var (
 	mu       sync.Mutex
 	listener net.Listener
 )
+
+func resolveHost(ctx context.Context, host string) ([]net.IPAddr, error) {
+	return net.DefaultResolver.LookupIPAddr(ctx, host)
+}
 
 //export StartNetwork
 func StartNetwork() C.int {
@@ -48,6 +61,76 @@ func StopNetwork() C.int {
 	}
 
 	return 0
+}
+
+func fetchHTTPS(ctx context.Context, url string) ([]byte, error) {
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	if req.URL.Scheme != "https" {
+		return nil, fmt.Errorf("URL must use HTTPS")
+	}
+
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, fmt.Errorf("HTTPS request returned status %s", resp.Status)
+	}
+
+	const maxResponseSize = 1 << 20
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseSize+1))
+	if err != nil {
+		return nil, err
+	}
+
+	if len(body) > maxResponseSize {
+		return nil, fmt.Errorf("HTTPS response exceeds %d bytes", maxResponseSize)
+	}
+
+	return body, nil
+}
+
+//export FetchHTTPS
+func FetchHTTPS(url *C.char, outData **C.uchar, outLen *C.size_t) C.int {
+	if url == nil || outData == nil || outLen == nil {
+		return -1
+	}
+
+	*outData = nil
+	*outLen = 0
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	body, err := fetchHTTPS(ctx, C.GoString(url))
+	if err != nil {
+		return -1
+	}
+
+	if len(body) > 0 {
+		*outData = (*C.uchar)(C.CBytes(body))
+		if *outData == nil {
+			return -1
+		}
+	}
+	*outLen = C.size_t(len(body))
+
+	return 0
+}
+
+//export FreeNetworkResponse
+func FreeNetworkResponse(data *C.uchar) {
+	C.free(unsafe.Pointer(data))
 }
 
 func serve(l net.Listener) {

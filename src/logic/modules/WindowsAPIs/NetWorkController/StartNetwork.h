@@ -10,7 +10,9 @@
 
 inline bool handle_start_net_work_sub_func(LINE line_num, MESSAGE result_text, BUFFER buffer)
 {
-    HMODULE dll = GoModuleImport("Go/gonetwork.dll", line_num, result_text, buffer);
+    HMODULE dll = GoModuleImport(
+        "src/logic/modules/WindowsAPIs/NetWorkController/Go/gonetwork.dll",
+        line_num, result_text, buffer);
     if (dll == NULL)
     {
         return false;

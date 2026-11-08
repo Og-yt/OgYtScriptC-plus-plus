@@ -13,7 +13,8 @@ inline HMODULE GoModuleImport(GOMODULENAME moduleName, LINE line_num, MESSAGE re
     HMODULE dll = LoadLibraryA(moduleName);
     if (dll == NULL)
     {
-        GoModuleError::handle_go_net_module_loading_error("gonetwork", line_num, result_text, buffer);
+        DWORD error_code = GetLastError();
+        GoModuleError::handle_go_net_module_loading_error(moduleName, error_code, line_num, result_text, buffer);
         return NULL;
     }
 

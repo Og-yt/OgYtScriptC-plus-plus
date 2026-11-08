@@ -5,9 +5,11 @@
 
 namespace GoModuleError
 {
-    inline bool handle_go_net_module_loading_error(GODLL dllName, LINE line_num, MESSAGE result_text, BUFFER buffer)
+    inline bool handle_go_net_module_loading_error(GODLL dllName, DWORD error_code, LINE line_num, MESSAGE result_text, BUFFER buffer)
     {
-        result_text += ErrorLogic::build_msg(line_num, dllName + ".dll Loading error.\n");
+        result_text += ErrorLogic::build_msg(
+            line_num,
+            dllName + " loading failed (Windows error " + std::to_string(error_code) + ")");
         ErrorLogic::highlight_line(buffer, line_num);
 
         return false;
