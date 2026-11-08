@@ -12,7 +12,7 @@ var (
 	listener net.Listener
 )
 
-/* export StartNetwork */
+//export StartNetwork
 func StartNetwork() C.int {
 	mu.Lock()
 	defer mu.Unlock()
@@ -32,7 +32,7 @@ func StartNetwork() C.int {
 	return 0
 }
 
-/* export StopNetwork */
+//export StopNetwork
 func StopNetwork() C.int {
 	mu.Lock()
 	l := listener

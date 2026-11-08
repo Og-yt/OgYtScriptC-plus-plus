@@ -19,4 +19,6 @@
 #include "NetWorkError/NetWorkError.hpp"       // NetWork
 #include "ServiceInterface/ServiceInterfaceError.hpp"
 
+#include "ModuleError/GoModuleError.hpp"       // dll of loaging error.
+
 #endif // MESSAGES_HPP

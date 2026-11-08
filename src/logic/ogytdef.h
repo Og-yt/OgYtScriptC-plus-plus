@@ -12,6 +12,8 @@
 #include "defs/ogytbit.h"
 #include "defs/ogytexcept.h"
 
+#include "defs/Go/ogytgonetdef.h"
+
 typedef int LINE;
 typedef std::string &MESSAGE;
 typedef Glib::RefPtr<Gtk::TextBuffer> BUFFER;

@@ -14,4 +14,7 @@
 #include "WlanQueryAutoConfigParameter.hpp"
 #include "WlanReasonCodeToString.hpp"
 
+/* Go Lang */
+#include "StartNetwork.h"
+
 #endif // NETWORKCONFIG_HPP
