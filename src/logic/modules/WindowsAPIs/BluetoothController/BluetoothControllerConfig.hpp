@@ -14,5 +14,7 @@
 #include "BluetoothIsDiscoverable.hpp"
 #include "BluetoothIsVersionAvailable.hpp"
 #include "BluetoothSdpEnumAttributes.hpp"
+#include "BluetoothSdpGetAttributeValue.hpp"
+#include "BluetoothSdpGetContainerElementData.hpp"
 
 #endif // BLUETOOTHCONTROLLERCONFIG_HPP

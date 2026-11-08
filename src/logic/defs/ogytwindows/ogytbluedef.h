@@ -39,5 +39,8 @@ typedef BLUETOOTH64 DEVICEADDRESS;
 typedef BLUETOOTH64 ADDRESS;
 
 typedef std::vector<BLUETOOTH_DEVICE_INFO> BLUEDEVICE;
+typedef std::vector<WBLUESTR> BLUESVCNAME;
+typedef std::vector<UBLUECHAR> RECORDSTREAM;
+typedef std::vector<UBLUECHAR> CONTAINERSTREAM;
 
 #endif // OGYTBLUEDEF_H

@@ -1,6 +1,9 @@
 #ifndef BLUETOOTHCONTROLS_HPP
 #define BLUETOOTHCONTROLS_HPP
 
+#include <windows.h>
+#include <bluetoothapis.h>
+
 #include <string>
 #include <regex>
 
@@ -504,6 +507,105 @@ namespace BluetoothControl
         }
 
         BluetoothError::handle_bluetooth_call_error(line_num, result_text, buffer, "BluetoothSdpEnumAttributes");
+        return false;
+    }
+
+    /* BluetoothSdpGetAttributeValue */
+    inline bool handle_bluetooth_sdp_get_attribute_value(const std::string &line,
+                                                         int line_num,
+                                                         std::string &result_text,
+                                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                         bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "BluetoothSdpGetAttributeValue()");
+            return false;
+        }
+
+        static const std::regex bluetooth_sdp_get_attribute_value_re("BluetoothSdpGetAttributeValue\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, bluetooth_sdp_get_attribute_value_re))
+        {
+            try
+            {
+                RECORDSTREAM recordStream = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05};
+                if (!recordStream.empty())
+                {
+                    USHORT targetAttrId = 0x0004;
+
+                    handle_bluetooth_sdp_get_attribute_value_sub_func(recordStream.data(), static_cast<ULONG>(recordStream.size()), targetAttrId, line_num, result_text, buffer);
+                }
+                else
+                {
+                    result_text += "No SDP record stream provided.\n";
+                }
+
+                return true;
+            }
+            catch (EX_IA ia)
+            {
+                BluetoothError::handle_bluetooth_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                BluetoothError::handle_bluetooth_exception(line_num, result_text, buffer, "BluetoothSdpGetAttributeValue");
+                return false;
+            }
+        }
+
+        BluetoothError::handle_bluetooth_call_error(line_num, result_text, buffer, "BluetoothSdpGetAttributeValue");
+        return false;
+    }
+
+    /* BluetoothSdpGetContainerElementData */
+    inline bool handle_bluetooth_sdp_get_container_element_data(const std::string &line,
+                                                                int line_num,
+                                                                std::string &result_text,
+                                                                Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "BluetoothSdpGetContainerElementData()");
+            return false;
+        }
+
+        static const std::regex bluetooth_sdp_get_container_element_data_re("BluetoothSdpGetContainerElementData\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, bluetooth_sdp_get_container_element_data_re))
+        {
+            try
+            {
+                CONTAINERSTREAM containerStream = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05};
+
+                if (!containerStream.empty())
+                {                    
+                    handle_bluetooth_sdp_get_container_element_data_sub_func(containerStream.data(), static_cast<ULONG>(containerStream.size()), line_num, result_text, buffer);
+                }
+                else
+                {
+                    result_text += "No SDP container stream provided.\n";
+                }
+
+                return true;
+            }
+            catch (EX_IA ia)
+            {
+                BluetoothError::handle_bluetooth_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                BluetoothError::handle_bluetooth_exception(line_num, result_text, buffer, "BluetoothSdpGetContainerElementData");
+                return false;
+            }
+        }
+
+        BluetoothError::handle_bluetooth_call_error(line_num, result_text, buffer, "BluetoothSdpGetContainerElementData");
         return false;
     }
 }
