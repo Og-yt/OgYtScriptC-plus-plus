@@ -1,31 +1,74 @@
 package main
 
+import "C"
+
 import (
-	"fmt"
 	"net"
+	"sync"
 )
 
-func handle(conn net.Conn) {
-	defer conn.Close()
+var (
+	mu       sync.Mutex
+	listener net.Listener
+)
 
-	buf := make([]byte, 1024)
-	n, err := conn.Read(buf)
+/* export StartNetwork */
+func StartNetwork() C.int {
+	mu.Lock()
+	defer mu.Unlock()
 
-	if err == nil {
-		fmt.Println(string(buf[:n]))
+	if listener != nil {
+		return 0
 	}
+
+	l, err := net.Listen("tcp", ":8080")
+	if err != nil {
+		return -1
+	}
+
+	listener = l
+	go serve(l)
+
+	return 0
 }
 
-func main() {
-	listener, _ := net.Listen("tcp", ":8080")
+/* export StopNetwork */
+func StopNetwork() C.int {
+	mu.Lock()
+	l := listener
+	listener = nil
+	mu.Unlock()
 
+	if l == nil {
+		return 0
+	}
+
+	if err := l.Close(); err != nil {
+		return -1
+	}
+
+	return 0
+}
+
+func serve(l net.Listener) {
 	for {
-		conn, err := listener.Accept()
-
+		conn, err := l.Accept()
 		if err != nil {
-			continue
+			return
 		}
 
 		go handle(conn)
 	}
 }
+
+func handle(conn net.Conn) {
+	defer conn.Close()
+	buf := make([]byte, 1024)
+	n, err := conn.Read(buf)
+
+	if err == nil {
+		println(string(buf[:n]))
+	}
+}
+
+func main() {}
