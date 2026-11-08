@@ -206,6 +206,14 @@ namespace NetWorkError
 
         return false;
     }
+
+    inline bool handle_fetch_http_failed(LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        result_text += ErrorLogic::build_msg(line_num, "FetchHTTP request failed.\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
 }
 
 #endif // NETWORKERROR_HPP

@@ -89,7 +89,7 @@ extern "C" {
 
 extern int StartNetwork(void);
 extern int StopNetwork(void);
-extern int FetchHTTPS(char* url, unsigned char** outData, size_t* outLen);
+extern int FetchHTTP(char* url, unsigned char** outData, size_t* outLen);
 extern void FreeNetworkResponse(unsigned char* data);
 
 #ifdef __cplusplus

@@ -46,6 +46,22 @@ namespace GoModuleError
 
         return false;
     }
+
+    inline bool handle_fetch_http_func_not_found_in_dll_file(LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        result_text += ErrorLogic::build_msg(line_num, "FetchHTTP function not found in gonetwork.dll\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
+
+    inline bool handle_free_network_response_func_not_found_in_dll_file(LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        result_text += ErrorLogic::build_msg(line_num, "FreeNetworkResponse function not found in gonetwork.dll\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
 }
 
 #endif // GOMODULEERROR_HPP

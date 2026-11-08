@@ -4,7 +4,7 @@
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 
 typedef int (*GONETWORK)(void);
-typedef int (*FETCHHTTPSFN)(char *, unsigned char **, size_t *);
+typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
 typedef void (*FREERESPONSEFN)(unsigned char *);
 
 typedef const std::string GODLL;

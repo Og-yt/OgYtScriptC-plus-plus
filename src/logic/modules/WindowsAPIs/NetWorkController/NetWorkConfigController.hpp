@@ -17,5 +17,6 @@
 /* Go Lang */
 #include "GoStartNetwork.h"
 #include "GoStopNetwork.h"
+#include "FetchHTTP.h"
 
 #endif // NETWORKCONFIG_HPP

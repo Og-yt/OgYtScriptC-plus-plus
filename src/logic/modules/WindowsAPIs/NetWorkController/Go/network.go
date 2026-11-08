@@ -63,7 +63,7 @@ func StopNetwork() C.int {
 	return 0
 }
 
-func fetchHTTPS(ctx context.Context, url string) ([]byte, error) {
+func fetchHTTP(ctx context.Context, url string) ([]byte, error) {
 	client := &http.Client{
 		Timeout: 10 * time.Second,
 	}
@@ -72,8 +72,8 @@ func fetchHTTPS(ctx context.Context, url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if req.URL.Scheme != "https" {
-		return nil, fmt.Errorf("URL must use HTTPS")
+	if req.URL.Scheme != "http" && req.URL.Scheme != "https" {
+		return nil, fmt.Errorf("URL must use HTTP or HTTPS")
 	}
 
 	resp, err := client.Do(req)
@@ -84,7 +84,7 @@ func fetchHTTPS(ctx context.Context, url string) ([]byte, error) {
 	defer resp.Body.Close()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return nil, fmt.Errorf("HTTPS request returned status %s", resp.Status)
+		return nil, fmt.Errorf("HTTP request returned status %s", resp.Status)
 	}
 
 	const maxResponseSize = 1 << 20
@@ -94,14 +94,14 @@ func fetchHTTPS(ctx context.Context, url string) ([]byte, error) {
 	}
 
 	if len(body) > maxResponseSize {
-		return nil, fmt.Errorf("HTTPS response exceeds %d bytes", maxResponseSize)
+		return nil, fmt.Errorf("HTTP response exceeds %d bytes", maxResponseSize)
 	}
 
 	return body, nil
 }
 
-//export FetchHTTPS
-func FetchHTTPS(url *C.char, outData **C.uchar, outLen *C.size_t) C.int {
+//export FetchHTTP
+func FetchHTTP(url *C.char, outData **C.uchar, outLen *C.size_t) C.int {
 	if url == nil || outData == nil || outLen == nil {
 		return -1
 	}
@@ -112,7 +112,7 @@ func FetchHTTPS(url *C.char, outData **C.uchar, outLen *C.size_t) C.int {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	body, err := fetchHTTPS(ctx, C.GoString(url))
+	body, err := fetchHTTP(ctx, C.GoString(url))
 	if err != nil {
 		return -1
 	}
