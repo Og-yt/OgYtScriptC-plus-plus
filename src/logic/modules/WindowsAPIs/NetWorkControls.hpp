@@ -75,13 +75,21 @@ namespace NetWorkControl
             {
                 try
                 {
-                    //
+                    return handle_stop_net_work_sub_func(line_num, result_text, buffer);
                 }
                 catch (EX_IA ia)
                 {
                     NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
                 }
+                catch (EX_E e)
+                {
+                    NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "StopNetwork");
+                    return false;
+                }
             }
+
+            NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "StopNetwork");
+            return false;
         }
     }
 

@@ -15,6 +15,7 @@
 #include "WlanReasonCodeToString.hpp"
 
 /* Go Lang */
-#include "StartNetwork.h"
+#include "GoStartNetwork.h"
+#include "GoStopNetwork.h"
 
 #endif // NETWORKCONFIG_HPP

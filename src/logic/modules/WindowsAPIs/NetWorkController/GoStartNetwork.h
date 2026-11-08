@@ -1,5 +1,5 @@
-#ifndef STARTNETWORK_H
-#define STARTNETWORK_H
+#ifndef GOSTARTNETWORK_H
+#define GOSTARTNETWORK_H
 
 #include <windows.h>
 
@@ -10,9 +10,7 @@
 
 inline bool handle_start_net_work_sub_func(LINE line_num, MESSAGE result_text, BUFFER buffer)
 {
-    HMODULE dll = GoModuleImport(
-        "src/logic/modules/WindowsAPIs/NetWorkController/Go/gonetwork.dll",
-        line_num, result_text, buffer);
+    HMODULE dll = GoModuleImport(GONETDLL, line_num, result_text, buffer);
     if (dll == NULL)
     {
         return false;
@@ -34,4 +32,4 @@ inline bool handle_start_net_work_sub_func(LINE line_num, MESSAGE result_text, B
     return true;
 }
 
-#endif // STARTNETWORK_H
+#endif // GOSTARTNETWORK_H
