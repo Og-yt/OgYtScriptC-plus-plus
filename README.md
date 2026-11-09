@@ -19,8 +19,8 @@ includes interface names, up/down state, flags, MTU, hardware addresses, and IP 
 `GetWiFiInterfaces` uses the Windows WLAN API to report Wi-Fi interface GUIDs,
 descriptions, and connection states. Neither command changes system settings.
 
-Rebuild the Go DLL after changing its exports from the `Go` directory:
+Rebuild the Go DLL after changing its exports from the repository root:
 
 ```powershell
-go build -buildmode=c-shared -o gonetwork.dll network.go network_dns.go network_http.go network_interfaces.go network_response.go network_server.go wlan_windows.go network_lookup_host.go network_lookup_txt.go network_lookup_addr.go network_lookup_port.go
+mingw32-make network
 ```

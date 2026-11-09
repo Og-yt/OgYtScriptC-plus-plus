@@ -10,6 +10,13 @@ WIDL ?= widl
 # 実行ファイル名
 TARGET = MyLang.exe
 
+# Goネットワークモジュール
+GO_NETWORK_DIR = src/logic/modules/WindowsAPIs/NetWorkController/Go
+GO_NETWORK_SOURCES = $(wildcard $(GO_NETWORK_DIR)/network_*.go) \
+                     $(GO_NETWORK_DIR)/network.go \
+                     $(GO_NETWORK_DIR)/wlan_windows.go
+GO_NETWORK_SOURCE_NAMES = $(notdir $(GO_NETWORK_SOURCES))
+
 # RPCインターフェース
 RPC_IDL = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface.idl
 RPC_HEADER = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface.h
@@ -68,4 +75,8 @@ clean:
 run: all
 	./$(TARGET)
 
-.PHONY: all clean run
+# GoネットワークDLLをビルド
+network:
+	cd $(GO_NETWORK_DIR) && go build -buildmode=c-shared -o gonetwork.dll $(GO_NETWORK_SOURCE_NAMES)
+
+.PHONY: all clean run network
