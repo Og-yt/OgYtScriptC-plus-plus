@@ -1,4 +1,3 @@
 # OgYtScriptC++
 
-### 概要
-あるがままに作った汎用性のない自作プログラミング言語です。
+My Programming language
