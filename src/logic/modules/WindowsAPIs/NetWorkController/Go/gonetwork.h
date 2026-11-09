@@ -91,6 +91,8 @@ extern int StartNetwork(void);
 extern int StopNetwork(void);
 extern int FetchHTTP(char* url, unsigned char** outData, size_t* outLen);
 extern void FreeNetworkResponse(unsigned char* data);
+extern int GetNetworkInterfaces(unsigned char** outData, size_t* outLen);
+extern int GetWiFiInterfaces(unsigned char** outData, size_t* outLen);
 extern int GetRequest(char* url);
 
 #ifdef __cplusplus

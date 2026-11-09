@@ -17,6 +17,7 @@
 /* Go Lang */
 #include "GoStartNetwork.h"
 #include "GoStopNetwork.h"
+#include "GoNetworkInterfaces.h"
 #include "FetchHTTP.h"
 #include "GetRequest.h"
 

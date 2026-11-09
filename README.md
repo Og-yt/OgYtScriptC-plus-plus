@@ -1,3 +1,26 @@
 # OgYtScriptC++
 
 My Programming language
+
+## Network interface queries
+
+Import the `NET` module and use these read-only commands to list network
+interfaces and Wi-Fi interface state:
+
+```cpp
+import "NET";
+
+GetNetworkInterfaces();
+GetWiFiInterfaces();
+```
+
+Both commands append JSON results to the output. `GetNetworkInterfaces`
+includes interface names, up/down state, flags, MTU, hardware addresses, and IP addresses.
+`GetWiFiInterfaces` uses the Windows WLAN API to report Wi-Fi interface GUIDs,
+descriptions, and connection states. Neither command changes system settings.
+
+Rebuild the Go DLL after changing its exports from the `Go` directory:
+
+```powershell
+go build -buildmode=c-shared -o gonetwork.dll network.go wlan_windows.go
+```

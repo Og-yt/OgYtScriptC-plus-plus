@@ -143,8 +143,7 @@ namespace NetWorkControl
                 return false;
             }
 
-            static const std::regex get_request_re(
-                R"(\s*GetRequest\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*;\s*)");
+            static const std::regex get_request_re(R"(\s*GetRequest\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*;\s*)");
             std::smatch match;
 
             if (std::regex_match(line, match, get_request_re))
@@ -155,8 +154,7 @@ namespace NetWorkControl
                     const auto url = str_vars.find(variable_name);
                     if (url == str_vars.end())
                     {
-                        result_text += ErrorLogic::build_msg(
-                            line_num, "'" + variable_name + "' is not a defined string variable.\n");
+                        result_text += ErrorLogic::build_msg(line_num, "'" + variable_name + "' is not a defined string variable.\n");
                         ErrorLogic::highlight_line(buffer, line_num);
                         return false;
                     }
@@ -176,6 +174,50 @@ namespace NetWorkControl
             }
 
             NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "GetRequest");
+            return false;
+        }
+
+        inline bool handle_get_network_interfaces(const std::string &line,
+                                                  int line_num,
+                                                  std::string &result_text,
+                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                  bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "GetNetworkInterfaces()");
+                return false;
+            }
+
+            static const std::regex get_network_interfaces_re(R"(\s*GetNetworkInterfaces\s*\(\s*\)\s*;\s*)");
+            if (std::regex_match(line, get_network_interfaces_re))
+            {
+                return handle_get_network_interfaces_sub_func(line_num, result_text, buffer);
+            }
+
+            NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "GetNetworkInterfaces");
+            return false;
+        }
+
+        inline bool handle_get_wifi_interfaces(const std::string &line,
+                                               int line_num,
+                                               std::string &result_text,
+                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                               bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "GetWiFiInterfaces()");
+                return false;
+            }
+
+            static const std::regex get_wifi_interfaces_re(R"(\s*GetWiFiInterfaces\s*\(\s*\)\s*;\s*)");
+            if (std::regex_match(line, get_wifi_interfaces_re))
+            {
+                return handle_get_wifi_interfaces_sub_func(line_num, result_text, buffer);
+            }
+
+            NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "GetWiFiInterfaces");
             return false;
         }
     }
