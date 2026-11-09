@@ -10,7 +10,12 @@ typedef void (*FREERESPONSEFN)(unsigned char *);
 typedef const std::string GODLL;
 typedef const char GOCHAR;
 
+typedef unsigned char GOUCHAR;
+typedef GOUCHAR *PGOUCHAR;
+
 typedef GOCHAR *PGOCHAR;
 typedef PGOCHAR GOMODULENAME;
+
+typedef PGOUCHAR GORESPONSE;
 
 #endif // OGYTGONETDEF_H

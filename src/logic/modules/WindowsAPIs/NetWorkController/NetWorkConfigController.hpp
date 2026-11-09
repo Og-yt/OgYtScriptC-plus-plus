@@ -18,5 +18,6 @@
 #include "GoStartNetwork.h"
 #include "GoStopNetwork.h"
 #include "FetchHTTP.h"
+#include "GetRequest.h"
 
 #endif // NETWORKCONFIG_HPP

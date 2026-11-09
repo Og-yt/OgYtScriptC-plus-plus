@@ -27,14 +27,13 @@ inline bool handle_fetch_http_sub_func(const std::string &url,
         return GoModuleError::handle_fetch_http_func_not_found_in_dll_file(line_num, result_text, buffer);
     }
 
-    FREERESPONSEFN free_response =
-        reinterpret_cast<FREERESPONSEFN>(GetProcAddress(dll, "FreeNetworkResponse"));
+    FREERESPONSEFN free_response = reinterpret_cast<FREERESPONSEFN>(GetProcAddress(dll, "FreeNetworkResponse"));
     if (free_response == NULL)
     {
         return GoModuleError::handle_free_network_response_func_not_found_in_dll_file(line_num, result_text, buffer);
     }
 
-    unsigned char *response = NULL;
+    GORESPONSE response = NULL;
     size_t response_length = 0;
     int fetch_result = fetch(const_cast<char *>(url.c_str()), &response, &response_length);
     std::unique_ptr<unsigned char, FREERESPONSEFN> response_owner(response, free_response);

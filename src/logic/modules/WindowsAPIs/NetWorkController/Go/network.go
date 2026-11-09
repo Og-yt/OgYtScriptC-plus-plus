@@ -133,6 +133,21 @@ func FreeNetworkResponse(data *C.uchar) {
 	C.free(unsafe.Pointer(data))
 }
 
+//export GetRequest
+func GetRequest() {
+	var requestURL string
+	fmt.Scan(requestURL)
+
+	resp, err := http.Get(requestURL)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	body, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(body))
+}
+
 func serve(l net.Listener) {
 	for {
 		conn, err := l.Accept()
