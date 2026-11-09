@@ -7,20 +7,23 @@ import "C"
 
 import (
 	"fmt"
-	"log"
 	"net"
 )
 
 //export LookupAddr
-func LookupAddr() {
-	ipAddr := "8.8.8.8"
+func LookupAddr(ipAddress *C.char) C.int {
+	if ipAddress == nil {
+		return -1
+	}
 
+	ipAddr := C.GoString(ipAddress)
 	names, err := net.LookupAddr(ipAddr)
 	if err != nil {
-		log.Fatalf("Failed to lookup address: %v", err)
+		return -1
 	}
 
 	for _, name := range names {
 		fmt.Printf("- %s\n", name)
 	}
+	return 0
 }

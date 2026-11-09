@@ -12,16 +12,28 @@ typedef void (*FREERESPONSEFN)(unsigned char *);
 
 typedef const std::string GODLL;
 typedef const std::string &GOSTRING;
-typedef const char GOCHAR;
+typedef const char GOCCHAR;
+
+typedef int GONETAPIRESULT;
+
+typedef char GOCHAR;
 
 typedef unsigned char GOUCHAR;
+
+/* unsigned char* */
 typedef GOUCHAR *PGOUCHAR;
 
+/* char* */
 typedef GOCHAR *PGOCHAR;
-typedef PGOCHAR GOMODULENAME;
+
+/* const char* */
+typedef GOCCHAR *PGOCCHAR;
+
+typedef PGOCCHAR GOMODULENAME;
 
 typedef GOSTRING REQUESTURL;
 
 typedef PGOUCHAR GORESPONSE;
+typedef PGOCHAR GOIPADDR;
 
 #endif // OGYTGONETDEF_H
