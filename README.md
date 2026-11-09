@@ -22,5 +22,5 @@ descriptions, and connection states. Neither command changes system settings.
 Rebuild the Go DLL after changing its exports from the `Go` directory:
 
 ```powershell
-go build -buildmode=c-shared -o gonetwork.dll network.go wlan_windows.go
+go build -buildmode=c-shared -o gonetwork.dll network.go network_dns.go network_http.go network_interfaces.go network_response.go network_server.go wlan_windows.go
 ```
