@@ -21,11 +21,24 @@ extern const char *_GoStringPtr(_GoString_ s);
 /* Start of preamble from import "C" comments.  */
 
 
-#line 3 "network.go"
+#line 3 "network_http.go"
 
 #include <stdlib.h>
 
 #line 1 "cgo-generated-wrapper"
+
+#line 3 "network_interfaces.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "network_response.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 
 /* End of preamble from import "C" comments.  */
@@ -87,13 +100,13 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
-extern int StartNetwork(void);
-extern int StopNetwork(void);
 extern int FetchHTTP(char* url, unsigned char** outData, size_t* outLen);
-extern void FreeNetworkResponse(unsigned char* data);
+extern int GetRequest(char* url);
 extern int GetNetworkInterfaces(unsigned char** outData, size_t* outLen);
 extern int GetWiFiInterfaces(unsigned char** outData, size_t* outLen);
-extern int GetRequest(char* url);
+extern void FreeNetworkResponse(unsigned char* data);
+extern int StartNetwork(void);
+extern int StopNetwork(void);
 
 #ifdef __cplusplus
 }
