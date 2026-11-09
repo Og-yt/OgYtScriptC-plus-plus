@@ -277,7 +277,13 @@ namespace NetWorkControl
             {
                 try
                 {
-                    //
+                    std::string ipAddr = match[1].str();
+                    std::vector<char> writable(ipAddr.begin(), ipAddr.end());
+                    writable.push_back('\0');
+
+                    char* p_ipAddr = writable.data();
+
+                    return handle_lookup_addr_sub_func(p_ipAddr, line_num, result_text, buffer);
                 }
                 catch (EX_IA ia)
                 {

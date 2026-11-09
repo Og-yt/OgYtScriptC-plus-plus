@@ -21,4 +21,6 @@
 #include "FetchHTTP.h"
 #include "GetRequest.h"
 
+#include "LookupAddr.h"
+
 #endif // NETWORKCONFIG_HPP
