@@ -91,7 +91,7 @@ extern int StartNetwork(void);
 extern int StopNetwork(void);
 extern int FetchHTTP(char* url, unsigned char** outData, size_t* outLen);
 extern void FreeNetworkResponse(unsigned char* data);
-extern void GetRequest(void);
+extern int GetRequest(char* url);
 
 #ifdef __cplusplus
 }

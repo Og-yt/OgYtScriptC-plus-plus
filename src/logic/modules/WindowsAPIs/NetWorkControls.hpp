@@ -7,6 +7,7 @@
 #include <string>
 #include <regex>
 #include <memory>
+#include <map>
 
 #include "../../ErrorLogic.hpp"
 #include "../../ErrorMessages/Messages.hpp"
@@ -133,7 +134,8 @@ namespace NetWorkControl
                                        int line_num,
                                        std::string &result_text,
                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                       bool is_imported)
+                                       bool is_imported,
+                                       const std::map<std::string, std::string> &str_vars)
         {
             if (!is_imported)
             {
@@ -141,14 +143,25 @@ namespace NetWorkControl
                 return false;
             }
 
-            static const std::regex get_request_re("GetRequest\\(\\);");
+            static const std::regex get_request_re(
+                R"(\s*GetRequest\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*;\s*)");
             std::smatch match;
 
-            if (std::regex_search(line, match, get_request_re))
+            if (std::regex_match(line, match, get_request_re))
             {
                 try
                 {
-                    return handle_get_request_sub_func(line_num, result_text, buffer);
+                    const std::string variable_name = match[1].str();
+                    const auto url = str_vars.find(variable_name);
+                    if (url == str_vars.end())
+                    {
+                        result_text += ErrorLogic::build_msg(
+                            line_num, "'" + variable_name + "' is not a defined string variable.\n");
+                        ErrorLogic::highlight_line(buffer, line_num);
+                        return false;
+                    }
+
+                    return handle_get_request_sub_func(url->second, line_num, result_text, buffer);
                 }
                 catch (EX_IA ia)
                 {

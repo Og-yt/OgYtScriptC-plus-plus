@@ -2098,7 +2098,7 @@ private:
             }
             else if (line.find("GetRequest") == 0)
             {
-                if (!NetWorkControl::Go::handle_get_request(line, lineCount, resultText, buffer, net_imported))
+                if (!NetWorkControl::Go::handle_get_request(line, lineCount, resultText, buffer, net_imported, str_vars))
                 {
                     break;
                 }

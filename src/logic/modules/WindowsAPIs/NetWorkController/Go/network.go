@@ -134,18 +134,23 @@ func FreeNetworkResponse(data *C.uchar) {
 }
 
 //export GetRequest
-func GetRequest() {
-	var requestURL string
-	fmt.Scan(requestURL)
+func GetRequest(url *C.char) C.int {
+	if url == nil {
+		return -1
+	}
 
-	resp, err := http.Get(requestURL)
+	resp, err := http.Get(C.GoString(url))
 	if err != nil {
-		panic(err)
+		return -1
 	}
 	defer resp.Body.Close()
 
-	body, _ := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return -1
+	}
 	fmt.Println(string(body))
+	return 0
 }
 
 func serve(l net.Listener) {
