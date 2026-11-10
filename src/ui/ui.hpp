@@ -191,6 +191,9 @@ private:
         // NET
         std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo)\\b");
 
+        // Security
+        std::regex security_re("\\b(GetFileAclRust)\\b");
+
         // RPC
         std::regex rpc_re("\\b(RpcNsBuidingExportA|RpcNsBindingExportPnPA|RpcNsBindingExportW|RpcNsBindingImportBeginW)\\b");
 
@@ -235,6 +238,7 @@ private:
         apply_style(net_re, "special");
         apply_style(x86_64_asm_code_re, "asmv");
         apply_style(rpc_re, "special");
+        apply_style(security_re, "special");
 
         // 型の後に続く変数名をハイライト (キャプチャグループ 2 を使用)
         auto decl_begin = std::sregex_iterator(raw_text.begin(), raw_text.end(), var_decl_re);
@@ -1700,7 +1704,7 @@ private:
                     break;
                 }
             }
-            else if (line.find("GetFileAcl") == 0)
+            else if (line.find("GetFileAclRust") == 0)
             {
                 if (!SecurityControl::Rust::handle_get_file_acl_rust(line, lineCount, resultText, buffer, windows_api_imported))
                 {
@@ -1969,7 +1973,7 @@ private:
                     break;
                 }
             }
-            
+
             else if (line.find("BluetoothAuthenticateDevice") == 0)
             {
                 if (!BluetoothControl::handle_bluetooth_authenticate_device(line, lineCount, resultText, buffer, net_imported))
