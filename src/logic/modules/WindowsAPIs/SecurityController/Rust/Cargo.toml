@@ -8,9 +8,12 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
+
 subtle = "2.6"
 getrandom = "0.3"
 base64 = "0.22"
+zeroize = "1"
+
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Security",
