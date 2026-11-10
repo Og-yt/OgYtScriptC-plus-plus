@@ -1,5 +1,7 @@
 
 mod aclapi;
+#[path = "SecureCompareRust.rs"]
+pub mod secure_compare_rust;
 
 use std::ffi::OsString;
 use std::os::windows::ffi::OsStringExt;
