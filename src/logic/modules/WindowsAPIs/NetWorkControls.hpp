@@ -117,8 +117,7 @@ namespace NetWorkControl
                         WRITABLE writable_message(message->second.begin(), message->second.end());
                         writable_message.push_back('\0');
 
-                        return handle_server_path_register_go_sub_func(
-                            writable_path.data(), writable_message.data(), line_num, result_text, buffer);
+                        return handle_server_path_register_go_sub_func(writable_path.data(), writable_message.data(), line_num, result_text, buffer);
                     }
                     catch (EX_IA ia)
                     {
@@ -137,10 +136,11 @@ namespace NetWorkControl
             }
 
             inline bool handle_create_server_and_msg_go(const std::string &line,
-                                                     int line_num,
-                                                     std::string &result_text,
-                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                     bool is_imported)
+                                                        int line_num,
+                                                        std::string &result_text,
+                                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                        bool is_imported,
+                                                        const std::map<std::string, std::string> &str_vars)
             {
                 if (!is_imported)
                 {
@@ -155,7 +155,30 @@ namespace NetWorkControl
                 {
                     try
                     {
-                        //
+                        const std::string path_name = match[1].str();
+                        const auto path = str_vars.find(path_name);
+                        if (path == str_vars.end())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "'" + path_name + "' is not a defined string variable.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        const std::string message_name = match[2].str();
+                        const auto message = str_vars.find(message_name);
+                        if (message == str_vars.end())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "'" + message_name + "' is not a defined string variable.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        WRITABLE writable_path(path->second.begin(), path->second.end());
+                        writable_path.push_back('\0');
+                        WRITABLE writable_message(message->second.begin(), message->second.end());
+                        writable_message.push_back('\0');
+
+                        return handle_server_path_register_go_sub_func(writable_path.data(), writable_message.data(), line_num, result_text, buffer);
                     }
                     catch (EX_IA ia)
                     {
