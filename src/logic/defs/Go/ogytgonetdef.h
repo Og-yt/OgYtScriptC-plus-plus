@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <mutex>
 
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 
@@ -16,6 +17,8 @@ typedef void (*FREERESPONSEFN)(unsigned char *);
 
 typedef std::remove_pointer<HMODULE>::type REMOVEPOINTER;
 typedef std::vector<char> WRITABLE;
+typedef std::mutex MUTEX;
+typedef std::lock_guard<std::mutex> LOCK;
 typedef const std::string GODLL;
 typedef const std::string &GOSTRING;
 typedef const char GOCCHAR;

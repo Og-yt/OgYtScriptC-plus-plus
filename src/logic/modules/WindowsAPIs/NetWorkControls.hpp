@@ -135,6 +135,43 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ServerPathRegisterGo");
                 return false;
             }
+
+            inline bool handle_create_server_and_msg_go(const std::string &line,
+                                                     int line_num,
+                                                     std::string &result_text,
+                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                     bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "CreateServerAndMsgGo()");
+                    return false;
+                }
+
+                static const std::regex create_server_and_msg_go_re(R"(CreateServerAndMsgGo\s*\(\s*\*\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*;)");
+                std::smatch match;
+
+                if (std::regex_search(line, match, create_server_and_msg_go_re))
+                {
+                    try
+                    {
+                        //
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "CreateServerAndMsgGo");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "CreateServerAndMsgGo");
+                return false;
+            }
         }
 
         inline bool handle_start_net_work(const std::string &line,
