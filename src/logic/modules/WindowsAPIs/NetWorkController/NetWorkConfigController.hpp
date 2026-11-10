@@ -23,5 +23,6 @@
 
 #include "LookupAddr.h"
 #include "LookupCNAME.h"
+#include "LookupHost.h"
 
 #endif // NETWORKCONFIG_HPP

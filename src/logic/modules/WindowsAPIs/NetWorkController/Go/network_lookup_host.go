@@ -1,18 +1,19 @@
 package main
 
+/*
+#include <stdlib.h>
+*/
+import "C"
+
 import (
 	"fmt"
 	"log"
 	"net"
 )
 
-/*
-#include <stdlib.h>
-*/
-
 //export LookupHost
-func LookupHost() {
-	host := "golang.org"
+func LookupHost(hostName *C.char) C.int {
+	host := C.GoString(hostName)
 
 	ips, err := net.LookupHost(host)
 	if err != nil {
@@ -23,4 +24,6 @@ func LookupHost() {
 	for _, ip := range ips {
 		fmt.Printf("- %s\n", ip)
 	}
+
+	return 0
 }

@@ -45,6 +45,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "network_lookup_host.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 #line 3 "network_lookup_txt.go"
 
@@ -125,6 +131,7 @@ extern int GetNetworkInterfaces(unsigned char** outData, size_t* outLen);
 extern int GetWiFiInterfaces(unsigned char** outData, size_t* outLen);
 extern int LookupAddr(char* ipAddress);
 extern int LookupCNAME(char* hostName);
+extern int LookupHost(char* hostName);
 extern void LookupPort(GoInt svcType);
 extern void LookupTXT(void);
 extern void FreeNetworkResponse(unsigned char* data);

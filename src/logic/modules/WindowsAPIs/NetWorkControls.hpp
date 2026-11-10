@@ -240,7 +240,11 @@ namespace NetWorkControl
             {
                 try
                 {
-                    //TODO:
+                    std::string hostName = match[1].str();
+                    std::vector<char> writable(hostName.begin(), hostName.end());
+                    writable.push_back('\0');
+
+                    return handle_lookup_host_sub_func(writable.data(), line_num, result_text, buffer);
                 }
                 catch (EX_IA ia)
                 {
