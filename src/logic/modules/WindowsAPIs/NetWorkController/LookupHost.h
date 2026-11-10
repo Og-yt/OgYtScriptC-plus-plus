@@ -26,6 +26,7 @@ inline bool handle_lookup_host_sub_func(GOHOSTNAME hostName, LINE line_num, MESS
 
     std::unique_ptr<REMOVEPOINTER, decltype(&FreeLibrary)> dll_owner(dll, &FreeLibrary);
 
+    using LOOKUPHOST = GONETAPIRESULT(*)(GOHOSTNAME);
     LOOKUPHOST lookup_host = reinterpret_cast<LOOKUPHOST>(GetProcAddress(dll, "LookupHost"));
     if (lookup_host)
     {

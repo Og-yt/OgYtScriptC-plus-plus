@@ -20,6 +20,50 @@ namespace NetWorkControl
 {
     namespace Go
     {
+        namespace ServerControl
+        {
+            inline bool handle_create_server_go(const std::string &line,
+                                                int line_num,
+                                                std::string &result_text,
+                                                Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "CreateServerGo()");
+                    return false;
+                }
+
+                static const std::regex create_server_go_re("CreateServerGo\\(\\s*([a-zA-Z][a-zA-Z0-9_]*)\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, create_server_go_re))
+                {
+                    try
+                    {
+                        std::string port = match[1].str();
+                        WRITABLE writable(port.begin(), port.end());
+                        writable.push_back('\0');
+
+                        return handle_create_server_go_sub_func(writable.data(), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "CreateServerGo");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "CreateServerGo");
+                return false;
+            }
+        }
+
         inline bool handle_start_net_work(const std::string &line,
                                           int line_num,
                                           std::string &result_text,
@@ -72,7 +116,7 @@ namespace NetWorkControl
             static const std::regex stop_net_work_re("StopNetwork\\(\\);");
             std::smatch match;
 
-            if (std::regex_search(line, match ,stop_net_work_re))
+            if (std::regex_search(line, match, stop_net_work_re))
             {
                 try
                 {
@@ -241,7 +285,7 @@ namespace NetWorkControl
                 try
                 {
                     std::string hostName = match[1].str();
-                    std::vector<char> writable(hostName.begin(), hostName.end());
+                    WRITABLE writable(hostName.begin(), hostName.end());
                     writable.push_back('\0');
 
                     return handle_lookup_host_sub_func(writable.data(), line_num, result_text, buffer);
@@ -282,10 +326,10 @@ namespace NetWorkControl
                 try
                 {
                     std::string ipAddr = match[1].str();
-                    std::vector<char> writable(ipAddr.begin(), ipAddr.end());
+                    WRITABLE writable(ipAddr.begin(), ipAddr.end());
                     writable.push_back('\0');
 
-                    char* p_ipAddr = writable.data();
+                    char *p_ipAddr = writable.data();
 
                     return handle_lookup_addr_sub_func(p_ipAddr, line_num, result_text, buffer);
                 }
@@ -326,10 +370,10 @@ namespace NetWorkControl
                 try
                 {
                     std::string hostName = match[1].str();
-                    std::vector<char> writable(hostName.begin(), hostName.end());
+                    WRITABLE writable(hostName.begin(), hostName.end());
 
                     writable.push_back('\0');
-                    char* p_hostName = writable.data();
+                    char *p_hostName = writable.data();
 
                     return handle_lookup_cname_sub_func(p_hostName, line_num, result_text, buffer);
                 }

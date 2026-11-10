@@ -9,18 +9,17 @@
 
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 
-using LOOKUPHOST = GONETAPIRESULT(*)(GOHOSTNAME);
-using LOOKUPCNAME = GONETAPIRESULT(*)(GOHOSTNAME);
-
 typedef int (*GONETWORK)(void);
 typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
 typedef int (*GETREQUESTFN)(char *);
 typedef void (*FREERESPONSEFN)(unsigned char *);
 
 typedef std::remove_pointer<HMODULE>::type REMOVEPOINTER;
+typedef std::vector<char> WRITABLE;
 typedef const std::string GODLL;
 typedef const std::string &GOSTRING;
 typedef const char GOCCHAR;
+
 
 typedef int GONETAPIRESULT;
 
@@ -46,5 +45,7 @@ typedef PGOUCHAR GORESPONSE;
 
 typedef PGOCHAR GOIPADDR;
 typedef PGOCHAR GOHOSTNAME;
+typedef PGOCHAR GOPORTNUM;
+
 
 #endif // OGYTGONETDEF_H

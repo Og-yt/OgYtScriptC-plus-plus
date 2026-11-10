@@ -25,4 +25,6 @@
 #include "LookupCNAME.h"
 #include "LookupHost.h"
 
+#include "CreateServerGo.h"
+
 #endif // NETWORKCONFIG_HPP
