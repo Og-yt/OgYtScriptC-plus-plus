@@ -4,12 +4,9 @@
 #include <windows.h>
 #include <string>
 #include <vector>
-#include <aclapi.h>
-#include <sddl.h>
 #include "StringToLPWSTR.hpp"
 #include "../../ErrorLogic.hpp"
 #include "../../ErrorMessages/Messages.hpp"
-#include "SecurityController/privilegenameCodes.hpp"
 #include "SecurityController/SecurityControllerConfig.hpp"
 
 #include "StringToLPWSTR.hpp"

@@ -1,15 +1,45 @@
-mod security;
+
+mod aclapi;
+
+use std::ffi::OsString;
+use std::os::windows::ffi::OsStringExt;
+use std::slice;
+
+use aclapi::{query_file_acl, OgYtAclInfo};
 
 #[unsafe(no_mangle)]
-pub extern "C" fn ogyt_security_has_flag(flags: u32, mask: u32) -> i32 {
-    if security::is_flag_enabled(flags, mask) {
-        1
-    } else {
-        0
+pub unsafe extern "C" fn ogyt_get_file_acl(
+    path: *const u16,
+    path_len: usize,
+    output: *mut OgYtAclInfo,
+) -> u32 {
+    const INVALID_PARAMETER: u32 = 87;
+
+    if path.is_null()
+        || output.is_null()
+        || path_len == 0
+        || path_len > 32767
+    {
+        return INVALID_PARAMETER;
     }
-}
 
-#[unsafe(no_mangle)]
-pub extern "C" fn ogyt_security_count_bits(flags: u32) -> u32 {
-    security::count_enabled_bits(flags)
+    let path_slice = unsafe {
+        slice::from_raw_parts(path, path_len)
+    };
+
+    if path_slice.contains(&0) {
+        return INVALID_PARAMETER;
+    }
+
+    let os_path = OsString::from_wide(path_slice);
+
+    match query_file_acl(&os_path) {
+        Ok(info) => {
+            unsafe {
+                *output = info;
+            }
+            0
+        }
+        Err(error) => error,
+    }
 }

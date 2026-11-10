@@ -9,6 +9,20 @@
 
 namespace SecurityError
 {
+    namespace Rust
+    {
+        inline bool handle_dll_load_failed(LINE line_num, MESSAGE result_text, BUFFER buffer)
+        {
+            OSTERR oss;
+            oss << "DLL load failed: " << GetLastError() << "\n";
+
+            result_text += ErrorLogic::build_msg(line_num, oss.str());
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+    }
+
     namespace Get
     {
         inline bool handle_get_security_descriptor_failed_error(LINE line_num,

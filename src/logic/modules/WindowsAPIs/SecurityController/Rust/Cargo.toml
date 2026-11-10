@@ -1,3 +1,4 @@
+
 [package]
 name = "ogyt_security"
 version = "0.1.0"
@@ -9,5 +10,6 @@ crate-type = ["cdylib"]
 [dependencies]
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
-    "Win32_Security"
+    "Win32_Security",
+    "Win32_Security_Authorization"
 ] }
