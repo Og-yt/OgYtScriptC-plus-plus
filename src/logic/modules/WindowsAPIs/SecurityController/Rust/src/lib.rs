@@ -1,4 +1,3 @@
-
 mod aclapi;
 #[path = "SecureCompareRust.rs"]
 pub mod secure_compare_rust;

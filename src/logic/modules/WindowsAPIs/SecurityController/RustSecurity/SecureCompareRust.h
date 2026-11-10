@@ -12,11 +12,11 @@
 #include "../../../../ErrorMessages/Messages.hpp"
 
 inline bool SecureCompareRust_sub_func(const std::string &left,
-                              const std::string &right,
-                              bool &are_equal,
-                              LINE line_num,
-                              MESSAGE result_text,
-                              BUFFER buffer)
+                                       const std::string &right,
+                                       bool &are_equal,
+                                       LINE line_num,
+                                       MESSAGE result_text,
+                                       BUFFER buffer)
 {
     if (left.size() != right.size())
     {
