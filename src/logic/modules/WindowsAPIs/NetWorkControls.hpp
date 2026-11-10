@@ -22,6 +22,7 @@ namespace NetWorkControl
     {
         namespace ServerControl
         {
+            /* サーバを作成する関数 */
             inline bool handle_create_server_go(const std::string &line,
                                                 int line_num,
                                                 std::string &result_text,
@@ -60,6 +61,78 @@ namespace NetWorkControl
                 }
 
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "CreateServerGo");
+                return false;
+            }
+
+            /**
+             *
+             * @brief サーバにパスを登録する関数
+             * @brief CreateServerGo関数と併用
+             *
+             * @param 第1引数 register path
+             * @param 第2引数 show message
+             *
+             */
+            inline bool handle_server_path_register_go(const std::string &line,
+                                                       int line_num,
+                                                       std::string &result_text,
+                                                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                       bool is_imported,
+                                                       const std::map<std::string, std::string> &str_vars)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "ServerPathRegisterGo()");
+                    return false;
+                }
+
+                static const std::regex server_path_register_go_re(
+                    R"(ServerPathRegisterGo\s*\(\s*\*\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*;)");
+                std::smatch match;
+
+                if (std::regex_match(line, match, server_path_register_go_re))
+                {
+                    try
+                    {
+                        const std::string path_name = match[1].str();
+                        const auto path = str_vars.find(path_name);
+                        if (path == str_vars.end())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "'" + path_name + "' is not a defined string variable.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        const std::string message_name = match[2].str();
+                        const auto message = str_vars.find(message_name);
+                        if (message == str_vars.end())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "'" + message_name + "' is not a defined string variable.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        WRITABLE writable_path(path->second.begin(), path->second.end());
+                        writable_path.push_back('\0');
+                        WRITABLE writable_message(message->second.begin(), message->second.end());
+                        writable_message.push_back('\0');
+
+                        return handle_server_path_register_go_sub_func(
+                            writable_path.data(), writable_message.data(), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "ServerPathRegisterGo");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ServerPathRegisterGo");
                 return false;
             }
         }

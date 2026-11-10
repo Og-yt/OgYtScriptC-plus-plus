@@ -26,5 +26,6 @@
 #include "LookupHost.h"
 
 #include "CreateServerGo.h"
+#include "ServerPathRegisterGo.h"
 
 #endif // NETWORKCONFIG_HPP
