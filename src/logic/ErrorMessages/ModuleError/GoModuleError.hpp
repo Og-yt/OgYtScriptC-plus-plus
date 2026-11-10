@@ -62,6 +62,14 @@ namespace GoModuleError
 
         return false;
     }
+
+    inline bool handle_function_and_dll_error(LINE line_num, MESSAGE result_text, BUFFER buffer, GOFUNCNAME funcName)
+    {
+        result_text += ErrorLogic::build_msg(line_num, funcName + "() function not found in gonetwork.dll\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
 }
 
 #endif // GOMODULEERROR_HPP

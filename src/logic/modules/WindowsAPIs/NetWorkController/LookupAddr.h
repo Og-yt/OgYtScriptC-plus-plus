@@ -28,8 +28,7 @@ inline bool handle_lookup_addr_sub_func(GOIPADDR ipAddr, LINE line_num, MESSAGE 
     LOOKUPADDRFN lookup_addr = reinterpret_cast<LOOKUPADDRFN>(GetProcAddress(dll, "LookupAddr"));
     if (lookup_addr == NULL)
     {
-        result_text += ErrorLogic::build_msg(line_num, "LookupAddr function not found in gonetwork.dll\n");
-        ErrorLogic::highlight_line(buffer, line_num);
+        GoModuleError::handle_function_and_dll_error(line_num, result_text, buffer, "LookupAddr");
         return false;
     }
 

@@ -22,5 +22,6 @@
 #include "GetRequest.h"
 
 #include "LookupAddr.h"
+#include "LookupCNAME.h"
 
 #endif // NETWORKCONFIG_HPP

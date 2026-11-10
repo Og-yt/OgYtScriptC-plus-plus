@@ -300,6 +300,50 @@ namespace NetWorkControl
             NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "LookupAddr");
             return false;
         }
+
+        /* LookupCNAME */
+        inline bool handle_lookup_cname(const std::string &line,
+                                        int line_num,
+                                        std::string &result_text,
+                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                        bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "LookupCNAME()");
+                return false;
+            }
+
+            static const std::regex lookup_cname_re("LookupCNAME\\(\\s*([a-zA-Z][a-zA-Z0-9_]*)\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, lookup_cname_re))
+            {
+                try
+                {
+                    std::string hostName = match[1].str();
+                    std::vector<char> writable(hostName.begin(), hostName.end());
+
+                    writable.push_back('\0');
+                    char* p_hostName = writable.data();
+
+                    return handle_lookup_cname_sub_func(p_hostName, line_num, result_text, buffer);
+                }
+                catch (EX_IA ia)
+                {
+                    NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "LookupCNAME");
+                    return false;
+                }
+            }
+
+            NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "LookupCNAME");
+            return false;
+        }
     }
 
     inline bool handle_wlan_enumerator_interfaces(const std::string &line,
