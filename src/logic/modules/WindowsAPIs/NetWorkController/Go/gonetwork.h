@@ -72,6 +72,7 @@ extern const char *_GoStringPtr(_GoString_ s);
 #line 1 "cgo-generated-wrapper"
 
 
+
 /* End of preamble from import "C" comments.  */
 
 
@@ -144,6 +145,7 @@ extern void FreeNetworkResponse(unsigned char* data);
 extern int StartNetwork(void);
 extern int StopNetwork(void);
 extern int CreateServerGo(char* portNum);
+extern int ServerPathRegisterGo(char* path, char* message);
 
 #ifdef __cplusplus
 }
