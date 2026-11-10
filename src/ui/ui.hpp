@@ -1700,6 +1700,13 @@ private:
                     break;
                 }
             }
+            else if (line.find("GetFileAcl") == 0)
+            {
+                if (!SecurityControl::Rust::handle_get_file_acl_rust(line, lineCount, resultText, buffer, windows_api_imported))
+                {
+                    break;
+                }
+            }
             else if (line.find("GetSecurityDescriptor") == 0)
             {
                 if (!SecurityControl::Get::handle_get_security_descriptor(line, lineCount, resultText, buffer, windows_api_imported))

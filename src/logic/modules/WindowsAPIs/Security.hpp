@@ -2,18 +2,67 @@
 #define SECURITY_HPP
 
 #include <windows.h>
+#include <regex>
 #include <string>
 #include <vector>
 #include "StringToLPWSTR.hpp"
 #include "../../ErrorLogic.hpp"
 #include "../../ErrorMessages/Messages.hpp"
 #include "SecurityController/SecurityControllerConfig.hpp"
+#include "SecurityController/RustSecurity.h"
 
 #include "StringToLPWSTR.hpp"
 #include "StringToWString.hpp"
 
 namespace SecurityControl
 {
+    namespace Rust
+    {
+        inline bool handle_get_file_acl_rust(const std::string &line,
+                                             int line_num,
+                                             std::string &result_text,
+                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                             bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_windows_imported(line_num, result_text, buffer, is_imported, "GetFileAcl()");
+                return false;
+            }
+
+            static const std::regex get_file_acl_re(
+                R"acl(GetFileAclRust\s*\(\s*"([^"]+)"\s*\)\s*;)acl");
+            std::smatch match;
+            if (!std::regex_match(line, match, get_file_acl_re))
+            {
+                SecurityError::handle_security_controller_error_call_error(line_num, result_text, buffer, "GetFileAcl");
+                return false;
+            }
+
+            try
+            {
+                const std::wstring path = string_to_wstring(match[1].str());
+                if (path.empty())
+                {
+                    SecurityError::handle_security_controller_error_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+
+                return RustSecurity::PrintFileAcl(path, line_num, result_text, buffer);
+            }
+            catch (const std::invalid_argument &)
+            {
+                SecurityError::handle_security_controller_error_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (const std::exception &)
+            {
+                SecurityError::handle_security_controller_error_exception(line_num, result_text, buffer, "GetFileAcl");
+                return false;
+            }
+        }
+    }
+
     namespace Get
     {
         /**

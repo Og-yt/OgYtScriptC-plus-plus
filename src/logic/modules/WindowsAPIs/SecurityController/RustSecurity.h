@@ -6,8 +6,9 @@
 #include <windows.h>
 
 #include <cstdint>
-#include <iostream>
+#include <memory>
 #include <string>
+#include <type_traits>
 
 #include "../../../ErrorLogic.hpp"
 #include "../../../ErrorMessages/Messages.hpp"
@@ -20,53 +21,52 @@ namespace RustSecurity
         int32_t has_dacl;
     };
 
-    using GetFileAclFn = uint32_t (*)(
-        const uint16_t*,
-        size_t,
-        AclInfo*
-    );
+    using GetFileAclFn = uint32_t (*)(const uint16_t *, size_t, AclInfo *);
 
     inline bool PrintFileAcl(const std::wstring &path, LINE line_num, MESSAGE result_text, BUFFER buffer)
     {
-        std::ostringstream oss;
-        HMODULE dll = LoadLibraryW(L"ogyt_security.dll");
+        if (path.empty() || path.size() > 32767 || path.find(L'\0') != std::wstring::npos)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "GetFileAcl received an invalid path.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+            return false;
+        }
 
+        static const wchar_t dll_path[] =
+            L"src\\logic\\modules\\WindowsAPIs\\SecurityController\\Rust\\target\\aarch64-pc-windows-msvc\\release\\ogyt_security.dll";
+        HMODULE dll = LoadLibraryW(dll_path);
         if (!dll)
         {
             SecurityError::Rust::handle_dll_load_failed(line_num, result_text, buffer);
             return false;
         }
+        std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)> dll_owner(dll, &FreeLibrary);
 
-        auto getAcl = reinterpret_cast<GetFileAclFn>(
-            GetProcAddress(dll, "ogyt_get_file_acl")
-        );
-
-        if (!getAcl)
+        GetFileAclFn get_acl = reinterpret_cast<GetFileAclFn>(
+            GetProcAddress(dll, "ogyt_get_file_acl"));
+        if (get_acl == nullptr)
         {
-            result_text += "Function not found.\n";
-            FreeLibrary(dll);
-
+            result_text += ErrorLogic::build_msg(line_num, "ogyt_get_file_acl function not found in ogyt_security.dll.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
             return false;
         }
 
         AclInfo info{};
-        uint32_t result = getAcl(
-            reinterpret_cast<const uint16_t*>(path.data()),
-            path.size(),
-            &info
-        );
-
-        if (result == 0)
+        const uint32_t result = get_acl(
+            reinterpret_cast<const uint16_t *>(path.data()), path.size(), &info);
+        if (result != ERROR_SUCCESS)
         {
-            oss << "Owner SID present: " << info.has_owner << "\n";
-            oss << "DACL present: " << info.has_dacl << "\n";
-        }
-        else
-        {
-            oss << "Win32 error: " << result << "\n";
+            result_text += ErrorLogic::build_msg(
+                line_num, "GetFileAcl failed with Windows error " + std::to_string(result) + ".\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+            return false;
         }
 
-        FreeLibrary(dll);
+        result_text += ErrorLogic::build_msg(
+            line_num,
+            "Owner SID present: " + std::string(info.has_owner != 0 ? "Yes\n" : "No\n") +
+                "DACL present: " + (info.has_dacl != 0 ? "Yes\n" : "No\n"));
+        return true;
     }
 }
 
