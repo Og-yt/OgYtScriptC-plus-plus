@@ -2,6 +2,9 @@ mod aclapi;
 #[path = "SecureCompareRust.rs"]
 pub mod secure_compare_rust;
 
+#[path = "FileAccessRightControl.rs"]
+mod file_access_right_control;
+
 use std::ffi::OsString;
 use std::os::windows::ffi::OsStringExt;
 use std::slice;
