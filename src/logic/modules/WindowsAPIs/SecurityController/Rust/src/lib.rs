@@ -6,7 +6,7 @@ use std::ffi::OsString;
 use std::os::windows::ffi::OsStringExt;
 use std::slice;
 
-use aclapi::{query_file_acl, OgYtAclInfo};
+use aclapi::{OgYtAclInfo, query_file_acl};
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn ogyt_get_file_acl(
@@ -16,17 +16,11 @@ pub unsafe extern "C" fn ogyt_get_file_acl(
 ) -> u32 {
     const INVALID_PARAMETER: u32 = 87;
 
-    if path.is_null()
-        || output.is_null()
-        || path_len == 0
-        || path_len > 32767
-    {
+    if path.is_null() || output.is_null() || path_len == 0 || path_len > 32767 {
         return INVALID_PARAMETER;
     }
 
-    let path_slice = unsafe {
-        slice::from_raw_parts(path, path_len)
-    };
+    let path_slice = unsafe { slice::from_raw_parts(path, path_len) };
 
     if path_slice.contains(&0) {
         return INVALID_PARAMETER;
@@ -39,8 +33,10 @@ pub unsafe extern "C" fn ogyt_get_file_acl(
             unsafe {
                 *output = info;
             }
+
             0
         }
+
         Err(error) => error,
     }
 }

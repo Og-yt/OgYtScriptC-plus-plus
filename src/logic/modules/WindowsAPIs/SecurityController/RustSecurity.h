@@ -15,7 +15,7 @@ namespace RustSecurity
 {
     inline bool GenerateTokenRust(LINE line_num, MESSAGE result_text, BUFFER buffer)
     {
-        //
+        return GenerateTokenRust_sub_func(line_num, result_text, buffer);
     }
 
     inline bool SecureCompareRust(const std::string &left, const std::string &right, bool &are_equal, LINE line_num, MESSAGE result_text, BUFFER buffer)
