@@ -16,7 +16,6 @@ pub struct OgYtAclInfo {
     pub has_dacl: i32,
 }
 
-// LocalFreeで解放するためのRAIIラッパー
 struct SecurityDescriptor(PSECURITY_DESCRIPTOR);
 
 impl Drop for SecurityDescriptor {
