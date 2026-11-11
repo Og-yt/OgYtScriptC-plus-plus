@@ -25,6 +25,8 @@ typedef CUINT16 *PCUINT16;
 typedef CUINT32 *PCUINT32;
 typedef CUINT64 *PCUINT64;
 
+typedef const std::string &RUSTFUNCNAME, &RUSTDLLNAME;
+
 struct AclInfo
 {
     int32_t has_owner;

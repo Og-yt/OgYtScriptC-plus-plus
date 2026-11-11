@@ -48,7 +48,7 @@ namespace SecurityControl
                     return false;
                 }
 
-                return RustSecurity::PrintFileAcl(path, line_num, result_text, buffer);
+                return RustSecurity::PrintFileAclRust(path, line_num, result_text, buffer);
             }
             catch (const std::invalid_argument &)
             {

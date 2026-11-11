@@ -21,6 +21,22 @@ namespace SecurityError
 
             return false;
         }
+
+        inline bool handle_rust_invalid_not_dll_file(LINE line_num, MESSAGE result_text, BUFFER buffer, RUSTFUNCNAME funcName, RUSTDLLNAME dllName)
+        {
+            result_text += ErrorLogic::build_msg(line_num, funcName + "function no found in " + dllName + ".\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+
+        inline bool handle_generate_token_rust_failed_error(LINE line_num, MESSAGE result_text, BUFFER buffer)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "GenerateTokenRust failed to generate a secure token.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
     }
 
     namespace Get
