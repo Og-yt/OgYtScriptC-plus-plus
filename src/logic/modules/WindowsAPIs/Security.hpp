@@ -97,6 +97,43 @@ namespace SecurityControl
             SecurityError::handle_security_controller_error_call_error(line_num, result_text, buffer, "GenerateTokenRust");
             return false;
         }
+
+        inline bool handle_file_access_right_control(const std::string &line,
+                                                     int line_num,
+                                                     std::string &result_text,
+                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                     bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_windows_imported(line_num, result_text, buffer, is_imported, "FileAccessRightControl()");
+                return false;
+            }
+
+            static const std::regex file_access_right_control_re("FileAccessRightControl\\(\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, file_access_right_control_re))
+            {
+                try
+                {
+                    //
+                }
+                catch (EX_IA ia)
+                {
+                    SecurityError::handle_security_controller_error_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    SecurityError::handle_security_controller_error_exception(line_num, result_text, buffer, "FileAccessRightControl");
+                    return false;
+                }
+            }
+
+            SecurityError::handle_security_controller_error_call_error(line_num, result_text, buffer, "FileAccessRightControl");
+            return false;
+        }
     }
 
     namespace Get
