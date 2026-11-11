@@ -11,7 +11,14 @@ inline bool handle_aux_get_num_devs_sub_func(LINE line_num, MESSAGE result_text,
     DESKTOP result = auxGetNumDevs();
     if (result == 0) // success
     {
-        result_text += result;
+        if (result == NULL)
+        {
+            result_text += "SUCCESS!!\n";
+        }
+        else
+        {
+            result_text += result;
+        }
     }
     else
     {
