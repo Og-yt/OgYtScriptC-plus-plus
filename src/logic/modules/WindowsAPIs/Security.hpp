@@ -110,14 +110,25 @@ namespace SecurityControl
                 return false;
             }
 
-            static const std::regex file_access_right_control_re("FileAccessRightControl\\(\\);");
+            static const std::regex file_access_right_control_re("FileAccessRightControl\\(\\s*([a-zA-Z][a-zA-Z0-9_]*)\\,\\s*([a-zA-Z][a-zA-Z0-9_]*)\\,\\s*([a-zA-Z][a-zA-Z0-9_]*)\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, file_access_right_control_re))
             {
                 try
                 {
-                    //
+                    const std::wstring path = string_to_wstring(match[1].str());
+                    const std::wstring sid = string_to_wstring(match[2].str());
+                    std::string access_mask = match[3].str();
+                    
+                    if (access_mask == "FILE_GENERIC_READ")
+                    {
+                        return RustSecurity::FileAccessRightControl(path, sid, std::stoi(access_mask), line_num, result_text, buffer);
+                    }
+                    else 
+                    {
+                        return false;
+                    }
                 }
                 catch (EX_IA ia)
                 {

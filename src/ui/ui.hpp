@@ -157,7 +157,7 @@ private:
         std::string raw_text = text.raw();
 
         // キーワード (Blue: #569cd6)
-        std::regex keyword_re("\\b(int|uint|sint|double|udouble|sdouble|string|Array|float|ufloat|sfloat|long|ulong|slong|long long|ulong long|slong long|short|ushort|sshort|char|noexcept|override|Oclass|public|private|assemble|static|void|NULL|to_String|to_Int|to_double|HKEY_CLASSES_ROOT|HKEY_CURRENT_USER|HKEY_LOCAL_MACHINE|HKEY_USERS|HKEY_CURRENT_CONFIG|DISKPART|CMD|function|const|let|var|SELECT|AS|CURSOR|UNION|TABLE)\\b");
+        std::regex keyword_re("\\b(int|uint|sint|double|udouble|sdouble|string|Array|float|ufloat|sfloat|long|ulong|slong|long long|ulong long|slong long|short|ushort|sshort|char|noexcept|override|Oclass|public|private|assemble|static|void|NULL|to_String|to_Int|to_double|HKEY_CLASSES_ROOT|HKEY_CURRENT_USER|HKEY_LOCAL_MACHINE|HKEY_USERS|HKEY_CURRENT_CONFIG|DISKPART|CMD|function|const|let|var|SELECT|AS|CURSOR|UNION|TABLE|FILE_GENERIC_READ)\\b");
 
         // スペシャル (Green: #4ec9b0)
         std::regex special_re("\\b(!|sInp|input|HTML|CSS|JavaScript|SQL|BAT|OGPS_1|BigInt|BigBase|Regex|BIN|OCT|HEX|to_BIN|to_OCT|to_HEX|__Base_num_[3-9]__|__Big__Base_num_[3-9]__|__Base_num_[1-5][0-9]__|__Big__Base_num_[1-5][0-9]__|__Base_num_6[0-2]__|__Big_Base_num_6[0-2]__|exception|showHTML|document|MosqSoundStart|MosqSoundStop|DOREMI|AutoScript|misleep|ssleep|msleep|hsleep|Python)\\b");
@@ -192,7 +192,7 @@ private:
         std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo)\\b");
 
         // Security
-        std::regex security_re("\\b(GetFileAclRust)\\b");
+        std::regex security_re("\\b(GetFileAclRust|FileAccessRightControl)\\b");
 
         // RPC
         std::regex rpc_re("\\b(RpcNsBuidingExportA|RpcNsBindingExportPnPA|RpcNsBindingExportW|RpcNsBindingImportBeginW)\\b");
@@ -1711,6 +1711,13 @@ private:
             else if (line.find("GetFileAclRust") == 0)
             {
                 if (!SecurityControl::Rust::handle_get_file_acl_rust(line, lineCount, resultText, buffer, windows_api_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("FileAccessRightControl") == 0)
+            {
+                if (!SecurityControl::Rust::handle_file_access_right_control(line, lineCount, resultText, buffer, windows_api_imported))
                 {
                     break;
                 }
