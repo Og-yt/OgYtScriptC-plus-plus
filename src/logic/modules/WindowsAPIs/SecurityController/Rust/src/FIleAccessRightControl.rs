@@ -76,6 +76,7 @@ pub unsafe extern "C" fn FileAccessRightControl(
             &mut descriptor,
         )
     };
+
     if result != 0 {
         return result;
     }

@@ -27,6 +27,11 @@ namespace RustSecurity
     {
         return PrintFileAclRust_sub_func(path, line_num, result_text, buffer);
     }
+
+    inline bool FileAccessRightControl(const std::wstring &path, const std::wstring &sid, uint32_t access_mask, LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        return FileAccessRightControl_sub_func(path, sid, access_mask, line_num, result_text, buffer);
+    }
 }
 
 #endif // RUSTSECURITY_H

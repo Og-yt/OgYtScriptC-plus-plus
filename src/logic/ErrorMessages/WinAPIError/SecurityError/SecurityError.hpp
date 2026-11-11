@@ -11,6 +11,14 @@ namespace SecurityError
 {
     namespace Rust
     {
+        inline bool handle_security_rust_api_invalid_error(LINE line_num, MESSAGE result_text, BUFFER buffer, RUSTRESULT result, RUSTFUNCNAME funcName)
+        {
+            result_text += ErrorLogic::build_msg(line_num, funcName + " failed with error" + std::to_string(result) + '\n');
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+
         inline bool handle_dll_load_failed(LINE line_num, MESSAGE result_text, BUFFER buffer)
         {
             OSTERR oss;
@@ -33,6 +41,14 @@ namespace SecurityError
         inline bool handle_generate_token_rust_failed_error(LINE line_num, MESSAGE result_text, BUFFER buffer)
         {
             result_text += ErrorLogic::build_msg(line_num, "GenerateTokenRust failed to generate a secure token.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+
+        inline bool handle_file_access_right_control_received_ia(LINE line_num, MESSAGE result_text, BUFFER buffer)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "FileAccessRightControl received invalid argument.\n");
             ErrorLogic::highlight_line(buffer, line_num);
 
             return false;
