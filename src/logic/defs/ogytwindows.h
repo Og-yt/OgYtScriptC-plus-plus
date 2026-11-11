@@ -8,6 +8,7 @@
 #include "ogytwindows/ogytrpcdef.h"
 #include "ogytwindows/ogythwdef.h"
 #include "ogytwindows/ogytbluedef.h"
+#include "ogytwindows/ogytdeskdef.h"
 
 #include <vector>
 #include <string>

@@ -14,5 +14,6 @@
 #include "SecurityError/SecurityError.hpp"
 #include "msInfo32Error/msInfo32Error.hpp"
 #include "BluetoothError/BluetoothError.hpp"
+#include "DesktopError/DesktopError.hpp"
 
 #endif // WINAPIERROR_HPP
