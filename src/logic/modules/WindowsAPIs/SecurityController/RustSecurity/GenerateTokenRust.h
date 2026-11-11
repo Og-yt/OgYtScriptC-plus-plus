@@ -4,7 +4,6 @@
 #include <windows.h>
 
 #include <array>
-#include <cstdint>
 #include <memory>
 #include <string>
 #include <type_traits>
