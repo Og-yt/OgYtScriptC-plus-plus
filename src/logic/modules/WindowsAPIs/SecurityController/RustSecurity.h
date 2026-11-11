@@ -9,11 +9,15 @@
 #include "../../../ErrorLogic.hpp"
 #include "../../../ErrorMessages/Messages.hpp"
 
-#include "RustSecurity/SecureCompareRust.h"
-#include "RustSecurity/PrintFileAclRust.h"
+#include "RustSecurity/RustSecurityAPIConfig.h"
 
 namespace RustSecurity
 {
+    inline bool GenerateTokenRust(LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        //
+    }
+
     inline bool SecureCompareRust(const std::string &left, const std::string &right, bool &are_equal, LINE line_num, MESSAGE result_text, BUFFER buffer)
     {
         return SecureCompareRust_sub_func(left, right, are_equal, line_num, result_text, buffer);
