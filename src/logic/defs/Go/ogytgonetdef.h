@@ -24,7 +24,7 @@ typedef const std::string &GOSTRING;
 typedef const char GOCCHAR;
 
 
-typedef int GONETAPIRESULT;
+typedef int GONETAPIRESULT, GOINT;
 
 typedef char GOCHAR;
 
@@ -38,6 +38,10 @@ typedef GOCHAR *PGOCHAR;
 
 /* const char* */
 typedef GOCCHAR *PGOCCHAR;
+
+/* int */
+typedef GOINT GOPORT;
+typedef GOINT GOSTATUS;
 
 typedef PGOCCHAR GOMODULENAME;
 
