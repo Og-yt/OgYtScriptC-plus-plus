@@ -30,8 +30,7 @@ namespace SecurityControl
                 return false;
             }
 
-            static const std::regex get_file_acl_re(
-                R"acl(GetFileAclRust\s*\(\s*"([^"]+)"\s*\)\s*;)acl");
+            static const std::regex get_file_acl_re(R"acl(GetFileAclRust\s*\(\s*"([^"]+)"\s*\)\s*;)acl");
             std::smatch match;
             if (!std::regex_match(line, match, get_file_acl_re))
             {
@@ -60,6 +59,43 @@ namespace SecurityControl
                 SecurityError::handle_security_controller_error_exception(line_num, result_text, buffer, "GetFileAcl");
                 return false;
             }
+        }
+
+        inline bool handle_generate_token_rust(const std::string &line,
+                                               int line_num,
+                                               std::string &result_text,
+                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                               bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "GenerateTokenRust()");
+                return false;
+            }
+
+            static const std::regex generate_token_rust_re("GenerateTokenRust\\(\\s*([a-zA-Z][a-zA-Z0-9_])\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, generate_token_rust_re))
+            {
+                try
+                {
+                    return RustSecurity::GenerateTokenRust(line_num, result_text, buffer);
+                }
+                catch (EX_IA ia)
+                {
+                    SecurityError::handle_security_controller_error_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    SecurityError::handle_security_controller_error_exception(line_num, result_text, buffer, "GenerateTokenRust");
+                    return false;
+                }
+            }
+
+            SecurityError::handle_security_controller_error_call_error(line_num, result_text, buffer, "GenerateTokenRust");
+            return false;
         }
     }
 
