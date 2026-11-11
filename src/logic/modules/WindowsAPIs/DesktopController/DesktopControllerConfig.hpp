@@ -2,5 +2,6 @@
 #define DESKTOPCONTROLLERCONFIG_HPP
 
 #include "AuxGetDevCapsW.hpp"
+#include "AuxGetNumDevs.hpp"
 
 #endif // DESKTOPCONTROLLERCONFIG_HPP

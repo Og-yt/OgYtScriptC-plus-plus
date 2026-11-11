@@ -198,7 +198,7 @@ private:
         std::regex rpc_re("\\b(RpcNsBuidingExportA|RpcNsBindingExportPnPA|RpcNsBindingExportW|RpcNsBindingImportBeginW)\\b");
 
         // DesktopControl
-        std::regex desk_ctrl_re("\\b(AuxGetDevCapsW)\\b");
+        std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2210,6 +2210,13 @@ private:
             else if (line.find("AuxGetDevCapsW") == 0)
             {
                 if (!DesktopControl::handle_aux_get_dev_caps_w(line, lineCount, resultText, buffer, windows_api_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("AuxGetNumDevs") == 0)
+            {
+                if (!DesktopControl::handle_aux_get_num_devs(line, lineCount, resultText, buffer, windows_api_imported))
                 {
                     break;
                 }

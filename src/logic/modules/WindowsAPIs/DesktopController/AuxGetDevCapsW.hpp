@@ -2,7 +2,6 @@
 #define AUXGETDEVCAPSW_HPP
 
 #include <windows.h>
-#include <mmeapi.h>
 
 #include "../../../ErrorLogic.hpp"
 #include "../../../ErrorMessages/Messages.hpp"
