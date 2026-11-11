@@ -71,8 +71,7 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
-
-#line 3 "network_create_server_and_msg_go.go"
+#line 3 "network_redirect.go"
 
 #include <stdlib.h>
 
@@ -151,8 +150,7 @@ extern void FreeNetworkResponse(unsigned char* data);
 extern int StartNetwork(void);
 extern int StopNetwork(void);
 extern int CreateServerGo(char* portNum);
-extern int ServerPathRegisterGo(char* path, char* message);
-extern int CreateServerAndMsgGo(char* path, char* msg);
+extern int RedirectGo(int port, char* path, char* target, int status);
 
 #ifdef __cplusplus
 }

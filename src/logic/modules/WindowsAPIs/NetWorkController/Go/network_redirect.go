@@ -6,22 +6,42 @@ package main
 import "C"
 
 import (
-	"fmt"
 	"net/http"
+	"strconv"
 )
 
-func oldPageHandler(w http.ResponseWriter, r *http.Request, purl *C.char) C.int {
-	_, url := C.GoString(purl)
-	http.Redirect(w, r, url, http.StatusSeeOther)
-
-	return 0
-}
-
-func newPageHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, "Welcome to the new page!")
-}
-
 //export RedirectGo
-func RedirectGo(w http.ResponseWriter, r *http.Request, url *C.char, code C.int) C.int {
-	return 0
+func RedirectGo(
+	port C.int,
+	path *C.char,
+	target *C.char,
+	status C.int,
+) C.int {
+	goPath := C.GoString(path)
+	goTarget := C.GoString(target)
+
+	mux := http.NewServeMux()
+
+	mux.HandleFunc(goPath, func(
+		w http.ResponseWriter,
+		r *http.Request,
+	) {
+		http.Redirect(
+			w,
+			r,
+			goTarget,
+			int(status),
+		)
+	})
+
+	err := http.ListenAndServe(
+		":"+strconv.Itoa(int(port)),
+		mux,
+	)
+
+	if err != nil {
+		return C.int(-1)
+	}
+
+	return C.int(0)
 }
