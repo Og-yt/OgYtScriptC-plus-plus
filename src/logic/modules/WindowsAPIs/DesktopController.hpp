@@ -7,7 +7,9 @@
 #include "../../ErrorLogic.hpp"
 #include "../../ErrorMessages/Messages.hpp"
 
-namespace DesktopController
+#include "DesktopController/DesktopControllerConfig.hpp"
+
+namespace DesktopControl
 {
     /* auxGetDevCapsW */
     inline bool handle_aux_get_dev_caps_w(const std::string &line,
@@ -29,7 +31,7 @@ namespace DesktopController
         {
             try
             {
-                //
+                return handle_aux_get_dev_caps_w_sub_func(line_num, result_text, buffer);
             }
             catch (EX_IA ia)
             {

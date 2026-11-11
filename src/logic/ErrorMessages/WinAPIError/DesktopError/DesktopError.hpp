@@ -6,6 +6,13 @@
 
 namespace DesktopError
 {
+    inline bool handle_no_auxiliary_audio_device_available(LINE line_num, MESSAGE result_text, BUFFER buffer)
+    {
+        result_text += "AuxGetDevCapsW(): No auxiliary audio devices available.\n";
+
+        return false;
+    }
+
     inline bool handle_desktop_invalid_error(LINE line_num, MESSAGE result_text, BUFFER buffer, DESKRESULT result, FWINDESK funcName)
     {
         result_text += ErrorLogic::build_msg(line_num, funcName + " failed with error: " + std::to_string(result) + '\n');
