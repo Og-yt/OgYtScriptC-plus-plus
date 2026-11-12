@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <memory>
 #include <mutex>
+#include <vector>
 
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 
