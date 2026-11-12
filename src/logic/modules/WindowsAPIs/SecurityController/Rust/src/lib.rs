@@ -10,7 +10,6 @@ use std::os::windows::ffi::OsStringExt;
 use std::slice;
 
 use aclapi::{OgYtAclInfo, query_file_acl};
-
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn ogyt_get_file_acl(
     path: *const u16,

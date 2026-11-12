@@ -3,6 +3,8 @@
 
 #include <windows.h>
 
+#include <memory>
+
 #include "GoNetModule.h"
 
 #include "../../../ErrorLogic.hpp"
@@ -15,6 +17,8 @@ inline bool handle_serve_file_fs_sub_func(LINE line_num, MESSAGE result_text, BU
     {
         return false;
     }
+
+    // std::unique_ptr<REMOVEPOINTER, decltype(&FreeLibrary)>
 }
 
 #endif // SERVEFILEFS_H
