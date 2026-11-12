@@ -30,5 +30,6 @@
 #include "CreateServerAndMsgGo.h"
 
 #include "ServeFileFS.h"
+#include "ServeTLS.h"
 
 #endif // NETWORKCONFIG_HPP

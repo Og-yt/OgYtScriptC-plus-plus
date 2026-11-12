@@ -268,6 +268,18 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ServeFileFSGo");
                 return false;
             }
+
+            /**
+             * 
+             * @brief ServeTLS() function
+             * 
+             * @param
+             * @param
+             * @param
+             * @param
+             * @param
+             * 
+             */
         }
 
         inline bool handle_start_net_work(const std::string &line,
