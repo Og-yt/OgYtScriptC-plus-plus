@@ -23,12 +23,8 @@ typedef std::lock_guard<std::mutex> LOCK;
 typedef const std::string GODLL;
 typedef const std::string &GOSTRING;
 typedef const char GOCCHAR;
-
-
 typedef int GONETAPIRESULT, GOINT;
-
 typedef char GOCHAR;
-
 typedef unsigned char GOUCHAR;
 
 /* unsigned char* */
@@ -56,5 +52,8 @@ typedef PGOCHAR GOHOSTNAME;
 typedef PGOCHAR GOPORTNUM;
 typedef PGOCHAR GOSVCPATH;
 typedef PGOCHAR GOSVCMSG;
+typedef PGOCHAR GOROUTE;
+typedef PGOCHAR GOROOT;
+typedef PGOCHAR GOFILENAME;
 
 #endif // OGYTGONETDEF_H

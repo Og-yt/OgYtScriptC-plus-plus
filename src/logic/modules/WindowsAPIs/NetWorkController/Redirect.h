@@ -36,8 +36,7 @@ inline bool handle_redirect_sub_func(GOPORT port, GOSVCPATH path, GOSVCMSG targe
 
     if (redirect(port, path, target, status) != 0)
     {
-        result_text += ErrorLogic::build_msg(line_num, "Failed to start the Go redirect server.\n");
-        ErrorLogic::highlight_line(buffer, line_num);
+        NetWorkError::Go::handle_failed_to_start_the_go_redirect_server(line_num, result_text, buffer);
         return false;
     }
 

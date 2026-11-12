@@ -14,6 +14,7 @@
 
 #include "NetWorkController/NetWorkConfigController.hpp"
 
+#include "UCharToStringMatch.hpp"
 #include "LPCWSTRToString.hpp"
 
 namespace NetWorkControl
@@ -94,30 +95,7 @@ namespace NetWorkControl
                 {
                     try
                     {
-                        const std::string path_name = match[1].str();
-                        const auto path = str_vars.find(path_name);
-                        if (path == str_vars.end())
-                        {
-                            result_text += ErrorLogic::build_msg(line_num, "'" + path_name + "' is not a defined string variable.\n");
-                            ErrorLogic::highlight_line(buffer, line_num);
-                            return false;
-                        }
-
-                        const std::string message_name = match[2].str();
-                        const auto message = str_vars.find(message_name);
-                        if (message == str_vars.end())
-                        {
-                            result_text += ErrorLogic::build_msg(line_num, "'" + message_name + "' is not a defined string variable.\n");
-                            ErrorLogic::highlight_line(buffer, line_num);
-                            return false;
-                        }
-
-                        WRITABLE writable_path(path->second.begin(), path->second.end());
-                        writable_path.push_back('\0');
-                        WRITABLE writable_message(message->second.begin(), message->second.end());
-                        writable_message.push_back('\0');
-
-                        return handle_server_path_register_go_sub_func(writable_path.data(), writable_message.data(), line_num, result_text, buffer);
+                        return handle_server_path_register_go_sub_func(UCharToStringMatch(str_vars, 1, match), UCharToStringMatch(str_vars, 2, match), line_num, result_text, buffer);
                     }
                     catch (EX_IA ia)
                     {
@@ -196,6 +174,15 @@ namespace NetWorkControl
                 return false;
             }
 
+            /**
+             * @brief Redirect() function
+             * 
+             * @param
+             * @param
+             * @param
+             * @param
+             * 
+             */
             inline bool handle_redirect(const std::string &line,
                                         int line_num,
                                         std::string &result_text,
@@ -233,11 +220,21 @@ namespace NetWorkControl
                 return false;
             }
 
+            /**
+             * @brief ServeFileFs() function
+             * 
+             * @param
+             * @param
+             * @param
+             * @param
+             * 
+             */
             inline bool handle_serve_file_fs(const std::string &line,
                                              int line_num,
                                              std::string &result_text,
                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                             bool is_imported)
+                                             bool is_imported,
+                                             const std::map<std::string, std::string> &str_vars)
             {
                 if (!is_imported)
                 {
@@ -245,14 +242,16 @@ namespace NetWorkControl
                     return false;
                 }
 
-                static const std::regex serve_file_fs_go_re("ServeFileFSGo\\(\\);");
+                static const std::regex serve_file_fs_go_re("ServeFileFSGo\\(\\s*([^;]+)\\s*\\,\\s*([a-zA-Z][a-zA-Z0-9_]*)\\,\\s*([a-zA-Z][a-zA-Z0-9_]*)\\,\\s*([a-zA-Z][a-zA-Z0-9_]*)\\);");
                 std::smatch match;
 
                 if (std::regex_search(line, match, serve_file_fs_go_re))
                 {
                     try
                     {
-                        //
+                        int port = std::stoi(match[1]);
+
+                        return handle_serve_file_fs_sub_func(port, UCharToStringMatch(str_vars, 2, match), UCharToStringMatch(str_vars, 3, match), UCharToStringMatch(str_vars, 4, match), line_num, result_text, buffer);
                     }
                     catch (EX_IA ia)
                     {

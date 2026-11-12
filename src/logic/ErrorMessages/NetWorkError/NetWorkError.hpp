@@ -7,6 +7,25 @@
 
 namespace NetWorkError
 {
+    namespace Go
+    {
+        inline bool handle_failed_to_start_the_go_redirect_server(LINE line_num, MESSAGE result_text, BUFFER buffer)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "Failed to start the Go redirect server.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+
+        inline bool handle_serve_file_fs_invalid_error(LINE line_num, MESSAGE result_text, BUFFER buffer)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "ServeFileFs invalid error.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+    }
+
     inline bool handle_wlan_open_handle_failed_error(LINE line_num, MESSAGE result_text, BUFFER buffer, NETRESULT result)
     {
         result_text += ErrorLogic::build_msg(line_num, "WlanOpenHandle with failed error: " + std::to_string(result) + '\n');

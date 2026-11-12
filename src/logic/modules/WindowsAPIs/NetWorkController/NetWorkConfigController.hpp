@@ -29,4 +29,6 @@
 #include "ServerPathRegisterGo.h"
 #include "CreateServerAndMsgGo.h"
 
+#include "ServeFileFS.h"
+
 #endif // NETWORKCONFIG_HPP
