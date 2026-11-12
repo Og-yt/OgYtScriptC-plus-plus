@@ -1,6 +1,10 @@
 package main
 
+/*
+#include <stdlib.h>
+*/
 import "C"
+
 import (
 	"net/http"
 	"os"
@@ -8,34 +12,38 @@ import (
 )
 
 //export ServeTLS
-func ServeTLS() {
+func ServeTLS(
 	port C.int,
 	route *C.char,
 	root *C.char,
 	fileName *C.char,
-} C.int {
+	certFile *C.char,
+	keyFile *C.char,
+) C.int {
 	goRoute := C.GoString(route)
 	goRoot := C.GoString(root)
 	goFilename := C.GoString(fileName)
 
-	fileSystem := os.DirFs(goRoot)
+	fileSystem := os.DirFS(goRoot)
 	mux := http.NewServeMux()
 
-	mux.http.HandleFunc(goRoute, func(
+	mux.HandleFunc(goRoute, func(
 		w http.ResponseWriter,
 		r *http.Request,
 	) {
-		http.ServeTLS(
+		http.ServeFileFS(
 			w,
 			r,
 			fileSystem,
-			goFilename
+			goFilename,
 		)
 	})
 
 	err := http.ListenAndServeTLS(
 		":" + strconv.Itoa(int(port)),
-		mux
+		C.GoString(certFile),
+		C.GoString(keyFile),
+		mux,
 	)
 
 	if err != nil {
