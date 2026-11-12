@@ -1,0 +1,44 @@
+{
+  "name": "project-commit-command",
+  "displayName": "Project Commit Command",
+  "description": "Commit all changes in the configured Git repository from the Command Palette.",
+  "version": "0.0.1",
+  "publisher": "ogyuto-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:project.commit"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "project.commit",
+        "title": "Project: Commit All Changes"
+      }
+    ],
+    "configuration": {
+      "title": "Project Commit Command",
+      "properties": {
+        "projectCommit.repositoryPath": {
+          "type": "string",
+          "default": "C:\\MyProject\\TransCompilerEditor",
+          "description": "Absolute path to the Git repository root to commit."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.8.3"
+  }
+}
