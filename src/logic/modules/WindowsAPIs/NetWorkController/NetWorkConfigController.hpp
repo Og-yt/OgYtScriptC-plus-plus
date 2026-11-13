@@ -31,5 +31,6 @@
 
 #include "ServeFileFS.h"
 #include "ServeTLS.h"
+#include "GoDNS.h"
 
 #endif // NETWORKCONFIG_HPP

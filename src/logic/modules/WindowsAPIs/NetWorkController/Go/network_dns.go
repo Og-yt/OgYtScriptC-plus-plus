@@ -37,5 +37,3 @@ func ResolveHost(
 
 	return C.CString(strings.Join(addresses, ","))
 }
-
-func main() {}

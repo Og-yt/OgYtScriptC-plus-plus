@@ -39,6 +39,7 @@ typedef GOCCHAR *PGOCCHAR;
 /* int */
 typedef GOINT GOPORT;
 typedef GOINT GOSTATUS;
+typedef GOINT GOTIMEOUTMS;
 
 typedef PGOCCHAR GOMODULENAME;
 

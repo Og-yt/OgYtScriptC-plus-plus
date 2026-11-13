@@ -21,6 +21,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 /* Start of preamble from import "C" comments.  */
 
 
+#line 3 "network_dns.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "network_http.go"
 
 #include <stdlib.h>
@@ -149,6 +155,7 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
+extern char* ResolveHost(char* hostname, int timeoutMs);
 extern int FetchHTTP(char* url, unsigned char** outData, size_t* outLen);
 extern int GetRequest(char* url);
 extern int GetNetworkInterfaces(unsigned char** outData, size_t* outLen);
