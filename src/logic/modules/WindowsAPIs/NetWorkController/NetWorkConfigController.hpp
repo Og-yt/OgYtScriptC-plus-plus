@@ -33,4 +33,6 @@
 #include "ServeTLS.h"
 #include "GoDNS.h"
 
+#include "CanonicalHeaderKey.h"
+
 #endif // NETWORKCONFIG_HPP
