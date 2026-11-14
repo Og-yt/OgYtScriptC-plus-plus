@@ -34,5 +34,6 @@
 #include "GoDNS.h"
 
 #include "CanonicalHeaderKey.h"
+#include "DetectContentType.h"
 
 #endif // NETWORKCONFIG_HPP

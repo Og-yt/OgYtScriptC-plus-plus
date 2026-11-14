@@ -101,6 +101,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "network_detect_content_type.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -179,6 +185,7 @@ extern int RedirectGo(int port, char* path, char* target, int status);
 extern int ServeFileFSGo(int port, char* route, char* root, char* filename);
 extern int ServeTLS(int port, char* route, char* root, char* fileName, char* certFile, char* keyFile);
 extern int CanonicalHeaderKeyGo(char* keyName);
+extern void DetectContentType(void);
 
 #ifdef __cplusplus
 }
