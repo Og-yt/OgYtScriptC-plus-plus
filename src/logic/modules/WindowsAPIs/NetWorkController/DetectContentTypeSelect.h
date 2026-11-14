@@ -3,7 +3,9 @@
 
 #include <windows.h>
 
+#include <cstdlib>
 #include <memory>
+#include <string>
 
 #include "GoNetModule.h"
 
@@ -12,8 +14,10 @@
 
 inline bool handle_detect_content_type_select_sub_func(GODATA data, GOLENGTH length, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {
-    if (data == NULL || length == NULL)
+    if (length < 0 || (data == NULL && length > 0))
     {
+        result_text += ErrorLogic::build_msg(line_num, "Invalid data or content length.\n");
+        ErrorLogic::highlight_line(buffer, line_num);
         return false;
     }
 
@@ -24,7 +28,7 @@ inline bool handle_detect_content_type_select_sub_func(GODATA data, GOLENGTH len
     }
 
     std::unique_ptr<REMOVEPOINTER, decltype(&FreeLibrary)> dll_owner(dll, &FreeLibrary);
-    using DECTCONTTYPESELECT = GONETAPIRESULT(*)(GODATA, GOLENGTH);
+    using DECTCONTTYPESELECT = char *(*)(GODATA, GOLENGTH);
     DECTCONTTYPESELECT dcts = reinterpret_cast<DECTCONTTYPESELECT>(GetProcAddress(dll, "DetectContentTypeSelect"));
     if (dcts == NULL)
     {
@@ -32,11 +36,17 @@ inline bool handle_detect_content_type_select_sub_func(GODATA data, GOLENGTH len
         return false;
     }
 
-    if (dcts(data, length) != 0)
+    std::unique_ptr<char, decltype(&std::free)> content_type(dcts(data, length), &std::free);
+    if (!content_type)
     {
+        result_text += ErrorLogic::build_msg(line_num, "DetectContentTypeSelect failed.\n");
+        ErrorLogic::highlight_line(buffer, line_num);
         return false;
     }
 
+    result_text += "Detected Content-Type: ";
+    result_text += content_type.get();
+    result_text += '\n';
     return true;
 }
 

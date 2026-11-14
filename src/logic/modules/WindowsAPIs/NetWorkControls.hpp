@@ -23,7 +23,13 @@ namespace NetWorkControl
     {
         namespace ServerControl
         {
-            /* サーバを作成する関数 */
+            /**
+             * 
+             * @brief CreateServerGo function
+             * 
+             * @param port
+             * 
+             */
             inline bool handle_create_server_go(const std::string &line,
                                                 int line_num,
                                                 std::string &result_text,
@@ -465,7 +471,9 @@ namespace NetWorkControl
                                                           int line_num,
                                                           std::string &result_text,
                                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                          bool is_imported)
+                                                          bool is_imported,
+                                                          const std::map<std::string, std::string> &str_vars,
+                                                          const std::map<std::string, int> &int_vars)
             {
                 if (!is_imported)
                 {
@@ -473,14 +481,53 @@ namespace NetWorkControl
                     return false;
                 }
 
-                static const std::regex detect_content_type_select_re("DetectContentTypeSelect\\(\\);");
+                static const std::regex detect_content_type_select_re(
+                    R"(^\s*DetectContentTypeSelect\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*([a-zA-Z_][a-zA-Z0-9_]*|-?[0-9]+)\s*\)\s*;\s*$)");
                 std::smatch match;
 
-                if (std::regex_search(line, match, detect_content_type_select_re))
+                if (std::regex_match(line, match, detect_content_type_select_re))
                 {
                     try
                     {
-                        //
+                        const std::string data_name = match[1].str();
+                        const auto data = str_vars.find(data_name);
+                        if (data == str_vars.end())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "'" + data_name + "' is not a defined string variable.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        const std::string length_value = match[2].str();
+                        int length = 0;
+                        const auto length_variable = int_vars.find(length_value);
+                        if (length_variable != int_vars.end())
+                        {
+                            length = length_variable->second;
+                        }
+                        else
+                        {
+                            size_t parsed_length = 0;
+                            length = std::stoi(length_value, &parsed_length);
+                            if (parsed_length != length_value.size())
+                            {
+                                result_text += ErrorLogic::build_msg(line_num, "Invalid content length.\n");
+                                ErrorLogic::highlight_line(buffer, line_num);
+                                return false;
+                            }
+                        }
+
+                        if (length < 0 || static_cast<size_t>(length) > data->second.size())
+                        {
+                            result_text += ErrorLogic::build_msg(line_num, "Content length must be between 0 and the data size.\n");
+                            ErrorLogic::highlight_line(buffer, line_num);
+                            return false;
+                        }
+
+                        WRITABLE writable_data(data->second.begin(), data->second.end());
+                        writable_data.push_back('\0');
+                        return handle_detect_content_type_select_sub_func(
+                            writable_data.data(), length, line_num, result_text, buffer);
                     }
                     catch (EX_IA ia)
                     {

@@ -17,6 +17,19 @@ includes interface names, up/down state, flags, MTU, hardware addresses, and IP 
 `GetWiFiInterfaces` uses the Windows WLAN API to report Wi-Fi interface GUIDs,
 descriptions, and connection states. Neither command changes system settings.
 
+## Content type detection
+
+Pass a string variable and its byte length to `DetectContentTypeSelect`. The
+detected MIME type is added to the output:
+
+```cpp
+string sampleData = "GIF89a";
+int sampleLength = 6;
+DetectContentTypeSelect(sampleData, sampleLength);
+```
+
+The length must not exceed the string's byte size.
+
 Rebuild the Go DLL after changing its exports from the repository root:
 
 ```powershell
