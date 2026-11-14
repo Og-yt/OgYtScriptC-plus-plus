@@ -31,6 +31,8 @@ inline bool handle_detect_content_type_sub_func(LINE line_num, MESSAGE result_te
     {
         return false;
     }
+
+    return true;
 }
 
 #endif // DETECTCONTENTYPE_H

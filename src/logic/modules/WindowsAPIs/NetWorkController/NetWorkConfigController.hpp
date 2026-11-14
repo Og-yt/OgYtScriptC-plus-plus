@@ -35,5 +35,6 @@
 
 #include "CanonicalHeaderKey.h"
 #include "DetectContentType.h"
+#include "DetectContentTypeSelect.h"
 
 #endif // NETWORKCONFIG_HPP
