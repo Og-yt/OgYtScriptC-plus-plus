@@ -410,6 +410,48 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "CanonicalHeaderKey");
                 return false;
             }
+
+            /**
+             * 
+             * @brief DetectContentType function
+             * 
+             */
+            inline bool handle_detect_content_type(const std::string &line,
+                                                   int line_num,
+                                                   std::string &result_text,
+                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                   bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "DetectContentType()");
+                    return false;
+                }
+
+                static const std::regex detect_content_type_re("DetectContentType\\(\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, detect_content_type_re))
+                {
+                    try
+                    {
+                        return handle_detect_content_type_sub_func(line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "DetectContentType");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "DetectContentType");
+                return false;
+            }
         }
 
         inline bool handle_start_net_work(const std::string &line,
