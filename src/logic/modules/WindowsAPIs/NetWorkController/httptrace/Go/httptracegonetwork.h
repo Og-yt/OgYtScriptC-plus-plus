@@ -27,6 +27,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "with_client_trace.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -88,6 +94,7 @@ extern "C" {
 #endif
 
 extern int GetHTPPConnectionTrace(char* pmethod, char* pURL);
+extern int WithClientTrace(char* pmethod, char* pURL);
 
 #ifdef __cplusplus
 }

@@ -9,6 +9,8 @@
 #include <mutex>
 #include <vector>
 
+using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
+
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 #define GOTESTDLL "src/logic/modules/WindowsAPIs/NetworkController/Test/Go/gonetwork.dll"
 #define GOCOOKIEDLL "src/logic/modules/WindowsAPIs/NetworkController/Cookie/Go/gonetwork.dll"
