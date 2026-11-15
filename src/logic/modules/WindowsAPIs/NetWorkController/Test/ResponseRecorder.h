@@ -16,7 +16,7 @@ inline bool handle_response_recorder_sub_func(GOMETHOD method, GOURL url, GOCONT
         return false;
     }
 
-    HMODULE dll = GoModuleImport(GONETDLL, line_num, result_text, buffer);
+    HMODULE dll = GoModuleImport(GOTESTDLL, line_num, result_text, buffer);
     if (dll == NULL)
     {
         return false;

@@ -17,7 +17,7 @@ inline bool handle_new_tls_server_sub_func(GOMESSAGE message, LINE line_num, MES
         return false;
     }
 
-    HMODULE dll = GoModuleImport(GONETDLL, line_num, result_text, buffer);
+    HMODULE dll = GoModuleImport(GOTESTDLL, line_num, result_text, buffer);
     if (dll == NULL)
     {
         return false;
