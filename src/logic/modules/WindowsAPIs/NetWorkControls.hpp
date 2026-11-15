@@ -481,8 +481,7 @@ namespace NetWorkControl
                     return false;
                 }
 
-                static const std::regex detect_content_type_select_re(
-                    R"(^\s*DetectContentTypeSelect\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*([a-zA-Z_][a-zA-Z0-9_]*|-?[0-9]+)\s*\)\s*;\s*$)");
+                static const std::regex detect_content_type_select_re(R"(^\s*DetectContentTypeSelect\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*([a-zA-Z_][a-zA-Z0-9_]*|-?[0-9]+)\s*\)\s*;\s*$)");
                 std::smatch match;
 
                 if (std::regex_match(line, match, detect_content_type_select_re))

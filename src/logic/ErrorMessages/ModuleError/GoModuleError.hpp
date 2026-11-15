@@ -5,6 +5,14 @@
 
 namespace GoModuleError
 {
+    inline bool handle_failed_error(LINE line_num, MESSAGE result_text, BUFFER buffer, GOFUNCNAME funcName)
+    {
+        result_text += ErrorLogic::build_msg(line_num, funcName + " failed.\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
+
     inline bool handle_go_net_module_loading_error(GODLL dllName, DWORD error_code, LINE line_num, MESSAGE result_text, BUFFER buffer)
     {
         result_text += ErrorLogic::build_msg(
