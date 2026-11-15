@@ -7,6 +7,9 @@
 /* Cookie function */
 #include "Cookie/CookieNew.h"
 
+/* HTTPTrace */
+#include "httptrace/GetHTTPConnectionTrace.h"
+
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"
 #include "WlanSetPsdIEDataList.hpp"
