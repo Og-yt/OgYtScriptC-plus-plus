@@ -9,6 +9,7 @@
 
 /* HTTPTrace */
 #include "httptrace/GetHTTPConnectionTrace.h"
+#include "httptrace/WithClientTrace.h"
 
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"
