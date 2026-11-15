@@ -9,12 +9,13 @@
 #include <mutex>
 #include <vector>
 
-using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
-
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
 #define GOTESTDLL "src/logic/modules/WindowsAPIs/NetworkController/Test/Go/gonetwork.dll"
 #define GOCOOKIEDLL "src/logic/modules/WindowsAPIs/NetworkController/Cookie/Go/gonetwork.dll"
-#define GOHTTPTRACEDLL"src/logic/modules/WindowsAPIs/NetworkController/httptrace/Go/gonetwork.dll"
+#define GOHTTPTRACEDLL "src/logic/modules/WindowsAPIs/NetworkController/httptrace/Go/gonetwork.dll"
+#define GOHTTPUTILITYDLL "src/logic/modules/WindowsAPIs/NetworkController/HTTPUtility/Go/gonetwork.dll"
+
+using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
 
 typedef int (*GONETWORK)(void);
 typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
