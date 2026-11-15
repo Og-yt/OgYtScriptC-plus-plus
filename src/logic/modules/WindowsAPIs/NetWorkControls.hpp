@@ -21,14 +21,62 @@ namespace NetWorkControl
 {
     namespace Go
     {
+        namespace Test
+        {
+            /**
+             *
+             * @brief NewTLSServer function
+             *
+             * @param message
+             *
+             */
+            inline bool handle_new_tls_server(const std::string &line,
+                                              int line_num,
+                                              std::string &result_text,
+                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                              bool is_imported,
+                                              const std::map<std::string, std::string> &str_vars)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewTLSServer()");
+                    return false;
+                }
+
+                static const std::regex new_tls_server_re("NewTLSServer\\(\\s*([^;]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, new_tls_server_re))
+                {
+                    try
+                    {
+                        return handle_new_tls_server_sub_func(UCharToStringMatch(str_vars, 1, match), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewTLSServer");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewTLSServer");
+                return false;
+            }
+        }
+
         namespace ServerControl
         {
             /**
-             * 
+             *
              * @brief CreateServerGo function
-             * 
+             *
              * @param port
-             * 
+             *
              */
             inline bool handle_create_server_go(const std::string &line,
                                                 int line_num,
@@ -182,12 +230,12 @@ namespace NetWorkControl
 
             /**
              * @brief Redirect() function
-             * 
+             *
              * @param
              * @param
              * @param
              * @param
-             * 
+             *
              */
             inline bool handle_redirect(const std::string &line,
                                         int line_num,
@@ -228,12 +276,12 @@ namespace NetWorkControl
 
             /**
              * @brief ServeFileFs() function
-             * 
+             *
              * @param
              * @param
              * @param
              * @param
-             * 
+             *
              */
             inline bool handle_serve_file_fs(const std::string &line,
                                              int line_num,
@@ -276,15 +324,15 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief ServeTLS() function
-             * 
+             *
              * @param
              * @param
              * @param
              * @param
              * @param
-             * 
+             *
              */
             inline bool handle_serve_tls(const std::string &line,
                                          int line_num,
@@ -325,12 +373,12 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief GoDNS function
-             * 
+             *
              * @param
              * @param
-             * 
+             *
              */
             inline bool handle_go_dns(const std::string &line,
                                       int line_num,
@@ -373,11 +421,11 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief CanonicalHeaderKey function
-             * 
+             *
              * @param rawKey
-             * 
+             *
              */
             inline bool handle_canonical_header_key(const std::string &line,
                                                     int line_num,
@@ -418,9 +466,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief DetectContentType function
-             * 
+             *
              */
             inline bool handle_detect_content_type(const std::string &line,
                                                    int line_num,
@@ -460,12 +508,12 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * DetectContentTypeSelect function
-             * 
+             *
              * @param data
              * @param length
-             * 
+             *
              */
             inline bool handle_detect_content_type_select(const std::string &line,
                                                           int line_num,
@@ -539,7 +587,7 @@ namespace NetWorkControl
                         return false;
                     }
                 }
-                
+
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "DetectContentTypeSelect");
                 return false;
             }

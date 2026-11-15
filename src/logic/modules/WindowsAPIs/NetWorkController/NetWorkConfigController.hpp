@@ -1,6 +1,9 @@
 #ifndef NETWORKCONFIG_HPP
 #define NETWORKCONFIG_HPP
 
+/* Test functions */
+#include "TestConfig.hpp"
+
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"
 #include "WlanSetPsdIEDataList.hpp"
