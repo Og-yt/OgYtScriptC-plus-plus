@@ -10,6 +10,8 @@
 #include <vector>
 
 #define GONETDLL "src/logic/modules/WindowsAPIs/NetworkController/Go/gonetwork.dll"
+#define GOTESTDLL "src/logic/modules/WindowsAPIs/NetworkController/Test/Go/gonetwork.dll"
+#define GOCOOKIEDLL "src/logic/modules/WindowsAPIs/NetworkController/Cookie/Go/gonetwork.dll"
 
 typedef int (*GONETWORK)(void);
 typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
