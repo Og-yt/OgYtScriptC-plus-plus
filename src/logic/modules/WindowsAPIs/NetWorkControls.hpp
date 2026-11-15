@@ -116,6 +116,56 @@ namespace NetWorkControl
             }
         }
 
+        namespace Cookie
+        {
+            /**
+             * 
+             * @brief CookieNew function
+             * 
+             * @param cookieName
+             * @param value1
+             * @param value2
+             * 
+             */
+            inline bool handle_cookie_new(const std::string &line,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported,
+                                          const std::map<std::string, std::string> &str_vars)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "CookieNew()");
+                    return false;
+                }
+
+                static const std::regex cookie_new_re("CookieNew\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, cookie_new_re))
+                {
+                    try
+                    {
+                        return handle_cookie_new_sub_func(UCharToStringMatch(str_vars, 1, match), UCharToStringMatch(str_vars, 2, match), UCharToStringMatch(str_vars, 3, match), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "CookieNew");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "CookieNew");
+                return false;
+            }
+        }
+
         namespace ServerControl
         {
             /**

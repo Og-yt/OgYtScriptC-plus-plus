@@ -4,6 +4,9 @@
 /* Test functions */
 #include "TestConfig.hpp"
 
+/* Cookie function */
+#include "Cookie/CookieNew.h"
+
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"
 #include "WlanSetPsdIEDataList.hpp"
