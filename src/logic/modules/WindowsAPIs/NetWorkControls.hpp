@@ -67,6 +67,53 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewTLSServer");
                 return false;
             }
+
+            /**
+             * 
+             * @brief ResponseRecorder function
+             * 
+             * @param method
+             * @param url
+             * @param contentType
+             * 
+             */
+            inline bool handle_response_recorder(const std::string &line,
+                                                 int line_num,
+                                                 std::string &result_text,
+                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                 bool is_imported,
+                                                 const std::map<std::string, std::string> &str_vars)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "ResponseRecorder()");
+                    return false;
+                }
+
+                static const std::regex response_recorder_re("ResponseRecorder\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, response_recorder_re))
+                {
+                    try
+                    {
+                        return handle_response_recorder_sub_func(UCharToStringMatch(str_vars, 1, match), UCharToStringMatch(str_vars, 2, match), UCharToStringMatch(str_vars, 3, match), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "ResponseRecorder");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ResponseRecorder");
+                return false;
+            }
         }
 
         namespace ServerControl

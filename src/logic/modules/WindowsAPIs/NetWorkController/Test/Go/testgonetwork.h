@@ -27,6 +27,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "test_network_response_recorder.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -88,6 +94,7 @@ extern "C" {
 #endif
 
 extern int TestGoNewTLSServer(char* pmessage);
+extern int ResponseRecorder(char* pmethod, char* PURL, char* PcontentType);
 
 #ifdef __cplusplus
 }
