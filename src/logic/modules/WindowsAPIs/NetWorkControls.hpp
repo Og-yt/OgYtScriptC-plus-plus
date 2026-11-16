@@ -506,6 +506,51 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewChunkedReader");
                 return false;
             }
+
+            /**
+             * 
+             * @brief NewChunkedWriter
+             * 
+             * @param message
+             * 
+             */
+            inline bool handle_new_chunked_writer(const std::string &line,
+                                                  int line_num,
+                                                  std::string &result_text,
+                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                  bool is_imported,
+                                                  const std::map<std::string, std::string> &str_vars)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewChunkedWriter()");
+                    return false;
+                }
+
+                static const std::regex new_chunked_writer_re("NewChunkedWriter\\(\\s*([^;]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, new_chunked_writer_re))
+                {
+                    try
+                    {
+                        return handle_new_chunked_writer_sub_func(UCharToStringMatch(str_vars, 1, match), line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewChunkedWriter");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewChunkedWriter");
+                return false;
+            }
         }
 
         namespace ServerControl

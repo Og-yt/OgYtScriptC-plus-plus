@@ -17,6 +17,7 @@
 #include "HTTPUtility/DumpResponse.h"
 #include "HTTPUtility/ReverseProxy.h"
 #include "HTTPUtility/NewChunkedReader.h"
+#include "HTTPUtility/NewChunkedWriter.h"
 
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"
