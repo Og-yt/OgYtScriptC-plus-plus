@@ -55,4 +55,6 @@
 #include "DetectContentType.h"
 #include "DetectContentTypeSelect.h"
 
+#include "Hijacker.h"
+
 #endif // NETWORKCONFIG_HPP

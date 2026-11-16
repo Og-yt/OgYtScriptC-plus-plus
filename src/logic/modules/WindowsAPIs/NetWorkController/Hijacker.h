@@ -6,7 +6,7 @@
 #include "../../../ErrorLogic.hpp"
 #include "../../../ErrorMessages/Messages.hpp"
 
-inline bool handle_hijacker_sub_func(GOPORT port, LINE line_num, MESSAGE result_text, BUFFER buffer)
+inline bool handle_hijacker_sub_func(PCHAR port, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {
     if (port == NULL)
     {
@@ -20,7 +20,7 @@ inline bool handle_hijacker_sub_func(GOPORT port, LINE line_num, MESSAGE result_
     }
 
     REMOVEPTR_PTR dll_owner(dll, &FreeLibrary);
-    using HIJACKER = GONETAPIRESULT(*)(GOPORT);
+    using HIJACKER = GONETAPIRESULT(*)(PCHAR);
     HIJACKER hijacker = reinterpret_cast<HIJACKER>(GetProcAddress(dll, "Hijacker"));
     if (hijacker == NULL)
     {
