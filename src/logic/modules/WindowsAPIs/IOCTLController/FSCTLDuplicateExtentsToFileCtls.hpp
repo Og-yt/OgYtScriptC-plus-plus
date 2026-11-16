@@ -14,16 +14,6 @@
 
 #define ERROR_EXCL_SET_HASH_TABLE_FAILED __MSABI_LONG(43900)
 
-#ifndef DUPLICATE_EXTENTS_DATA
-typedef struct _DUPLICATE_EXTENTS_DATA
-{
-    HANDLE fileHandle;
-    LARGE_INTEGER sourceFileOffSet;
-    LARGE_INTEGER TargetFileOffSet;
-    LARGE_INTEGER ByteCount;
-} DUPLICATE_EXTENTS_DATA, *PDUPLICATE_EXTENTS_DATA;
-#endif
-
 DWORD GetVolumeClusterSize(const std::wstring& file_path)
 {
     wchar_t volumePath[MAX_PATH] = {0};
@@ -118,9 +108,9 @@ inline bool handle_fsctl_duplicate_extents_to_file_control(std::smatch match,
     }
 
     DUPLICATE_EXTENTS_DATA dupdata = {0};
-    dupdata.fileHandle = hSource;
-    dupdata.sourceFileOffSet.QuadPart = sourceOffSetBytes;
-    dupdata.TargetFileOffSet.QuadPart = destOffSetBytes;
+    dupdata.FileHandle = hSource;
+    dupdata.SourceFileOffset.QuadPart = sourceOffSetBytes;
+    dupdata.TargetFileOffset.QuadPart = destOffSetBytes;
     dupdata.ByteCount.QuadPart = bytesToClone;
 
     DWORD bytesReturned = 0;

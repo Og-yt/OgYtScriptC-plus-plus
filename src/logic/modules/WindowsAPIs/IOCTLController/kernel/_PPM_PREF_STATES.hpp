@@ -19,7 +19,7 @@ typedef struct
     ULONG PStateContext;
     LONG *TStateHandler;
     LONG TStateContext;
-    LONG unsigned *FeedbackHandler;
+    ULONG *FeedbackHandler;
     PPM_PERF_STATE State[1];
 } PPM_PERF_STATES, *PPPM_PERF_STATES;
 

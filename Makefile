@@ -1,10 +1,30 @@
-# 誤ったアーキテクチャ(aarch64)の混入を防ぐため、正しいパスを明示的に指定します
-export PKG_CONFIG_PATH := C:\msys64\mingw64\lib\pkgconfig;C:\msys64\mingw64\share\pkgconfig
+ARCH ?= arm64
 
+ifeq ($(ARCH),arm64)
+MSYS2_PREFIX = C:/msys64/clangarm64
+CXX = $(MSYS2_PREFIX)/bin/clang++.exe
+CC = $(MSYS2_PREFIX)/bin/clang.exe
+PKG_CONFIG = $(MSYS2_PREFIX)/bin/pkg-config.exe
+export PKG_CONFIG_PATH := $(MSYS2_PREFIX)/lib/pkgconfig;$(MSYS2_PREFIX)/share/pkgconfig
+ASM_SRCS = src/logic/modules/Mathematics/aarch64.S \
+	   src/logic/modules/Assemblys/Print/AsmPrint-aarch64.S
+IPV4_IMPORT_LIB = src/logic/modules/WindowsAPIs/NetWorkController/Assembly/core/ipv4.lib
+RPC_CFLAGS = -D__RPC_WIN64__
+else ifeq ($(ARCH),x86_64)
+export PKG_CONFIG_PATH := C:/msys64/mingw64/lib/pkgconfig;C:/msys64/mingw64/share/pkgconfig
 CXX = g++
 CC = gcc
-CXXFLAGS = -Wall -Wextra -O2 -std=c++17 -Iinclude $(shell pkg-config --cflags gtkmm-4.0)
-LIBS = $(shell pkg-config --libs gtkmm-4.0) -lole32 -loleaut32 -lpdh -lwlanapi -lbthprops -lws2_32 -lrpcns4 -lrpcrt4 -lwinmm
+PKG_CONFIG = pkg-config
+RPC_CFLAGS =
+ASM_SRCS = src/logic/modules/Mathematics/x86-64.ASM \
+	   src/logic/modules/Assemblys/Print/AsmPrint.asm
+else
+$(error Unsupported ARCH '$(ARCH)'; use x86_64 or arm64)
+endif
+
+CXXFLAGS = -Wall -Wextra -O2 -std=c++17 -Iinclude $(shell $(PKG_CONFIG) --cflags gtkmm-4.0)
+LIBS = $(shell $(PKG_CONFIG) --libs gtkmm-4.0) -lole32 -loleaut32 -lpdh -lwlanapi -lbthprops -lws2_32 -lrpcns4 -lrpcrt4 -lwinmm
+LIBS += $(IPV4_IMPORT_LIB)
 WIDL ?= widl
 
 # 実行ファイル名
@@ -21,19 +41,17 @@ GO_NETWORK_SOURCE_NAMES = $(notdir $(GO_NETWORK_SOURCES))
 RPC_IDL = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface.idl
 RPC_HEADER = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface.h
 RPC_SERVER_STUB = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.c
-RPC_SERVER_STUB_OBJ = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.o
+RPC_SERVER_STUB_OBJ = src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.$(ARCH).o
 
 # ソースファイルのリスト
 SRCS = main.cpp \
 	   src/logic/modules/WindowsAPIs/ServiceInterfacesController/RpcServer.cpp \
 
-ASM_SRCS = src/logic/modules/Mathematics/x86-64.ASM \
-	   src/logic/modules/Assemblys/Print/AsmPrint.asm
-
 # オブジェクトファイル名のリバース生成
 ASM_OBJS = $(patsubst %.ASM,%.o,$(filter %.ASM,$(ASM_SRCS))) \
-	   $(patsubst %.asm,%.o,$(filter %.asm,$(ASM_SRCS)))
-OBJS = $(SRCS:.cpp=.o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ)
+	   $(patsubst %.asm,%.o,$(filter %.asm,$(ASM_SRCS))) \
+	   $(patsubst %.S,%.o,$(filter %.S,$(ASM_SRCS)))
+OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ)
 
 ifeq ($(OS),Windows_NT)
 RM = cmd /C del /Q /F
@@ -53,13 +71,16 @@ $(RPC_HEADER): $(RPC_IDL)
 $(RPC_SERVER_STUB): $(RPC_IDL) $(RPC_HEADER)
 	$(WIDL) --win64 -s -o $@ $<
 
-main.o src/logic/modules/WindowsAPIs/ServiceInterfacesController/RpcServer.o: $(RPC_HEADER)
+$(SRCS:.cpp=.$(ARCH).o): $(RPC_HEADER)
 
 $(RPC_SERVER_STUB_OBJ): $(RPC_SERVER_STUB) $(RPC_HEADER)
-	$(CC) -Isrc/logic/modules/WindowsAPIs/ServiceInterfacesController -c $< -o $@
+	$(CC) $(RPC_CFLAGS) -Isrc/logic/modules/WindowsAPIs/ServiceInterfacesController -c $< -o $@
 
 # 個別のコンパイルルール
-%.o: %.cpp
+%.arm64.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+%.x86_64.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 %.o: %.ASM
@@ -68,8 +89,20 @@ $(RPC_SERVER_STUB_OBJ): $(RPC_SERVER_STUB) $(RPC_HEADER)
 %.o: %.asm
 	$(CXX) -x assembler -c $< -o $@
 
+%.o: %.S
+	$(CXX) -c $< -o $@
+
 clean:
-	$(RM) $(OBJS) $(TARGET) $(RPC_HEADER) $(RPC_SERVER_STUB)
+	$(RM) $(OBJS) \
+		main.x86_64.o main.arm64.o \
+		src/logic/modules/WindowsAPIs/ServiceInterfacesController/RpcServer.x86_64.o \
+		src/logic/modules/WindowsAPIs/ServiceInterfacesController/RpcServer.arm64.o \
+		src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.x86_64.o \
+		src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.arm64.o \
+		src/logic/modules/Mathematics/x86-64.o src/logic/modules/Mathematics/aarch64.o \
+		src/logic/modules/Assemblys/Print/AsmPrint.o \
+		src/logic/modules/Assemblys/Print/AsmPrint-aarch64.o \
+		$(TARGET) $(RPC_HEADER) $(RPC_SERVER_STUB)
 
 # Windowsでの実行用
 run: all

@@ -21,7 +21,10 @@ inline bool handle_wlan_set_psd_ie_data_list_sub_func(SENDDATA a1, SENDDATA a2, 
         return true;
     }
 
-    const BYTE payLoad[] = {a1, a2, a3};
+    const BYTE payLoad[] = {
+        static_cast<BYTE>(a1),
+        static_cast<BYTE>(a2),
+        static_cast<BYTE>(a3)};
     const size_t descriptorOffset = offsetof(WLAN_RAW_DATA_LIST, DataList);
     const size_t descriptorSize = sizeof(((PWLAN_RAW_DATA_LIST)NULL)->DataList[0]);
     const size_t totalSize = descriptorOffset + descriptorSize + sizeof(payLoad);
