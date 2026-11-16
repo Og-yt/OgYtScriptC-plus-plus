@@ -12,8 +12,9 @@
 #include "httptrace/WithClientTrace.h"
 
 /* HTTPUtility */
-#include "httputility/DumpRequest.h"
+#include "HTTPUtility/DumpRequest.h"
 #include "HTTPUtility/DumpRequestOut.h"
+#include "HTTPUtility/DumpResponse.h"
 
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"

@@ -33,6 +33,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "http_utility_network_dump_response.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -95,6 +101,7 @@ extern "C" {
 
 extern int DumpRequest(char* pmethod, char* pHostName);
 extern int DumpRequestOut(char* pmethod, char* pURL);
+extern int DumpResponse(void);
 
 #ifdef __cplusplus
 }
