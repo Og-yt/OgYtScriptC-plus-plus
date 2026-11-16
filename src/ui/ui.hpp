@@ -189,7 +189,7 @@ private:
         std::regex auto_script_re("\\b(CtrlKeyControl|ShiftKeyControl|WindowsKey|AltKeyControl|EscapeKeyControl|MouseControlSetCursorPositionN|OpenCMD)\\b");
 
         // NET
-        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace)\\b");
+        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut)\\b");
 
         // Security
         std::regex security_re("\\b(GetFileAclRust|FileAccessRightControl)\\b");
@@ -2241,6 +2241,20 @@ private:
             else if (line.find("WithClientTrace") == 0)
             {
                 if (!NetWorkControl::Go::HTTPTrace::handle_with_client_trace(line, lineCount, resultText, buffer, net_imported, str_vars))
+                {
+                    break;
+                }
+            }
+            else if (line.find("DumpRequest") == 0)
+            {
+                if (!NetWorkControl::Go::HTTPUtility::handle_dump_request(line, lineCount, resultText, buffer, net_imported, str_vars))
+                {
+                    break;
+                }
+            }
+            else if (line.find("DumpRequestOut") == 0)
+            {
+                if (!NetWorkControl::Go::HTTPUtility::handle_dump_request_out(line, lineCount, resultText, buffer, net_imported, str_vars))
                 {
                     break;
                 }
