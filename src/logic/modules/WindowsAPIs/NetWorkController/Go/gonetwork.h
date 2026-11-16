@@ -119,6 +119,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "network_server_shutdown.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -200,6 +206,7 @@ extern void DetectContentType(void);
 extern char* DetectContentTypeSelect(char* data, int length);
 extern int ListenAndServe(char* pport, char* pmessage);
 extern int Hijacker(char* cPort);
+extern void ServerShutdown(void);
 
 #ifdef __cplusplus
 }

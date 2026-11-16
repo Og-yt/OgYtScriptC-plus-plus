@@ -56,5 +56,6 @@
 #include "DetectContentTypeSelect.h"
 
 #include "Hijacker.h"
+#include "ServerShutdown.h"
 
 #endif // NETWORKCONFIG_HPP
