@@ -19,6 +19,9 @@
 #include "HTTPUtility/NewChunkedReader.h"
 #include "HTTPUtility/NewChunkedWriter.h"
 
+/* fCGI */
+#include "fCGI/ProcessEnv.h"
+
 
 #include "WlanEnumeratorInterfaces.hpp"
 #include "WlanExtractPsdIEDataList.hpp"

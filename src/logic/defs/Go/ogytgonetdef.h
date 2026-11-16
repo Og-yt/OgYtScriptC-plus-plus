@@ -14,6 +14,7 @@
 #define GOCOOKIEDLL "src/logic/modules/WindowsAPIs/NetworkController/Cookie/Go/gonetwork.dll"
 #define GOHTTPTRACEDLL "src/logic/modules/WindowsAPIs/NetworkController/httptrace/Go/gonetwork.dll"
 #define GOHTTPUTILITYDLL "src/logic/modules/WindowsAPIs/NetworkController/HTTPUtility/Go/gonetwork.dll"
+#define GOFCGIDLL "src/logic/modules/WindowsAPIs/NetworkController/fCGI/Go/gonetwork.dll"
 
 using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
 
@@ -78,5 +79,7 @@ typedef PGOCHAR GOURL;
 typedef PGOCHAR GOCONTENTTYPE;
 typedef PGOCHAR GOCOOKIENAME;
 typedef PGOCHAR GOCOOKIEVALUE;
+typedef PGOCHAR GOKEY;
+typedef PGOCHAR GOVALUE;
 
 #endif // OGYTGONETDEF_H
