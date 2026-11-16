@@ -1539,6 +1539,47 @@ namespace NetWorkControl
         }
     }
 
+    namespace Assembly
+    {
+        inline bool handle_build_ipv4_header_ASM(const std::string &line,
+                                                 int line_num,
+                                                 std::string &result_text,
+                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                 bool is_imported,
+                                                 const std::map<std::string, std::string> &str_vars)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "BuildIPv4HeaderASM()");
+                return false;
+            }
+
+            static const std::regex build_ipv4_header_asm_re("BuildIPv4HeaderASM\\(\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, build_ipv4_header_asm_re))
+            {
+                try
+                {
+                    return BuildIPv4Header(PUCharToStringMatch(str_vars, 1, match));
+                }
+                catch (EX_IA ia)
+                {
+                    NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "BuildIPv4HeaderASM");
+                    return false;
+                }
+            }
+
+            NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "BuildIPv4HeaderASM");
+            return false;
+        }
+    }
+
     inline bool handle_wlan_enumerator_interfaces(const std::string &line,
                                                   int line_num,
                                                   std::string &result_text,

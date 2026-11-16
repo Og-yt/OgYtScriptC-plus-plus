@@ -191,6 +191,9 @@ private:
         // NET
         std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut|DumpResponse|ReverseProxy|NewChunkedReader|NewChunkedWriter|Hijacker|ServerShutdown|ProcessEnv)\\b");
 
+        // AssemblyNET
+        std::regex assembly_net_re("\\b(BuildIPv4HeaderASM)\\b");
+
         // Security
         std::regex security_re("\\b(GetFileAclRust|FileAccessRightControl)\\b");
 
@@ -243,6 +246,7 @@ private:
         apply_style(rpc_re, "special");
         apply_style(security_re, "special");
         apply_style(desk_ctrl_re, "special");
+        apply_style(assembly_net_re, "special");
 
         // 型の後に続く変数名をハイライト (キャプチャグループ 2 を使用)
         auto decl_begin = std::sregex_iterator(raw_text.begin(), raw_text.end(), var_decl_re);
@@ -2304,6 +2308,19 @@ private:
             else if (line.find("ProcessEnv") == 0)
             {
                 if (!NetWorkControl::Go::ServerControl::handle_process_env(line, lineCount, resultText, buffer, net_imported, str_vars))
+                {
+                    break;
+                }
+            }
+
+            /**
+             * 
+             * @brief Assembly NetworkAPI
+             * 
+             */
+            else if (line.find("BuildIPv4HeaderASM") == 0)
+            {
+                if (!NetWorkControl::Assembly::handle_build_ipv4_header_ASM(line, lineCount, resultText, buffer, net_imported, str_vars))
                 {
                     break;
                 }

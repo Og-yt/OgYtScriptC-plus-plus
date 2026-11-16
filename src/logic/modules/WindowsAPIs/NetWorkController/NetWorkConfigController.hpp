@@ -62,4 +62,7 @@
 #include "Hijacker.h"
 #include "ServerShutdown.h"
 
+/* Assembly */
+#include "Assembly/AssemblyNetWork.h"
+
 #endif // NETWORKCONFIG_HPP
