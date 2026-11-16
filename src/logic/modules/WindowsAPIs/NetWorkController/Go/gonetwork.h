@@ -95,12 +95,6 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
-#line 3 "network_canonical_header_key.go"
-
-#include <stdlib.h>
-
-#line 1 "cgo-generated-wrapper"
-
 #line 3 "network_detect_content_type.go"
 
 #include <stdlib.h>
@@ -114,6 +108,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 #line 1 "cgo-generated-wrapper"
 
 #line 3 "network_listen_and_serve.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "network_hijacker.go"
 
 #include <stdlib.h>
 
@@ -196,10 +196,10 @@ extern int CreateServerGo(char* portNum);
 extern int RedirectGo(int port, char* path, char* target, int status);
 extern int ServeFileFSGo(int port, char* route, char* root, char* filename);
 extern int ServeTLS(int port, char* route, char* root, char* fileName, char* certFile, char* keyFile);
-extern int CanonicalHeaderKeyGo(char* keyName);
 extern void DetectContentType(void);
 extern char* DetectContentTypeSelect(char* data, int length);
 extern int ListenAndServe(char* pport, char* pmessage);
+extern int Hijacker(char* cPort);
 
 #ifdef __cplusplus
 }
