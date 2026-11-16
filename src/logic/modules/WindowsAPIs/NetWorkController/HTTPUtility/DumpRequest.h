@@ -1,15 +1,12 @@
 #ifndef DUMPREQUEST_H
 #define DUMPREQUEST_H
 
-#include <windows.h>
-#include <memory>
-
 #include "../GoNetModule.h"
 
 #include "../../../../ErrorLogic.hpp"
 #include "../../../../ErrorMessages/Messages.hpp"
 
-inline bool handle_dumo_request_sub_func(GOMETHOD method, GOHOSTNAME hostName, LINE line_num, MESSAGE result_text, BUFFER buffer)
+inline bool handle_dump_request_sub_func(GOMETHOD method, GOHOSTNAME hostName, LINE line_num, MESSAGE result_text, BUFFER buffer)
 {
     if (method == NULL || hostName == NULL)
     {
