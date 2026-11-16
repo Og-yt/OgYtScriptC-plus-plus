@@ -189,7 +189,7 @@ private:
         std::regex auto_script_re("\\b(CtrlKeyControl|ShiftKeyControl|WindowsKey|AltKeyControl|EscapeKeyControl|MouseControlSetCursorPositionN|OpenCMD)\\b");
 
         // NET
-        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut|DumpResponse|ReverseProxy)\\b");
+        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut|DumpResponse|ReverseProxy|NewChunkedReader)\\b");
 
         // Security
         std::regex security_re("\\b(GetFileAclRust|FileAccessRightControl)\\b");
@@ -2269,6 +2269,13 @@ private:
             else if (line.find("ReverseProxy") == 0)
             {
                 if (!NetWorkControl::Go::HTTPUtility::handle_reverse_proxy(line, lineCount, resultText, buffer, net_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("NewChunkedReader") == 0)
+            {
+                if (!NetWorkControl::Go::HTTPUtility::handle_new_chunked_reader(line, lineCount, resultText, buffer, net_imported))
                 {
                     break;
                 }

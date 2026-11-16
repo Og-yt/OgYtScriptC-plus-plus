@@ -264,12 +264,12 @@ namespace NetWorkControl
         namespace HTTPUtility
         {
             /**
-             * 
+             *
              * @brief DumpRequest function
-             * 
+             *
              * @param method
              * @param hostName
-             * 
+             *
              */
             inline bool handle_dump_request(const std::string &line,
                                             int line_num,
@@ -310,12 +310,12 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief DumpRequestOut function
-             * 
+             *
              * @param method
              * @param url
-             * 
+             *
              */
             inline bool handle_dump_request_out(const std::string &line,
                                                 int line_num,
@@ -356,9 +356,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief DumpResponse function
-             * 
+             *
              */
             inline bool handle_dump_response(const std::string &line,
                                              int line_num,
@@ -398,9 +398,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief ReverseProxy function
-             * 
+             *
              */
             inline bool handle_reverse_proxy(const std::string &line,
                                              int line_num,
@@ -436,6 +436,74 @@ namespace NetWorkControl
                 }
 
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ReverseProxy");
+                return false;
+            }
+
+            /**
+             *
+             * @brief NewChunkedReader function
+             *
+             * @param data
+             * @param length
+             * @param outLen
+             *
+             */
+            inline bool handle_new_chunked_reader(const std::string &line,
+                                                  int line_num,
+                                                  std::string &result_text,
+                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                  bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewChunkedReader()");
+                    return false;
+                }
+
+                static const std::regex new_chunked_reader_re("NewChunkedReader\\(\\)");
+                std::smatch match;
+
+                if (std::regex_search(line, match, new_chunked_reader_re))
+                {
+                    try
+                    {
+                        char chunked_data[] = "\x34\x0d\x0a"
+                                              "Wiki"
+                                              "\x0d\x0a"
+                                              "\x35\x0d\x0a"
+                                              "pedia"
+                                              "\x0d\x0a"
+                                              "\x30\x0d\x0a\x0d\x0a";
+                        int input_len = sizeof(chunked_data) - 1;
+                        int out_len = 0;
+
+                        char *decoded = handle_new_chunked_reader_sub_func(chunked_data, input_len, &out_len, line_num, result_text, buffer);
+
+                        if (decoded != NULL && out_len > 0)
+                        {
+                            result_text += "Success";
+                            free(decoded);
+                        }
+                        else
+                        {
+                            result_text += "Failed to decode chunked data.\n";
+                        }
+
+                        return false;
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewChunkedReader");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewChunkedReader");
                 return false;
             }
         }

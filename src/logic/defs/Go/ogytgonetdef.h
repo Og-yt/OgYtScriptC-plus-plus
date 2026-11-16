@@ -33,6 +33,8 @@ typedef int GONETAPIRESULT, GOINT;
 typedef char GOCHAR;
 typedef unsigned char GOUCHAR;
 
+typedef GOINT *PGOINT;
+
 /* unsigned char* */
 typedef GOUCHAR *PGOUCHAR;
 
@@ -47,6 +49,9 @@ typedef GOINT GOPORT;
 typedef GOINT GOSTATUS;
 typedef GOINT GOTIMEOUTMS;
 typedef GOINT GOLENGTH;
+
+/* *int */
+typedef PGOINT GOOUTLEN;
 
 typedef PGOCCHAR GOMODULENAME;
 
