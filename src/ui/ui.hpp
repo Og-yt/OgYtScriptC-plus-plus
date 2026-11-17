@@ -204,7 +204,7 @@ private:
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // FileControl
-        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW)\\b");
+        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2481,6 +2481,13 @@ private:
             else if (line.find("GetDiskFreeSpaceW") == 0)
             {
                 if (!FileControl::handle_get_disk_free_space_w(line, lineCount, resultText, buffer, file_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("GetDriveTypeW") == 0)
+            {
+                if (!FileControl::handle_get_drive_type_w(line, lineCount, resultText, buffer, file_imported))
                 {
                     break;
                 }
