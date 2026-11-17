@@ -9,5 +9,6 @@
 #include "FileTimeToLocalFileTime.hpp"
 #include "FindChangeNotification.hpp"
 #include "FindFirstFileExW.hpp"
+#include "FindFirstStreamW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
