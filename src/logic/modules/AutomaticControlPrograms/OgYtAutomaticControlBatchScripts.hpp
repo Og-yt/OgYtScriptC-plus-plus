@@ -81,7 +81,6 @@ LPWSTR hCursorToLpcwstr(HCURSOR cursor)
 #endif // _WIN32_WINNT
 
 typedef std::ofstream CREATEFILE, READFILE, WHITEFILE;
-typedef std::filesystem::path FILEPATH;
 typedef std::ostringstream HANDLESTREAM;
 typedef std::filesystem::directory_entry FILEDIRENTRY;
 typedef std::filesystem::directory_iterator FILEDIRITERATOR;
@@ -1520,7 +1519,7 @@ namespace OgYtAutomaticControlBatchScripts
             {
                 try
                 {
-                    FILEPATH target_path = match[1].str();
+                    std::filesystem::path target_path = match[1].str();
 
                     std::error_code ec;
                     if (std::filesystem::remove(target_path, ec))

@@ -204,7 +204,7 @@ private:
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // FileControl
-        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime)\\b");
+        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2404,6 +2404,13 @@ private:
             else if (line.find("CompareFileTime") == 0)
             {
                 if (!FileControl::handle_compare_file_time(line, lineCount, resultText, buffer, file_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("CreateDirectory") == 0)
+            {
+                if (!FileControl::handle_create_directory_2w(line, lineCount, resultText, buffer, file_imported))
                 {
                     break;
                 }

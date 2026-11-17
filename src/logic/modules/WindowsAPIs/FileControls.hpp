@@ -75,9 +75,6 @@ namespace FileControl
                 LPCWSTR filePath2 = string_to_lpwstr(match[2].str());
 
                 return handle_compare_file_time_sub_func(filePath1, filePath2, line_num, result_text, buffer);
-                
-                delete[] filePath1;
-                delete[] filePath2;
             }
             catch (EX_IA ia)
             {
@@ -92,6 +89,46 @@ namespace FileControl
         }
 
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "CompareFileTIme");
+        return false;
+    }
+
+    /* CreateDirectory2W */
+    inline bool handle_create_directory_2w(const std::string &line,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "CreateDirectory2W()");
+            return false;
+        }
+
+        static const std::regex create_directory_2w_re("CreateDirectory2W\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, create_directory_2w_re))
+        {
+            try
+            {
+                LPCWSTR filePath = string_to_lpwstr(match[1].str());
+
+                return handle_create_directory_2w_sub_func(filePath, line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "CreateDirectoryw2W");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "CreateDirectory2W");
         return false;
     }
 }
