@@ -5,5 +5,6 @@
 #include "CompareFileTime.hpp"
 #include "CreateDirectory2W.hpp"
 #include "CreateFileW.hpp"
+#include "DeleteFileW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP

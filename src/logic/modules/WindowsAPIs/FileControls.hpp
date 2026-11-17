@@ -172,6 +172,46 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "CreateFileW");
         return false;
     }
+
+    /* DeleteFileW */
+    inline bool handle_delete_file_w(const std::string &line,
+                                     int line_num,
+                                     std::string &result_text,
+                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                     bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "DeleteFileW()");
+            return false;
+        }
+
+        static const std::regex delete_file_w_re("DeleteFileW\\(\\s*([^;]+)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, delete_file_w_re))
+        {
+            try
+            {
+                LPCWSTR targetPath = string_to_lpwstr(match[1].str());
+
+                return handle_delete_file_w_sub_func(targetPath, line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "DeleteFileW");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "DeleteFileW");
+        return false;
+    }
 }
 
 #endif // FILECONTROLS_HPP
