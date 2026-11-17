@@ -204,7 +204,7 @@ private:
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // FileControl
-        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW)\\b");
+        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2502,6 +2502,13 @@ private:
             else if (line.find("GetFileAttributesW") == 0)
             {
                 if (!FileControl::handle_get_file_attributes_w(line, lineCount, resultText, buffer, file_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("GetFileSizeEx") == 0)
+            {
+                if (!FileControl::handle_get_file_size_ex(line, lineCount, resultText, buffer, file_imported))
                 {
                     break;
                 }

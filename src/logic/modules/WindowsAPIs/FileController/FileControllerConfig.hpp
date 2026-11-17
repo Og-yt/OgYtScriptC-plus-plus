@@ -17,5 +17,6 @@
 #include "GetDriveTypeW.hpp"
 #include "GetFileAttributesExW.hpp"
 #include "GetFileAttributesW.hpp"
+#include "GetFileSizeEx.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
