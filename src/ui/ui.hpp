@@ -203,6 +203,9 @@ private:
         // DesktopControl
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
+        // FileControl
+        std::regex file_re("\\b(AreFileApisANSI)\\b");
+
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
 
@@ -247,6 +250,7 @@ private:
         apply_style(security_re, "special");
         apply_style(desk_ctrl_re, "special");
         apply_style(assembly_net_re, "special");
+        apply_style(file_re, "special");
 
         // 型の後に続く変数名をハイライト (キャプチャグループ 2 を使用)
         auto decl_begin = std::sregex_iterator(raw_text.begin(), raw_text.end(), var_decl_re);
@@ -2390,6 +2394,13 @@ private:
              * @brief file library functions
              * 
              */
+            else if (line.find("AreFileApisANSI") == 0)
+            {
+                if (!FileControl::handle_are_file_apis_ansi(line, lineCount, resultText, buffer, file_imported))
+                {
+                    break;
+                }
+            }
 
             /**
              *
