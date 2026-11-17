@@ -1,7 +1,10 @@
 #ifndef OGYTFILEDEF_H
 #define OGYTFILEDEF_H
 
+#include <fileapi.h>
 #include <string>
+
+#define CREATEFILEW(filePath) CreateFileW(filePath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 
 typedef unsigned long ULLONGFILE;
 typedef ULLONGFILE FILECTRL4;

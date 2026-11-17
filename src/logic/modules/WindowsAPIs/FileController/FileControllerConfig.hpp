@@ -18,5 +18,6 @@
 #include "GetFileAttributesExW.hpp"
 #include "GetFileAttributesW.hpp"
 #include "GetFileSizeEx.hpp"
+#include "GetFileTime.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
