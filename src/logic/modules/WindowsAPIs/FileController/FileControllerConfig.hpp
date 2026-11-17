@@ -6,5 +6,6 @@
 #include "CreateDirectory2W.hpp"
 #include "CreateFileW.hpp"
 #include "DeleteFileW.hpp"
+#include "FileTimeToLocalFileTime.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP

@@ -212,6 +212,44 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "DeleteFileW");
         return false;
     }
+
+    /* FileTimeToLocalFileTime */
+    inline bool handle_file_time_to_local_file_time(const std::string &line,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "FileTimeToLocalFileTime");
+            return false;
+        }
+
+        static const std::regex file_time_to_local_file_time_re("FileTimeToLocalFileTime\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, file_time_to_local_file_time_re))
+        {
+            try
+            {
+                return handle_file_time_to_local_file_time_sub_func(line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "FileTimeToLocalFileTime");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "FileTimeToLocalFileTime");
+        return false;
+    }
 }
 
 #endif // FILECONTROLS_HPP
