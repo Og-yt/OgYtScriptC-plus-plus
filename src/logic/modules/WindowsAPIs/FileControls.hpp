@@ -370,6 +370,44 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "FindFirstStreamW");
         return false;
     }
+
+    /* FindFirstVolumeW */
+    inline bool handle_find_first_volume_w(const std::string &line,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "FindFirstVolumeW()");
+            return false;
+        }
+
+        static const std::regex find_first_volume_w_re("FindFirstVolumeW\\(\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, find_first_volume_w_re))
+        {
+            try
+            {
+                return handle_find_first_volume_w_sub_func(line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "FindFirstVolumeW");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "FindFirstVolumeW");
+        return false;
+    }
 }
 
 #endif // FILECONTROLS_HPP

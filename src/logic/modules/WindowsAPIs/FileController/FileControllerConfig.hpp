@@ -10,5 +10,6 @@
 #include "FindChangeNotification.hpp"
 #include "FindFirstFileExW.hpp"
 #include "FindFirstStreamW.hpp"
+#include "FindFirstVolumeW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
