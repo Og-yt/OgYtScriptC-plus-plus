@@ -8,5 +8,6 @@
 #include "DeleteFileW.hpp"
 #include "FileTimeToLocalFileTime.hpp"
 #include "FindChangeNotification.hpp"
+#include "FindFirstFileExW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
