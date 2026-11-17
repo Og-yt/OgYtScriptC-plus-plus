@@ -394,6 +394,7 @@ private:
         bool net_imported = false;
         bool rpc_imported = false;
         bool asm_imported = false;
+        bool file_imported = false;
         std::map<std::string, std::string> auto_scripts;
 
         ErrorLogic::clear_highlights(buffer);
@@ -487,6 +488,10 @@ private:
                 else if (line.find("\"Assembly\"") != std::string::npos)
                 {
                     asm_imported = true;
+                }
+                else if (line.find("\"file\"") != std::string::npos)
+                {
+                    file_imported = true;
                 }
                 continue;
             }
@@ -2379,6 +2384,12 @@ private:
                     break;
                 }
             }
+
+            /**
+             * 
+             * @brief file library functions
+             * 
+             */
 
             /**
              *

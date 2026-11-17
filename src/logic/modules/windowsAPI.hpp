@@ -16,5 +16,6 @@
 #include "WindowsAPIs/BluetoothControls.hpp"        // Bluetooth
 #include "WindowsAPIs/NetWorkControls.hpp"          // ネットワーク処理
 #include "WindowsAPIs/DesktopController.hpp"        // Desktop Controller
+#include "WindowsAPIs/FileControls.hpp"             // ファイル処理
 
 #endif // WINDOWSAPI_HPP
