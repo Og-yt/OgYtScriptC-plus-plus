@@ -608,6 +608,46 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "GetFileAttributesExW");
         return false;
     }
+
+    /* GetFileAttributesW */
+    inline bool handle_get_file_attributes_w(const std::string &line,
+                                             int line_num,
+                                             std::string &result_text,
+                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                             bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "GetFileAttributesW()");
+            return false;
+        }
+
+        static const std::regex get_file_attributes_w_re("GetFileAttributesW\\(\\s*([^;]+)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, get_file_attributes_w_re))
+        {
+            try
+            {
+                LPCWSTR filePath = string_to_lpwstr(match[1].str());
+
+                return handle_get_file_attributes_w_sub_func(filePath, line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "GetFileAttributesW");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "GetFileAttributesW");
+        return false;
+    }
 }
 
 #endif // FILECONTROLS_HPP
