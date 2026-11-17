@@ -20,7 +20,7 @@ namespace FileControl
     {
         if (!is_imported)
         {
-            ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "AreFileApisANSI()");
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "AreFileApisANSI()");
             return false;
         }
 

@@ -153,6 +153,17 @@ namespace ImportError
 
         return true;
     }
+
+    inline bool is_file_imported(LINE line_num, MESSAGE result_text, BUFFER buffer, IMPORT is_file_imported, FUNCNAME file_func_name)
+    {
+        if (!is_file_imported)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "The 'file' library is required to use '" + file_func_name + "'. Please add 'import \"fille\"';");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+    }
 }
 
 #endif // IMPORTERROR_HPP
