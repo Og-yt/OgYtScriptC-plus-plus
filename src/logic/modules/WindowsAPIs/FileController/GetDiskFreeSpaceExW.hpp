@@ -1,8 +1,6 @@
 #ifndef GETDISKFREESPACEEXW_HPP
 #define GETDISKFREESPACEEXW_HPP
 
-#define POWER1024_3 1024.0 * 1024.0 * 1024.0
-
 #include "../../../ErrorLogic.hpp"
 #include "../../../ErrorMessages/Messages.hpp"
 

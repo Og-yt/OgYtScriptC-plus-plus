@@ -37,4 +37,6 @@ typedef const std::string &ARRVAR;
 /* Algorithm */
 typedef const std::string &FALG, &FALGORITHM;
 
+#define POWER1024_3 1024.0 * 1024.0 * 1024.0
+
 #endif // OGYTDEF_H

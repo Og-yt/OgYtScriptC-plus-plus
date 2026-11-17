@@ -13,5 +13,6 @@
 #include "FindFirstVolumeW.hpp"
 #include "GetCompressedFileSizeW.hpp"
 #include "GetDiskFreeSpaceExW.hpp"
+#include "GetDiskFreeSpaceW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
