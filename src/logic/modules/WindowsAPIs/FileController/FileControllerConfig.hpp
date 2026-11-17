@@ -15,5 +15,6 @@
 #include "GetDiskFreeSpaceExW.hpp"
 #include "GetDiskFreeSpaceW.hpp"
 #include "GetDriveTypeW.hpp"
+#include "GetFileAttributesExW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
