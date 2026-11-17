@@ -4,5 +4,6 @@
 #include "AreFileApisANSI.hpp"
 #include "CompareFileTime.hpp"
 #include "CreateDirectory2W.hpp"
+#include "CreateFileW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
