@@ -250,6 +250,46 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "FileTimeToLocalFileTime");
         return false;
     }
+
+    /* FindChangeNotification */
+    inline bool handle_fild_change_notification(const std::string &line,
+                                                int line_num,
+                                                std::string &result_text,
+                                                Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "FindChangeNotification()");
+            return false;
+        }
+
+        static const std::regex find_change_notifiation_re("FindChangeNotification\\(\\s*([^;]+)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, find_change_notifiation_re))
+        {
+            try
+            {
+                LPCWSTR watchPath = string_to_lpwstr(match[1].str());
+
+                return handle_find_change_nofinication_sub_func(watchPath, line_num, result_text, buffer);
+            }
+            catch (EX_IA ia)
+            {
+                FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                return false;
+            }
+            catch (EX_E e)
+            {
+                FileError::handle_file_exception(line_num, result_text, buffer, "FindChangeNotification");
+                return false;
+            }
+        }
+
+        FileError::handle_file_invalid_call(line_num, result_text, buffer, "FindChangeNotification");
+        return false;
+    }
 }
 
 #endif // FILECONTROLS_HPP

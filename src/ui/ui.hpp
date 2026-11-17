@@ -204,7 +204,7 @@ private:
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // FileControl
-        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime)\\b");
+        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2432,6 +2432,13 @@ private:
             else if (line.find("FileTimeToLocalFileTime") == 0)
             {
                 if (!FileControl::handle_file_time_to_local_file_time(line, lineCount, resultText, buffer, file_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("FindChangeNotification") == 0)
+            {
+                if (!FileControl::handle_fild_change_notification(line, lineCount, resultText, buffer, file_imported))
                 {
                     break;
                 }
