@@ -23,4 +23,6 @@
 #include "GetFinalPathNameByHandleW.hpp"
 #include "GetFullPathNameW.hpp"
 
+/* Go Language */
+
 #endif // FILECONTROLLERCONFIG_HPP
