@@ -21,6 +21,24 @@ namespace NetWorkControl
 {
     namespace Go
     {
+        namespace WiFiControl
+        {
+            /**
+             * 
+             * @brief GetWiFiStats
+             * 
+             */
+            inline bool handle_get_wifi_stats(const std::string &line,
+                                              int line_num,
+                                              std::string &result_text,
+                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                              bool is_imported,
+                                              const std::map<std::string, std::string> &str_vars)
+            {
+                //
+            }
+        }
+
         namespace Test
         {
             /**
