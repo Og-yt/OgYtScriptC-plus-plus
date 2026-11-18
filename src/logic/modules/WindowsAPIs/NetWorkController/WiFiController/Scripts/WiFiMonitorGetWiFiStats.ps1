@@ -1,16 +1,18 @@
-Get-NetAdapter -Pysical |
+$ErrorActionPreference = "Stop"
+
+$adapter = Get-NetAdapter -Physical |
     Where-Object {
         $_.NdisPhysicalMedium -eq 9 -and
         $_.Status -eq "Up"
-    } |
-    Select-Object -First 1 |
-    ForEach-Object {
-        $stats = $_ | Get-NetAdapterStatistics
+    } | Select-Object -First 1
 
-        [PSCustomObject]@{
-            Name = $_.Name
-            Received = $stats.ReceivedBytes
-            Sent = $stats.SentBytes
-        }
-    } |
-    ConvertTo-Json -Compress
+if ($null -eq $adapter) {
+    throw "No active physical Wi-Fi adapter found."
+}
+
+$stats = Get-NetAdapterStatistics -Name $adapter.Name
+[PSCustomObject]@{
+    Name = $adapter.Name
+    Received = [uint64]$stats.ReceivedBytes
+    Sent = [uint64]$stats.SentBytes
+} | ConvertTo-Json -Compress

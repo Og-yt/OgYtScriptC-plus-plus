@@ -17,6 +17,17 @@ includes interface names, up/down state, flags, MTU, hardware addresses, and IP 
 `GetWiFiInterfaces` uses the Windows WLAN API to report Wi-Fi interface GUIDs,
 descriptions, and connection states. Neither command changes system settings.
 
+## Wi-Fi traffic statistics
+
+Call `GetWiFiStats()` to append the received and sent byte counters for the
+first active physical Wi-Fi adapter:
+
+```cpp
+import "NET";
+
+GetWiFiStats();
+```
+
 ## Content type detection
 
 Pass a string variable and its byte length to `DetectContentTypeSelect`. The

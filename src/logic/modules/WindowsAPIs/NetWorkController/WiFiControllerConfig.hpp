@@ -1,0 +1,6 @@
+#ifndef WIFICONTROLLERCONFIG_HPP
+#define WIFICONTROLLERCONFIG_HPP
+
+#include "WiFiController/GetWiFiStats.h"
+
+#endif // WIFICONTROLLERCONFIG_HPP

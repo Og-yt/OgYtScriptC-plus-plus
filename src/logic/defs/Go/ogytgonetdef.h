@@ -16,7 +16,16 @@
 #define GOHTTPUTILITYDLL "src/logic/modules/WindowsAPIs/NetworkController/HTTPUtility/Go/gonetwork.dll"
 #define GOFCGIDLL "src/logic/modules/WindowsAPIs/NetworkController/fCGI/Go/gonetwork.dll"
 
+#define GOWIFIDLL "src/logic/modules/WindowsAPIs/NetWorkController/WiFiController/Go/WiFiMonitor.dll"
+
 using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
+using GOWIFIREMOVEPOINTER = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
+
+typedef struct _WIFISTATS
+{
+	uint64_t received;
+	uint64_t sent;
+} WIFISTATS, *PWIFISTATS;
 
 typedef int (*GONETWORK)(void);
 typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
@@ -30,7 +39,7 @@ typedef std::lock_guard<std::mutex> LOCK;
 typedef const std::string GODLL;
 typedef const std::string &GOSTRING;
 typedef const char GOCCHAR;
-typedef int GONETAPIRESULT, GOINT;
+typedef int GONETAPIRESULT, GOWIFICTRLAPIRESULT, GOINT;
 typedef char GOCHAR;
 typedef unsigned char GOUCHAR;
 

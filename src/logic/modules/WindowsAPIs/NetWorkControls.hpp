@@ -32,10 +32,30 @@ namespace NetWorkControl
                                               int line_num,
                                               std::string &result_text,
                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                              bool is_imported,
-                                              const std::map<std::string, std::string> &str_vars)
+                                              bool is_imported)
             {
-                //
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "GetWiFiStats()");
+                    return false;
+                }
+
+                static const std::regex get_wifi_stats_re(R"(\s*GetWiFiStats\s*\(\s*\)\s*;\s*)");
+                if (!std::regex_match(line, get_wifi_stats_re))
+                {
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "GetWiFiStats");
+                    return false;
+                }
+
+                WIFISTATS stats{};
+                if (!handle_get_wifi_stats_sub_func(&stats, line_num, result_text, buffer))
+                {
+                    return false;
+                }
+
+                result_text += "Wi-Fi received bytes: " + std::to_string(stats.received) + "\n";
+                result_text += "Wi-Fi sent bytes: " + std::to_string(stats.sent) + "\n";
+                return true;
             }
         }
 
