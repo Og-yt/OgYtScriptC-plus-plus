@@ -76,6 +76,12 @@ static void read_from_c_fd(int fd) {
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "file_lookup_env.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -143,6 +149,7 @@ extern int OpenFileAppend(char* cFileName, char* cContent);
 extern int OpenInRoot(char* cRootPath, char* cFileName, char* cContent);
 extern int ExpandEnv(char* ckey1, char* cvalue1, char* ckey2, char* cvalue2);
 extern int GetEnv(char* ckey1, char* ckey2, char* cValue1, char* cValue2);
+extern int LookupEnv(char* ckey1, char* ckey2, char* cvalue1, char* cvalue2);
 
 #ifdef __cplusplus
 }

@@ -339,6 +339,49 @@ namespace FileControl
             FileError::handle_file_invalid_call(line_num, result_text, buffer, "GetEnv");
             return false;
         }
+
+        /**
+         * 
+         * @brief LookupEnv function.
+         * 
+         */
+        inline bool handle_lookup_env(const std::string &line,
+                                      int line_num,
+                                      std::string &result_text,
+                                      Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                      bool is_imported,
+                                      const std::map<std::string, std::string> &str_vars)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "LookupEnv()");
+                return false;
+            }
+
+            static const std::regex lookup_env_re("LookupEnv\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, lookup_env_re))
+            {
+                try
+                {
+                    return handle_lookup_env_sub_func(UCharToStringMatch(str_vars, 1, match), UCharToStringMatch(str_vars, 2, match), UCharToStringMatch(str_vars, 3, match), UCharToStringMatch(str_vars, 4, match), line_num, result_text, buffer);
+                }
+                catch (EX_IA ia)
+                {
+                    FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    FileError::handle_file_exception(line_num, result_text, buffer, "LookupEnv");
+                    return false;
+                }
+            }
+
+            FileError::handle_file_invalid_call(line_num, result_text, buffer, "LookupEnv");
+            return false;
+        }
     }
 
     /* AreFileApisANSI */

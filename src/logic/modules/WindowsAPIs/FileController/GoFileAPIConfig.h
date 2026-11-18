@@ -8,5 +8,6 @@
 #include "API/OpenInRoot.h"
 #include "API/ExpandEnv.h"
 #include "API/GetEnv.h"
+#include "API/LookupEnv.h"
 
 #endif // GOFILEAPICONFIG_H
