@@ -45,6 +45,25 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "file_open_in_root.go"
+
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdio.h>
+
+static void read_from_c_fd(int fd) {
+    char buf[128];
+    ssize_t n = read(fd, buf, sizeof(buf) - 1);
+    if (n > 0) {
+        buf[n] = '\0';
+        printf("C Function received data via fd: %s\n", buf);
+    } else {
+        printf("C Function failed to read from fd.\n");
+    }
+}
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -109,6 +128,7 @@ extern int Chtimes(char* cFileName, int cy1, int cmh1, int cd1, int ch1, int cm1
 extern int CreateTemp(char* cFileName, char* cContent);
 extern int OpenFile(char* cFileName);
 extern int OpenFileAppend(char* cFileName, char* cContent);
+extern int OpenInRoot(char* cRootPath, char* cFileName, char* cContent);
 
 #ifdef __cplusplus
 }

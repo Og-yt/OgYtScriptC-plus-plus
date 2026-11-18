@@ -206,6 +206,53 @@ namespace FileControl
             FileError::handle_file_invalid_call(line_num, result_text, buffer, "OpenFileAppend");
             return false;
         }
+
+        /**
+         * 
+         * @brief OpenInRoot function
+         * 
+         * @param rootPath
+         * @param fileName
+         * @param content
+         * 
+         */
+        inline bool handle_open_in_root(const std::string &line,
+                                        int line_num,
+                                        std::string &result_text,
+                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                        bool is_imported,
+                                        const std::map<std::string, std::string> &str_vars)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "OpenInRoot()");
+                return false;
+            }
+            
+            static const std::regex open_in_root_re("OpenInRoot\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, open_in_root_re))
+            {
+                try
+                {
+                    return handle_open_in_root_sub_func(UCharToStringMatch(str_vars, 1, match), UCharToStringMatch(str_vars, 2, match), UCharToStringMatch(str_vars, 3, match), line_num, result_text, buffer);
+                }
+                catch (EX_IA ia)
+                {
+                    FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    FileError::handle_file_exception(line_num, result_text, buffer, "OpenInRoot");
+                    return false;
+                }
+            }
+            
+            FileError::handle_file_invalid_call(line_num, result_text, buffer, "OpenInRoot");
+            return false;
+        }
     }
 
     /* AreFileApisANSI */
