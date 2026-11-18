@@ -33,6 +33,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "file_open_file.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -95,6 +101,7 @@ extern "C" {
 
 extern int Chtimes(char* cFileName, int cy1, int cmh1, int cd1, int ch1, int cm1, int cs1, int cns1, int cy2, int cmh2, int cd2, int ch2, int cm2, int cs2, int cns2);
 extern int CreateTemp(char* cFileName, char* cContent);
+extern int OpenFile(char* cFileName);
 
 #ifdef __cplusplus
 }
