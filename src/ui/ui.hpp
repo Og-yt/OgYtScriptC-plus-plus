@@ -204,7 +204,7 @@ private:
         std::regex desk_ctrl_re("\\b(AuxGetDevCapsW|AuxGetNumDevs)\\b");
 
         // FileControl
-        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx|GetFileTime|GetFileType|GetFinalPathNameByHandleW|GetFullPathNameW|Chtimes|CreateTemp|OpenFile|OpenFileAppend|OpenInRoot)\\b");
+        std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx|GetFileTime|GetFileType|GetFinalPathNameByHandleW|GetFullPathNameW|Chtimes|CreateTemp|OpenFile|OpenFileAppend|OpenInRoot|ExpandEnv)\\b");
 
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile)\\b");
@@ -2572,6 +2572,13 @@ private:
             else if (line.find("OpenInRoot") == 0)
             {
                 if (!FileControl::Go::handle_open_in_root(line, lineCount, resultText, buffer, file_imported, str_vars))
+                {
+                    break;
+                }
+            }
+            else if (line.find("ExpandEnv") == 0)
+            {
+                if (!FileControl::Go::handle_expand_env(line, lineCount, resultText, buffer, file_imported, str_vars))
                 {
                     break;
                 }
