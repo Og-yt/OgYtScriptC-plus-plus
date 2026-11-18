@@ -44,7 +44,7 @@ inline bool handle_chtimes_sub_func(GOFILENAME fileName, GOFIY1 y1, GOFIMH1 mh1,
         return false;
     }
 
-    if (chtimes(fileName, y1, y2, mh1, mh2, d1, d2, h1, h2, m1, m2, s1, s2, ns1, ns2))
+    if (chtimes(fileName, y1, y2, mh1, mh2, d1, d2, h1, h2, m1, m2, s1, s2, ns1, ns2) != 0)
     {
         GoModuleError::handle_failed_error(line_num, result_text, buffer, "Chtimes");
         return false;
