@@ -55,9 +55,10 @@ go build -buildmode=c-shared -o gonetwork.dll network_dns.go network_http.go net
 
 ### Wi-Fi packet monitor (Windows ARM64)
 
-The Wi-Fi packet monitor uses the vendored `gopacket/pcap` dependency. Its
-build script forces module mode, even if `GO111MODULE=off` is set. Run it from
-this directory:
+The Wi-Fi packet monitor's vendored `gopacket/pcap` files are stored under
+`%LOCALAPPDATA%\OgYtScriptC++\NetWorkController\vendor`. The build script
+creates this cache if needed and links it into the module directory. It forces
+module mode even if `GO111MODULE=off` is set. Run it from this directory:
 
 ```powershell
 .\WiFiController\Go\build-arm64.cmd

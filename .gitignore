@@ -4,6 +4,7 @@
 /build/
 src/logic/modules/ServiceInterfaces/MyInterface.h
 src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.c
+/src/logic/modules/WindowsAPIs/NetWorkController/vendor/
 
 # IDE and OS files
 .vscode/
