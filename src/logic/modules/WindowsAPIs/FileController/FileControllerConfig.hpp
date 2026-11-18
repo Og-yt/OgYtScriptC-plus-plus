@@ -24,5 +24,6 @@
 #include "GetFullPathNameW.hpp"
 
 /* Go Language */
+#include "GoFileAPIConfig.h"
 
 #endif // FILECONTROLLERCONFIG_HPP

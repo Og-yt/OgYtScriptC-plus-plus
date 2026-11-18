@@ -4,6 +4,8 @@
 #include <fileapi.h>
 #include <string>
 
+#define GOFILEDLL "src/logic/modules/WindowsAPIs/FileController/API/Go/gofile.dll"
+
 #define CREATEFILEW(filePath) CreateFileW(filePath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 #define DEFAULTFILEFLAGS FILE_NAME_NORMALIZED | VOLUME_NAME_DOS
 

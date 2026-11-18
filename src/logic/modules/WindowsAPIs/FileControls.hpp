@@ -3,6 +3,7 @@
 
 #include <string>
 #include <regex>
+#include <map>
 
 #include "../../ErrorLogic.hpp"
 #include "../../ErrorMessages/Messages.hpp"
@@ -10,9 +11,66 @@
 #include "FileController/FileControllerConfig.hpp"
 
 #include "LPCWSTRToString.hpp"
+#include "StringToIntMatch.hpp"
+#include "UCharToStringMatch.hpp"
 
 namespace FileControl
 {
+    namespace Go
+    {
+        /**
+         *
+         * @brief Chtimes function.
+         *
+         */
+        inline bool handle_chtimes(const std::string &line,
+                                   int line_num,
+                                   std::string &result_text,
+                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                   bool is_imported,
+                                   const std::map<std::string, std::string> &str_vars)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "Chtimes()");
+                return false;
+            }
+
+            static const std::regex chtimes_re("Chtimes\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, chtimes_re))
+            {
+                try
+                {
+                    return handle_chtimes_sub_func(
+                        UCharToStringMatch(str_vars, 1, match),
+                        StringToIntMatch(match, 2), StringToIntMatch(match, 3),
+                        StringToIntMatch(match, 4), StringToIntMatch(match, 5),
+                        StringToIntMatch(match, 6), StringToIntMatch(match, 7),
+                        StringToIntMatch(match, 8), StringToIntMatch(match, 9),
+                        StringToIntMatch(match, 10), StringToIntMatch(match, 11),
+                        StringToIntMatch(match, 12), StringToIntMatch(match, 13),
+                        StringToIntMatch(match, 14), StringToIntMatch(match, 15),
+                        line_num, result_text, buffer);
+                }
+                catch (EX_IA ia)
+                {
+                    FileError::handle_file_invalid_argument(line_num, result_text, buffer);
+                    return false;
+                }
+                catch (EX_E e)
+                {
+                    FileError::handle_file_exception(line_num, result_text, buffer, "Chtimes");
+                    return false;
+                }
+            }
+
+            FileError::handle_file_invalid_call(line_num, result_text, buffer, "Chtimes");
+            return false;
+        }
+    }
+
     /* AreFileApisANSI */
     inline bool handle_are_file_apis_ansi(const std::string &line,
                                           int line_num,
@@ -303,7 +361,7 @@ namespace FileControl
             ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "FindFirstFileExW()");
             return false;
         }
-        
+
         static const std::regex find_first_file_ex_w_re("FindFirstFileExW\\(\\s*([^;]+)\\s*\\);");
         std::smatch match;
 
@@ -408,7 +466,7 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "FindFirstVolumeW");
         return false;
     }
-    
+
     /* GetCompressedFileSizeW */
     inline bool handle_get_compressed_file_size_w(const std::string &line,
                                                   int line_num,
@@ -448,7 +506,7 @@ namespace FileControl
         FileError::handle_file_invalid_call(line_num, result_text, buffer, "GetCompressedFileSizeW");
         return false;
     }
-    
+
     /* GetDiskFreeSpaceExW */
     inline bool handle_get_disk_free_space_ex_w(const std::string &line,
                                                 int line_num,
@@ -541,7 +599,7 @@ namespace FileControl
             ImportError::is_file_imported(line_num, result_text, buffer, is_imported, "GetDriveTypeW()");
             return false;
         }
-        
+
         static const std::regex get_drive_type_w_re("GetDriveTypeW\\(\\s*([^;]+)\\s*\\);");
         std::smatch match;
 
@@ -583,7 +641,7 @@ namespace FileControl
         }
 
         static const std::regex get_file_attributes_ex_w_re("GetFileAttributesExW\\(\\s*([^;]+)\\s*\\);");
-        std::smatch match; 
+        std::smatch match;
 
         if (std::regex_search(line, match, get_file_attributes_ex_w_re))
         {
@@ -649,7 +707,7 @@ namespace FileControl
         return false;
     }
 
-    /* GetFileSizeEx */ 
+    /* GetFileSizeEx */
     inline bool handle_get_file_size_ex(const std::string &line,
                                         int line_num,
                                         std::string &result_text,

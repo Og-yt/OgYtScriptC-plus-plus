@@ -13,6 +13,7 @@
 #include "defs/ogytexcept.h"
 
 #include "defs/Go/ogytgonetdef.h"
+#include "defs/Go/ogytgofiledef.h"
 #include "defs/Rust/ogytrustsecuredef.h"
 
 typedef int LINE;

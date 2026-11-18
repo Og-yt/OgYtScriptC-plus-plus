@@ -1,8 +1,6 @@
 #ifndef GONETMODULE_H
 #define GONETMODULE_H
 
-#include "Go/gonetwork.h"
-
 #include <windows.h>
 
 #include "../../../ErrorLogic.hpp"

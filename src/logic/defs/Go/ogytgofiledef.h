@@ -1,0 +1,25 @@
+#ifndef OGYTGOFILEDEF_H
+#define OGYTGOFILEDEF_H
+
+#include <memory>
+#include <string>
+
+using GOFILEREMOVEPOINTER = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
+
+typedef char GOFILECHAR;
+typedef int GOFILEINT;
+
+typedef GOFILECHAR *PGOFILECHAR;
+
+typedef GOFILEINT GOFILEAPIRESULT;
+typedef GOFILEINT GOFIY1, GOFIY2;
+typedef GOFILEINT GOFIMH1, GOFIMH2;
+typedef GOFILEINT GOFID1, GOFID2;
+typedef GOFILEINT GOFIH1, GOFIH2;
+typedef GOFILEINT GOFIM1, GOFIM2;
+typedef GOFILEINT GOFIS1, GOFIS2;
+typedef GOFILEINT GOFINS1, GOFINS2;
+
+typedef PGOFILECHAR GOFILENAME;
+
+#endif // OGYTGOFILEDEF_H

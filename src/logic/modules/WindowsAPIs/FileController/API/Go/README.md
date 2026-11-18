@@ -13,6 +13,6 @@ $env:GO111MODULE = "off"
 $env:CC = "C:\msys64\ucrt64\llvm-mingw-20261104-ucrt-aarch64\bin\aarch64-w64-mingw32-gcc.exe"
 
 & $env:CC -dumpmachine
-Set-Location "C:\MyProject\OgYtScriptC++\src\logic\modules\WindowsAPIs\FileController\Go"
-go build -buildmode=c-shared -o gofile.dll file.go
+Set-Location "C:\MyProject\OgYtScriptC++\src\logic\modules\WindowsAPIs\FileController\API\Go"
+go build -buildmode=c-shared -o gofile.dll file.go file_chtimes.go
 ```
