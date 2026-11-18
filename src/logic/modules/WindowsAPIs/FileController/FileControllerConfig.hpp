@@ -21,5 +21,6 @@
 #include "GetFileTime.hpp"
 #include "GetFileType.hpp"
 #include "GetFinalPathNameByHandleW.hpp"
+#include "GetFullPathNameW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
