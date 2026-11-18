@@ -7,5 +7,6 @@
 #include "API/OpenFileAppend.h"
 #include "API/OpenInRoot.h"
 #include "API/ExpandEnv.h"
+#include "API/GetEnv.h"
 
 #endif // GOFILEAPICONFIG_H
