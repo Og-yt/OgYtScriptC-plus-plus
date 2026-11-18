@@ -20,5 +20,6 @@
 #include "GetFileSizeEx.hpp"
 #include "GetFileTime.hpp"
 #include "GetFileType.hpp"
+#include "GetFinalPathNameByHandleW.hpp"
 
 #endif // FILECONTROLLERCONFIG_HPP
