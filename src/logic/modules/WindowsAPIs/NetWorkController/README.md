@@ -45,10 +45,24 @@ $env:CGO_ENABLED = "1"
 $env:GOOS = "windows"
 $env:GOARCH = "arm64"
 $env:CGO_ENABLED = "1"
-$env:GO111MODULE = "off"
+$env:GO111MODULE = "on"
 $env:CC = "C:\msys64\ucrt64\llvm-mingw-20261104-ucrt-aarch64\bin\aarch64-w64-mingw32-gcc.exe"
 
 & $env:CC -dumpmachine
 Set-Location "C:\MyProject\OgYtScriptC++\src\logic\modules\WindowsAPIs\NetWorkController\Go"
 go build -buildmode=c-shared -o gonetwork.dll network_dns.go network_http.go network_interfaces.go network_lookup_addr.go network_lookup_cname.go network_lookup_host.go network_lookup_port.go network_lookup_txt.go network_response.go network_server.go network.go wlan_windows.go network_create_server_go.go network_redirect.go network_serve_file_fs.go network_serve_tls.go network_detect_content_type.go network_detect_content_type_select.go network_listen_serve.go network_hijacker.go network_server_shutdown.go
 ```
+
+### Wi-Fi packet monitor (Windows ARM64)
+
+The Wi-Fi packet monitor uses the vendored `gopacket/pcap` dependency. Its
+build script forces module mode, even if `GO111MODULE=off` is set. Run it from
+this directory:
+
+```powershell
+.\WiFiController\Go\build-arm64.cmd
+```
+
+Running the DLL requires an Npcap installation that provides a `wpcap.dll`
+compatible with the target architecture. An alternate output path can be
+passed as the first argument to the build script.
