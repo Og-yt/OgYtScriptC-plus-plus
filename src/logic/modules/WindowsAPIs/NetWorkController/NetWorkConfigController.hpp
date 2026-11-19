@@ -37,8 +37,6 @@
 #include "WlanReasonCodeToString.hpp"
 
 /* Go Lang */
-#include "WiFiControllerConfig.hpp"
-
 #include "GoStartNetwork.h"
 #include "GoStopNetwork.h"
 #include "GoNetworkInterfaces.h"
@@ -63,6 +61,9 @@
 
 #include "Hijacker.h"
 #include "ServerShutdown.h"
+
+/* WiFiController */
+#include "WiFiControllerConfig.hpp"
 
 /* Assembly */
 #include "Assembly/AssemblyNetWork.h"

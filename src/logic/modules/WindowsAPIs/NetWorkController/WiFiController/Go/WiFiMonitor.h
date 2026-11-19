@@ -29,7 +29,7 @@ typedef struct
 {
 	uint64_t received;
 	uint64_t sent;
-} WiFiStats;
+} WIFISTATS;
 
 #line 1 "cgo-generated-wrapper"
 
@@ -37,7 +37,7 @@ typedef struct
 
 #include <stdint.h>
 
-typedef struct
+typedef struct _WIFIPACKET
 {
 	char sourceIP[46];
 	char destinationIP[46];
@@ -45,7 +45,7 @@ typedef struct
 	uint16_t destinationPort;
 	uint8_t protocol;
 	uint32_t packetSize;
-} WiFiPacket;
+} WIFIPACKET, *PWIFIPACKET;
 
 #line 1 "cgo-generated-wrapper"
 
@@ -109,9 +109,9 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
-extern int GetWiFiStats(WiFiStats* stats);
+extern int GetWiFiStats(WIFISTATS* stats);
 extern int StartWiFiCapture(char* device);
-extern int GetWiFiPacket(WiFiPacket* output);
+extern int GetWiFiPacket(WIFIPACKET* output);
 extern int StopWiFiCapture(void);
 
 #ifdef __cplusplus

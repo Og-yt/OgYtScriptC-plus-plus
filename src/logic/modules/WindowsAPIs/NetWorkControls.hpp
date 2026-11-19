@@ -24,9 +24,11 @@ namespace NetWorkControl
         namespace WiFiControl
         {
             /**
-             * 
+             *
              * @brief GetWiFiStats
-             * 
+             *
+             * @param
+             *
              */
             inline bool handle_get_wifi_stats(const std::string &line,
                                               int line_num,
@@ -56,6 +58,47 @@ namespace NetWorkControl
                 result_text += "Wi-Fi received bytes: " + std::to_string(stats.received) + "\n";
                 result_text += "Wi-Fi sent bytes: " + std::to_string(stats.sent) + "\n";
                 return true;
+            }
+
+            /**
+             *
+             * @brief GetWiFiPacket function
+             *
+             */
+            inline bool handle_get_wifi_packet(const std::string &line,
+                                               int line_num,
+                                               std::string &result_text,
+                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                               bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "GetWiFiPacket()");
+                    return false;
+                }
+
+                static const std::regex get_wifi_packet_re(R"(\s*GetWiFiPacket\s*\(\s*\)\s*;\s*)");
+                if (std::regex_match(line, get_wifi_packet_re))
+                {
+                    try
+                    {
+                        WIFIPACKET packet{};
+                        return handle_get_wifi_packet_sub_func(&packet, line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "GetWiFiPacket");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "GetWiFiPacket");
+                return false;
             }
         }
 
@@ -546,11 +589,11 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief NewChunkedWriter
-             * 
+             *
              * @param message
-             * 
+             *
              */
             inline bool handle_new_chunked_writer(const std::string &line,
                                                   int line_num,
@@ -1115,11 +1158,11 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief Hijacker function
-             * 
+             *
              * @param port
-             * 
+             *
              */
             inline bool handle_hijacker(const std::string &line,
                                         int line_num,
@@ -1160,9 +1203,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief ServerShutdown function
-             * 
+             *
              */
             inline bool handle_server_shutdown(const std::string &line,
                                                int line_num,
@@ -1175,7 +1218,7 @@ namespace NetWorkControl
                     ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "ServerShutdown()");
                     return false;
                 }
-                
+
                 static const std::regex server_shutdown_re("ServerShutdown\\(\\);");
                 std::smatch match;
 
@@ -1201,12 +1244,12 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief ProcessEnv function
-             * 
+             *
              * @param key
              * @param value
-             * 
+             *
              */
             inline bool handle_process_env(const std::string &line,
                                            int line_num,

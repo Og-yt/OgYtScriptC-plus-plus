@@ -27,6 +27,16 @@ typedef struct _WIFISTATS
 	uint64_t sent;
 } WIFISTATS, *PWIFISTATS;
 
+typedef struct _WIFIPACKET
+{
+	char sourceIP[46];
+	char destinationIP[46];
+	uint16_t sourcePort;
+	uint16_t destinationPort;
+	uint8_t protocol;
+	uint32_t packetSize;
+} WIFIPACKET, *PWIFIPACKET;
+
 typedef int (*GONETWORK)(void);
 typedef int (*FETCHHTTPFN)(char *, unsigned char **, size_t *);
 typedef int (*GETREQUESTFN)(char *);
