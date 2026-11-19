@@ -7,7 +7,11 @@ src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.c
 /src/logic/modules/WindowsAPIs/NetWorkController/vendor/
 
 # IDE and OS files
-.vscode/
+.vscode/*
+!.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 .vs/
 *.user
 *.suo

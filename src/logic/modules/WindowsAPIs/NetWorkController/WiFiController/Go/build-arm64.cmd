@@ -10,6 +10,15 @@ set "GOOS=windows"
 set "GOARCH=arm64"
 set "CGO_ENABLED=1"
 
+where go.exe >nul 2>nul
+if errorlevel 1 (
+    if exist "C:\Go\bin\go.exe" (
+        set "PATH=C:\Go\bin;%PATH%"
+    ) else if exist "C:\Program Files\Go\bin\go.exe" (
+        set "PATH=C:\Program Files\Go\bin;%PATH%"
+    )
+)
+
 if not exist "%CC%" (
     echo ARM64 C compiler not found: %CC% 1>&2
     exit /b 1

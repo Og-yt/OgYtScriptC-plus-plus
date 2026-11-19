@@ -1,0 +1,20 @@
+{
+  "files.exclude": {
+    "**/src/logic/modules/WindowsAPIs/NetWorkController/vendor": true
+  },
+  "search.exclude": {
+    "**/src/logic/modules/WindowsAPIs/NetWorkController/vendor/**": true
+  },
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files\\Go\\bin;${env:PATH}"
+  },
+  "go.goroot": "C:\\Program Files\\Go",
+  "[go]": {
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true
+  }
+}

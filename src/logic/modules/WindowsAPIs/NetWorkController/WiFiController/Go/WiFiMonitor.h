@@ -21,6 +21,12 @@ extern const char *_GoStringPtr(_GoString_ s);
 /* Start of preamble from import "C" comments.  */
 
 
+#line 3 "wifi_control_find_all_devs.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_get_wifi_stats.go"
 
 #include <stdint.h>
@@ -29,7 +35,7 @@ typedef struct
 {
 	uint64_t received;
 	uint64_t sent;
-} WIFISTATS;
+} WiFiStats;
 
 #line 1 "cgo-generated-wrapper"
 
@@ -37,7 +43,7 @@ typedef struct
 
 #include <stdint.h>
 
-typedef struct _WIFIPACKET
+typedef struct
 {
 	char sourceIP[46];
 	char destinationIP[46];
@@ -45,7 +51,7 @@ typedef struct _WIFIPACKET
 	uint16_t destinationPort;
 	uint8_t protocol;
 	uint32_t packetSize;
-} WIFIPACKET, *PWIFIPACKET;
+} WiFiPacket;
 
 #line 1 "cgo-generated-wrapper"
 
@@ -109,9 +115,10 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
-extern int GetWiFiStats(WIFISTATS* stats);
+extern int FindAllDevs(void);
+extern int GetWiFiStats(WiFiStats* stats);
 extern int StartWiFiCapture(char* device);
-extern int GetWiFiPacket(WIFIPACKET* output);
+extern int GetWiFiPacket(WiFiPacket* output);
 extern int StopWiFiCapture(void);
 
 #ifdef __cplusplus

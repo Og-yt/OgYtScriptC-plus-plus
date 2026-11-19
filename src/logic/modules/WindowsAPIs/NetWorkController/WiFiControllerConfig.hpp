@@ -5,5 +5,6 @@
 #include "WiFiController/GetWiFiPacket.h"
 #include "WiFiController/StartWiFiCapture.h"
 #include "WiFiController/StopWiFiCapture.h"
+#include "WiFiController/FindAllDevs.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP

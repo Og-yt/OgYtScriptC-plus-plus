@@ -112,4 +112,13 @@ run: all
 network:
 	cd $(GO_NETWORK_DIR) && go build -trimpath -buildmode=c-shared -o gonetwork.dll $(GO_NETWORK_SOURCE_NAMES)
 
-.PHONY: all clean run network
+# Go Wi-FiモニターDLLをビルド
+wifi:
+ifeq ($(ARCH),arm64)
+	cmd /C src\logic\modules\WindowsAPIs\NetWorkController\WiFiController\Go\build-arm64.cmd
+else
+	cd src/logic/modules/WindowsAPIs/NetWorkController && \
+		go build -trimpath -mod=vendor -buildmode=c-shared -o WiFiController/Go/WiFiMonitor.dll ./WiFiController/Go
+endif
+
+.PHONY: all clean run network wifi
