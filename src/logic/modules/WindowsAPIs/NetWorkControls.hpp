@@ -143,6 +143,48 @@ namespace NetWorkControl
                 NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "StartWiFiCapture");
                 return false;
             }
+
+            /**
+             * 
+             * @brief StopWiFiCapture
+             * 
+             */
+            inline bool handle_stop_wifi_capture(const std::string &line,
+                                                 int line_num,
+                                                 std::string &result_text,
+                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                 bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "StopWiFiCapture()");
+                    return false;
+                }
+
+                static const std::regex stop_wifi_capture_re("StopWiFiCapture\\(\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, stop_wifi_capture_re))
+                {
+                    try
+                    {
+                        return handle_stop_wifi_capture_sub_func(line_num, result_text, buffer);
+                    }
+                    catch (EX_IA ia)
+                    {
+                        NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                        return false;
+                    }
+                    catch (EX_E e)
+                    {
+                        NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "StopWiFiCapture");
+                        return false;
+                    }
+                }
+
+                NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "StopWiFiCapture");
+                return false;
+            }
         }
 
         namespace Test

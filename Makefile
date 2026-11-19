@@ -110,6 +110,6 @@ run: all
 
 # GoネットワークDLLをビルド
 network:
-	cd $(GO_NETWORK_DIR) && go build -buildmode=c-shared -o gonetwork.dll $(GO_NETWORK_SOURCE_NAMES)
+	cd $(GO_NETWORK_DIR) && go build -trimpath -buildmode=c-shared -o gonetwork.dll $(GO_NETWORK_SOURCE_NAMES)
 
 .PHONY: all clean run network
