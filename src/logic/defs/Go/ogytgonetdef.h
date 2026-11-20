@@ -19,6 +19,9 @@
 
 #define GOWIFIDLL "src/logic/modules/WindowsAPIs/NetWorkController/WiFiController/Go/WiFiMonitor.dll"
 
+#define NIL NULL
+#define nil NULL
+
 using REMOVEPTR_PTR = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
 using GOWIFIREMOVEPOINTER = std::unique_ptr<std::remove_pointer<HMODULE>::type, decltype(&FreeLibrary)>;
 
@@ -71,6 +74,9 @@ typedef GOINT GOPORT;
 typedef GOINT GOSTATUS;
 typedef GOINT GOTIMEOUTMS;
 typedef GOINT GOLENGTH;
+
+typedef GOINT GODEVICECODE;
+typedef GOINT GOBYTECOUNT;
 
 /* *int */
 typedef PGOINT GOOUTLEN;

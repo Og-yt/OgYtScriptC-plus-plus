@@ -39,6 +39,12 @@ typedef struct
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_new_inactive_handle.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_open_live.go"
 
 #include <stdlib.h>
@@ -130,6 +136,7 @@ extern "C" {
 
 extern int FindAllDevs(void);
 extern int GetWiFiStats(WiFiStats* stats);
+extern int NewInactiveHandleSetSnaplen(int cDeviceCode, int cByteCount);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
 extern int StartWiFiCapture(char* device);

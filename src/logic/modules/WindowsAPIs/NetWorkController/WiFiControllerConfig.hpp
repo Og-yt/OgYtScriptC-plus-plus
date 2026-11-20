@@ -8,5 +8,6 @@
 #include "WiFiController/FindAllDevs.h"
 #include "WiFiController/OpenLive.h"
 #include "WiFiController/OpenOffline.h"
+#include "WiFiController/NewInactiveHandleSetSnaplen.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
