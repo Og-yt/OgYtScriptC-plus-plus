@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <string>
 
+#include <cstdint>
 #include <algorithm>
 #include <memory>
 #include <mutex>
@@ -52,6 +53,7 @@ typedef const char GOCCHAR;
 typedef int GONETAPIRESULT, GOWIFICTRLAPIRESULT, GOINT;
 typedef char GOCHAR;
 typedef unsigned char GOUCHAR;
+typedef int32_t GOINT32;
 
 typedef GOINT *PGOINT;
 
@@ -72,6 +74,9 @@ typedef GOINT GOLENGTH;
 
 /* *int */
 typedef PGOINT GOOUTLEN;
+
+/* int32_t */
+typedef GOINT32 GOSNAPLEN;
 
 typedef PGOCCHAR GOMODULENAME;
 
@@ -101,5 +106,6 @@ typedef PGOCHAR GOCOOKIEVALUE;
 typedef PGOCHAR GOKEY;
 typedef PGOCHAR GOVALUE;
 typedef PGOCHAR GOWIFICAPTURE;
+typedef PGOCHAR GODEVICE;
 
 #endif // OGYTGONETDEF_H

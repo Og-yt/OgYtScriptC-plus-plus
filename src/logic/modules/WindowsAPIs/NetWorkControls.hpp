@@ -26,9 +26,9 @@ namespace NetWorkControl
             namespace Device
             {
                 /**
-                 * 
+                 *
                  * @brief FindAllDevs
-                 * 
+                 *
                  */
                 inline bool hanlde_find_all_devs(const std::string &line,
                                                  int line_num,
@@ -64,6 +64,51 @@ namespace NetWorkControl
                     }
 
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "FindAllDevs");
+                    return false;
+                }
+
+                /**
+                 *
+                 * @brief OpenLive function.
+                 *
+                 */
+                inline bool handle_open_live(const std::string &line,
+                                             int line_num,
+                                             std::string &result_text,
+                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                             bool is_imported,
+                                             const std::map<std::string, std::string> &str_vars)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "OpenLive()");
+                        return false;
+                    }
+
+                    static const std::regex open_live_re("OpenLive\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, open_live_re))
+                    {
+                        try
+                        {
+                            int32_t snaplen = std::stoi(match[2]);
+
+                            return handle_open_live_sub_func(UCharToStringMatch(str_vars, 1, match), snaplen, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "OpenLive");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "OpenLive");
                     return false;
                 }
             }
@@ -147,9 +192,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief StartWiFiCapture
-             * 
+             *
              */
             inline bool handle_start_wifi_capture(const std::string &line,
                                                   int line_num,
@@ -190,9 +235,9 @@ namespace NetWorkControl
             }
 
             /**
-             * 
+             *
              * @brief StopWiFiCapture
-             * 
+             *
              */
             inline bool handle_stop_wifi_capture(const std::string &line,
                                                  int line_num,
