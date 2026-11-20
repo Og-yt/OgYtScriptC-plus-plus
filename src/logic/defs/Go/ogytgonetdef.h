@@ -56,6 +56,7 @@ typedef const char GOCCHAR;
 typedef int GONETAPIRESULT, GOWIFICTRLAPIRESULT, GOINT;
 typedef char GOCHAR;
 typedef unsigned char GOUCHAR;
+typedef bool GOBOOL;
 typedef int32_t GOINT32;
 
 typedef GOINT *PGOINT;
@@ -78,9 +79,13 @@ typedef GOINT GOLENGTH;
 typedef GOINT GODEVICECODE;
 typedef GOINT GOBYTECOUNT;
 typedef GOINT GOBUFFERSIZE;
+typedef GOINT GOTIMEOUT;
 
 /* *int */
 typedef PGOINT GOOUTLEN;
+
+/* bool */
+typedef GOBOOL GOPROMISCUOUS;
 
 /* int32_t */
 typedef GOINT32 GOSNAPLEN;

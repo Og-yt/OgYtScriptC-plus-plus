@@ -489,11 +489,11 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleSetTimeout function
-                 * 
+                 *
                  * @param deviceCode
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_set_timeout(const std::string &line,
                                                                    int line_num,
@@ -535,12 +535,12 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief ZeroCopyReadPacketData function
-                 * 
+                 *
                  * @param deviceCode
                  * @param snaplen
-                 * 
+                 *
                  */
                 inline bool handle_zero_copy_read_packet_data(const std::string &line,
                                                               int line_num,
@@ -579,6 +579,70 @@ namespace NetWorkControl
                     }
 
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "ZeroCopyReadPacketData");
+                    return false;
+                }
+            }
+
+            namespace GetPacket
+            {
+                /**
+                 *
+                 * @brief NewPacketSourceLiveCapture fucntion
+                 *
+                 */
+                inline bool handle_new_packet_source_live_capture(const std::string &line,
+                                                                  int line_num,
+                                                                  std::string &result_text,
+                                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                  bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewPacketSourceLiveCapture()");
+                        return false;
+                    }
+
+                    static const std::regex new_packet_source_live_capture_re("NewPacketSourceLiveCapture\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, new_packet_source_live_capture_re))
+                    {
+                        try
+                        {
+                            int deviceCode = std::stoi(match[1]);
+                            int snapLen = std::stoi(match[2]);
+                            int boolean = std::stoi(match[3]);
+                            int timeOut = std::stoi(match[4]);
+
+                            bool _boolean;
+                            if (boolean == 0)
+                            {
+                                _boolean = false;
+                            }
+                            else if (boolean == 1)
+                            {
+                                _boolean = true;
+                            }
+                            else
+                            {
+                                return false;
+                            }
+
+                            return handle_new_packet_source_live_capture_sub_func(deviceCode, snapLen, _boolean, timeOut, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewPacketSourceLiveCapture");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewPacketSourceLiveCapture");
                     return false;
                 }
             }

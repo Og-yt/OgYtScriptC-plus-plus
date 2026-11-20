@@ -87,6 +87,14 @@ typedef struct
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_new_packet_source_live_capture.go"
+
+#include <stdlib.h>
+#include <stdbool.h>
+typedef bool GoBool;
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_open_live.go"
 
 #include <stdlib.h>
@@ -201,6 +209,7 @@ extern int NewInactiveHandleSetBufferSize(int cDeviceCode, int cBufferSize);
 extern int NewInactiveHandleSetimmediateMode(int cDeviceCode);
 extern int NewInactiveHandleSetPromisc(int cDeviceCode);
 extern int NewInactiveHandleSetTimeout(int cDeviceCode);
+extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool cPromiscuous, int cTimeOut);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
 extern int StartWiFiCapture(char* device);
