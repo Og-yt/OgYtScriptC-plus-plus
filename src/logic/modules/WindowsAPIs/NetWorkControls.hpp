@@ -394,6 +394,52 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetBufferSize");
                     return false;
                 }
+
+                /**
+                 * 
+                 * @brief NewInactiveHandleSetimmediateMode function
+                 * 
+                 * @param deviceCode
+                 * 
+                 */
+                inline bool handle_new_inactive_handle_set_immediate_mode(const std::string &line,
+                                                                          int line_num,
+                                                                          std::string &result_text,
+                                                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                          bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewInactiveHandleSetimmediateMode()");
+                        return false;
+                    }
+                    
+                    static const std::regex new_inactive_handle_set_immediate_mode_re("NewInactiveHandleSetimmediateMode\\(\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, new_inactive_handle_set_immediate_mode_re))
+                    {
+                        try
+                        {
+                            int deviceCode = std::stoi(match[1]);
+
+                            return handle_new_inactive_handle_set_immediate_mode_sub_func(deviceCode, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewInactiveHandleSetimmediateMode");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetimmediateMode");
+                    return false;
+                }
             }
 
             /**
