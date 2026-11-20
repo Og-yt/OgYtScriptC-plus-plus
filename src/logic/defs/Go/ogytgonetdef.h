@@ -77,6 +77,7 @@ typedef GOINT GOLENGTH;
 
 typedef GOINT GODEVICECODE;
 typedef GOINT GOBYTECOUNT;
+typedef GOINT GOBUFFERSIZE;
 
 /* *int */
 typedef PGOINT GOOUTLEN;
