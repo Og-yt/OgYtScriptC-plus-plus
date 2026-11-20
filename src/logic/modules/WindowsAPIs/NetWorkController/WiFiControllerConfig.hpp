@@ -18,5 +18,6 @@
 #include "WiFiController/NewInactiveHandleSetTimeout.h"
 #include "WiFiController/ZeroCopyReadPacketData.h"
 #include "WiFiController/NewPacketSourceLiveCapture.h"
+#include "WiFiController/NewPacketSourceErrorLivecapture.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
