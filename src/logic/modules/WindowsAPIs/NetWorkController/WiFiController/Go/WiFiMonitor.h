@@ -45,6 +45,48 @@ typedef struct
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_new_inactive_handle_enabled_handle.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_new_packet_source.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_set_bpf_filter.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_set_buffer_size.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_set_immediate_mode.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_set_promisc.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_new_inactive_handle_set_timeout.go"
+
+#include <stdlib.h>
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_open_live.go"
 
 #include <stdlib.h>
@@ -137,6 +179,13 @@ extern "C" {
 extern int FindAllDevs(void);
 extern int GetWiFiStats(WiFiStats* stats);
 extern int NewInactiveHandleSetSnaplen(int cDeviceCode, int cByteCount);
+extern int NewInactiveHandleEnabledHandle(int cDeviceCode);
+extern int NewInactiveHandleNewPacketSource(int cDeviceCode, char* cExpr);
+extern int NewInactiveHandleSetBPFFilter(int cDeviceCode, char* cExpr);
+extern int NewInactiveHandleSetBufferSize(int cDeviceCode, int cBufferSize);
+extern int NewInactiveHandleSetimmediateMode(int cDeviceCode);
+extern int NewInactiveHandleSetPromisc(int cDeviceCode);
+extern int NewInactiveHandleSetTimeout(int cDeviceCode);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
 extern int StartWiFiCapture(char* device);
