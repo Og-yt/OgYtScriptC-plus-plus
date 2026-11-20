@@ -116,6 +116,21 @@ typedef struct
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_zero_copy_read_packet_data.go"
+
+#include <stdint.h>
+#include <stdio.h>
+
+static void inspect_packet_in_c(const uint8_t *data, size_t len)
+{
+	if (len >= 14)
+	{
+		printf(":%zu, 0x%02x\n", len, data[0]);
+	}
+}
+
+#line 1 "cgo-generated-wrapper"
+
 
 /* End of preamble from import "C" comments.  */
 
@@ -191,6 +206,7 @@ extern int OpenOffline(char* cFile);
 extern int StartWiFiCapture(char* device);
 extern int GetWiFiPacket(WiFiPacket* output);
 extern int StopWiFiCapture(void);
+extern int ZeroCopyReadPacketData(int cDeviceCode, int cSnaplen);
 
 #ifdef __cplusplus
 }

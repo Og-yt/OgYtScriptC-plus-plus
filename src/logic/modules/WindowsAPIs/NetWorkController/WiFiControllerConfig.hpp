@@ -16,5 +16,6 @@
 #include "WiFiController/NewInactiveHandleSetimmediateMode.h"
 #include "WiFiController/NewInactiveHandleSetPromisc.h"
 #include "WiFiController/NewInactiveHandleSetTimeout.h"
+#include "WiFiController/ZeroCopyReadPacketData.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
