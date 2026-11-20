@@ -189,7 +189,7 @@ private:
         std::regex auto_script_re("\\b(CtrlKeyControl|ShiftKeyControl|WindowsKey|AltKeyControl|EscapeKeyControl|MouseControlSetCursorPositionN|OpenCMD)\\b");
 
         // NET
-        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut|DumpResponse|ReverseProxy|NewChunkedReader|NewChunkedWriter|Hijacker|ServerShutdown|ProcessEnv|GetWiFiStats|GetWiFiPacket|StartWiFiCapture|StopWiFiCapture|FindAllDevs|OpenLive|OpenOffline|NewInactiveHandleSetSnaplen|NewInactiveHandleEnabledHandle|NewInactiveHandleNewPacketSource|NewInactiveHandleSetBPFFilter|NewInactiveHandleSetBufferSize|NewInactiveHandleSetimmediateMode)\\b");
+        std::regex net_re("\\b(WlanEnumeratorInterfaces|WlanExtractPsdIEDataList|WlanSetPsdIEDataList|WlanGetAvailableNetworkList|WlanGetInterfaceCapability|WlanGetProfile|WlanGetProfileCustomUserData|WlanGetProfileList|WlanGetSecuritySettings|WlanGetSupportedDeviceServices|WlanQueryAutoConfigParameter|WlanReasonCodeToString|BluetoothAuthenticateDevice|BluetoothAuthenticateMultipleDevices|BluetoothDisplayDeviceProperties|BluetoothFindFirstDevice|BluetoothFindFirstRadio|BluetoothFindNextDevice|BluetoothFindNextRadio|BluetoothGetDeviceInfo|BluetoothGetRadioInfo|BluetoothIsConnectable|BluetoothIsDiscoverable|BluetoothIsVersionAvailable|BluetoothSdpEnumAttributes|BluetoothSdpGetAttributeValue|BluetoothSdpGetContainerElementData|BluetoothSdpGetElementData|GetNetworkInterfaces|GetWiFiInterfaces|StartNetwork|StopNetwork|FetchHTTP|GetRequest|LookupAddr|LookupCNAME|CreateServerGo|ServerPathRegisterGo|CreateServerAndMsgGo|ServeFileFSGo|GoDNS|CanonicalHeaderKey|DetectContentType|DetectContentTypeSelect|NewTLSServer|ResponseRecorder|CookieNew|GetHTTPConnectionTrace|WithClientTrace|DumpRequest|DumpRequestOut|DumpResponse|ReverseProxy|NewChunkedReader|NewChunkedWriter|Hijacker|ServerShutdown|ProcessEnv|GetWiFiStats|GetWiFiPacket|StartWiFiCapture|StopWiFiCapture|FindAllDevs|OpenLive|OpenOffline|NewInactiveHandleSetSnaplen|NewInactiveHandleEnabledHandle|NewInactiveHandleNewPacketSource|NewInactiveHandleSetBPFFilter|NewInactiveHandleSetBufferSize|NewInactiveHandleSetimmediateMode|NewInactiveHandleSetPromisc)\\b");
 
         // AssemblyNET
         std::regex assembly_net_re("\\b(BuildIPv4HeaderASM)\\b");
@@ -2415,6 +2415,13 @@ private:
             else if (line.find("NewInactiveHandleSetimmediateMode") == 0)
             {
                 if (!NetWorkControl::Go::WiFiControl::Device::handle_new_inactive_handle_set_immediate_mode(line, lineCount, resultText, buffer, net_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("NewInactiveHandleSetPromisc") == 0)
+            {
+                if (!NetWorkControl::Go::WiFiControl::Device::handle_new_inactive_handle_set_promisc(line, lineCount, resultText, buffer, net_imported))
                 {
                     break;
                 }

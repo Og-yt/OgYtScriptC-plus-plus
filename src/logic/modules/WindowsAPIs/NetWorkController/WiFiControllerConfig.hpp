@@ -14,5 +14,6 @@
 #include "WiFiController/NewInactiveHandleSetBPFFilter.h"
 #include "WiFiController/NewInactiveHandleSetBufferSize.h"
 #include "WiFiController/NewInactiveHandleSetimmediateMode.h"
+#include "WiFiController/NewInactiveHandleSetPromisc.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP

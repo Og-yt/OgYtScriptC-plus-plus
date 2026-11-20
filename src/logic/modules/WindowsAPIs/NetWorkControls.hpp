@@ -113,11 +113,11 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief OpenOffline function.
-                 * 
+                 *
                  * @param fileName
-                 * 
+                 *
                  */
                 inline bool handle_open_offline(const std::string &line,
                                                 int line_num,
@@ -158,12 +158,12 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleSetSnaplen function
-                 * 
+                 *
                  * @param deviceCode
                  * @param byteCount
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_set_snaplen(const std::string &line,
                                                                    int line_num,
@@ -189,7 +189,7 @@ namespace NetWorkControl
 
                             return handle_new_inactive_handle_set_snaplen_sub_func(deviceCode, byteCount, line_num, result_text, buffer);
                         }
-                        catch(EX_IA ia)
+                        catch (EX_IA ia)
                         {
                             NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
                             return false;
@@ -206,11 +206,11 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleEnabledHandle function
-                 * 
+                 *
                  * @param deviceCode
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_enabled_handle(const std::string &line,
                                                                       int line_num,
@@ -252,12 +252,12 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleNewPacketSource function
-                 * 
+                 *
                  * @param deviceCode
                  * @param expr
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_new_packet_source(const std::string &line,
                                                                          int line_num,
@@ -300,12 +300,12 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleSetBPFFilter function
-                 * 
+                 *
                  * @param deviceCode
                  * @param expr
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_set_bpf_filter(const std::string &line,
                                                                       int line_num,
@@ -331,7 +331,7 @@ namespace NetWorkControl
 
                             return handle_new_inactive_handle_set_bpf_filter_sub_func(deviceCode, UCharToStringMatch(str_vars, 2, match), line_num, result_text, buffer);
                         }
-                        catch(EX_IA ia)
+                        catch (EX_IA ia)
                         {
                             NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
                             return false;
@@ -348,12 +348,12 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleSetBufferSize function.
-                 * 
+                 *
                  * @param deviceCode
                  * @param bufferSize if 0 <= | > 1024  --> ERROR
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_set_buffer_size(const std::string &line,
                                                                        int line_num,
@@ -396,11 +396,11 @@ namespace NetWorkControl
                 }
 
                 /**
-                 * 
+                 *
                  * @brief NewInactiveHandleSetimmediateMode function
-                 * 
+                 *
                  * @param deviceCode
-                 * 
+                 *
                  */
                 inline bool handle_new_inactive_handle_set_immediate_mode(const std::string &line,
                                                                           int line_num,
@@ -413,7 +413,7 @@ namespace NetWorkControl
                         ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewInactiveHandleSetimmediateMode()");
                         return false;
                     }
-                    
+
                     static const std::regex new_inactive_handle_set_immediate_mode_re("NewInactiveHandleSetimmediateMode\\(\\s*([^;]+)\\s*\\);");
                     std::smatch match;
 
@@ -438,6 +438,53 @@ namespace NetWorkControl
                     }
 
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetimmediateMode");
+                    return false;
+                }
+
+                /**
+                 *
+                 * @brief NewInactiveHandleSetPromisc function.
+                 *
+                 * @param deviceCode
+                 *
+                 */
+                inline bool handle_new_inactive_handle_set_promisc(const std::string &line,
+                                                                   int line_num,
+                                                                   std::string &result_text,
+                                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                   bool is_imported)
+
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewInactiveHandleSetPromisc()");
+                        return false;
+                    }
+
+                    static const std::regex new_inactive_handle_set_promisc_re("NewInactiveHandleSetPromisc\\(\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, new_inactive_handle_set_promisc_re))
+                    {
+                        try
+                        {
+                            int deviceCode = std::stoi(match[1]);
+
+                            return handle_new_inactive_handle_set_promisc_sub_func(deviceCode, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewInactiveHandleSetPromisc");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetPromisc");
                     return false;
                 }
             }
