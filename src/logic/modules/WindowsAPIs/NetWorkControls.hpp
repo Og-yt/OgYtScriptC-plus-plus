@@ -487,6 +487,52 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetPromisc");
                     return false;
                 }
+
+                /**
+                 * 
+                 * @brief NewInactiveHandleSetTimeout function
+                 * 
+                 * @param deviceCode
+                 * 
+                 */
+                inline bool handle_new_inactive_handle_set_timeout(const std::string &line,
+                                                                   int line_num,
+                                                                   std::string &result_text,
+                                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                   bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewInactiveHandleSetTimeout()");
+                        return false;
+                    }
+
+                    static const std::regex new_inactive_handle_set_timeout_re("NewInactiveHandleSetTimeout\\(\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, new_inactive_handle_set_timeout_re))
+                    {
+                        try
+                        {
+                            int deviceCode = std::stoi(match[1]);
+
+                            return handle_new_inactive_handle_set_timeout_sub_func(deviceCode, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewInactiveHandleSetTimeout");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewInactiveHandleSetTimeout");
+                    return false;
+                }
             }
 
             /**
