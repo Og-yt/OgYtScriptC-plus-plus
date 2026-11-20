@@ -10,5 +10,6 @@
 #include "WiFiController/OpenOffline.h"
 #include "WiFiController/NewInactiveHandleSetSnaplen.h"
 #include "WiFiController/NewInactiveHandleEnabledHandle.h"
+#include "WiFiController/NewInactiveHandleNewPacketSource.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
