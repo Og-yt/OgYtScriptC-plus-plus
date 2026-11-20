@@ -11,5 +11,6 @@
 #include "WiFiController/NewInactiveHandleSetSnaplen.h"
 #include "WiFiController/NewInactiveHandleEnabledHandle.h"
 #include "WiFiController/NewInactiveHandleNewPacketSource.h"
+#include "WiFiController/NewInactiveHandleSetBPFFilter.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
