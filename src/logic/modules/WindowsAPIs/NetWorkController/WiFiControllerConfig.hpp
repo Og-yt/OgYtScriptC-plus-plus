@@ -20,5 +20,6 @@
 #include "WiFiController/NewPacketSourceLiveCapture.h"
 #include "WiFiController/NewPacketSourceErrorLivecapture.h"
 #include "WiFiController/NewPacketSourceDecodeOption.h"
+#include "WiFiController/NewPacketSourceDecodeOptionByte.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP
