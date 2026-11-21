@@ -141,6 +141,13 @@ typedef bool GoBool;
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_packet_source_next_packet_detailed.go"
+
+#include <stdlib.h>
+#include <stdint.h>
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_wifi_packet_set.go"
 
 #include <stdint.h>
@@ -250,6 +257,7 @@ extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool c
 extern int NewPacketSourcePacket(int cDeviceCode, int cSnapLen, _Bool cPromiscuous, int cTimeOut);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
+extern int PacketSourceNextPacketDetail(void);
 extern int StartWiFiCapture(char* device);
 extern int GetWiFiPacket(WiFiPacket* output);
 extern int StopWiFiCapture(void);

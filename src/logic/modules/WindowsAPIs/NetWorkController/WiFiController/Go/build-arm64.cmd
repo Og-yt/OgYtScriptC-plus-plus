@@ -57,7 +57,7 @@ if not exist "%MODULE_ROOT%\vendor\modules.txt" (
     if errorlevel 1 goto finish
 )
 
-go build -a -trimpath -mod=vendor -buildmode=c-shared -o "%OUTPUT_PATH%" .\WiFiController\Go
+go build -a -trimpath -mod=vendor -buildmode=c-shared -o "%OUTPUT_PATH%"
 set "BUILD_EXIT=%ERRORLEVEL%"
 
 :finish
