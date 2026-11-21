@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OgYtScriptC++ 言語ガイド</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b1220;
+            --panel: #111d30;
+            --line: #29405a;
+            --fg: #e9f1fb;
+            --muted: #a5b9cf;
+            --accent: #52c8e8;
+            --code: #08111e;
+            --green: #9ce4be;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.7 system-ui, "Yu Gothic", Meiryo, sans-serif;
+        }
+
+        header {
+            padding: 48px max(24px, calc((100vw - 1100px) / 2));
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(120deg, #12324b, #122038);
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.2;
+        }
+
+        h2 {
+            margin: 40px 0 16px;
+            font-size: 23px;
+        }
+
+        h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        a {
+            color: #76d7ff;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 22px 24px 72px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .small {
+            font-size: 13px;
+        }
+
+        .note {
+            margin: 20px 0;
+            padding: 16px 18px;
+            border-left: 3px solid var(--accent);
+            border-radius: 5px;
+            background: #14263a;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        input,
+        select {
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #15253a;
+            color: var(--fg);
+            font: inherit;
+        }
+
+        input {
+            flex: 1;
+            min-width: min(240px, 100%);
+        }
+
+        select {
+            min-width: 180px;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--panel);
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: #1d4153;
+            color: #9fe9f5;
+            font-size: 11px;
+        }
+
+        .signature {
+            overflow-wrap: anywhere;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 7px;
+            background: var(--code);
+            color: var(--green);
+            font: 13px/1.7 ui-monospace, Consolas, monospace;
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: 12px 0 0;
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--code);
+            font: 13px/1.6 ui-monospace, Consolas, monospace;
+        }
+
+        code {
+            color: var(--green);
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        @media (max-width: 520px) {
+            header {
+                padding: 34px 20px;
+            }
+
+            main {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+
+            select {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body,
+            header {
+                background: #fff;
+                color: #111;
+            }
+
+            .toolbar,
+            .quick-links {
+                display: none;
+            }
+
+            .card,
+            .note,
+            pre,
+            .signature {
+                break-inside: avoid;
+                background: #fff;
+                color: #111;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">OGYTSCRIPT C++ / LANGUAGE GUIDE</div>
+        <h1>OgYtScriptC++ 説明書</h1>
+        <p>基本構文、実行方法、組み込みモジュールを確認するためのローカルガイドです。</p>
+        <p class="muted">現在のリポジトリの実装に基づく概要です。すべての構文やAPIを網羅するものではありません。</p>
+    </header>
+
+    <main>
+        <div class="note">
+            <strong>このプロジェクトについて：</strong>
+            OgYtScriptC++はC++で実装されたWindows向けプロジェクトです。GTKmmのエディター画面でコードを入力し、
+            <strong>Run Code</strong> から実行する構成です。構文やモジュールの対応状況は実装ごとに異なります。
+        </div>
+
+        <nav class="quick-links" aria-label="ページ内リンク">
+            <a class="pill" href="#getting-started">はじめに</a>
+            <a class="pill" href="#language-basics">基本構文</a>
+            <a class="pill" href="#modules">モジュール</a>
+            <a class="pill" href="#build">ビルド</a>
+        </nav>
+
+        <section id="getting-started">
+            <h2>はじめに</h2>
+            <div class="grid">
+                <article class="card" data-category="実行">
+                    <span class="tag">実行</span>
+                    <h3>エディターで実行する</h3>
+                    <p>OgYtScriptC++を起動し、中央のエディターにコードを入力して <strong>Run Code</strong> を押します。結果やエラーは下部のコンソールに表示されます。</p>
+                    <div class="signature">Run Code → コンソールで結果を確認</div>
+                </article>
+                <article class="card" data-category="実行">
+                    <span class="tag">実行</span>
+                    <h3>最初のプログラム</h3>
+                    <p>文字列を表示する基本例です。<code>println</code> は出力の末尾に改行を加えます。</p>
+                    <pre><code>println("Hello, OgYtScriptC++!");</code></pre>
+                </article>
+                <article class="card" data-category="実行">
+                    <span class="tag">実行</span>
+                    <h3>コメント</h3>
+                    <p><code>//</code> 以降は行コメントとして扱われます。コメントは単独の行に置くと読みやすくなります。</p>
+                    <pre><code>// 画面にメッセージを表示
+println("こんにちは");</code></pre>
+                </article>
+            </div>
+        </section>
+
+        <section id="language-basics">
+            <h2>基本構文</h2>
+            <div class="toolbar">
+                <input id="search" type="search" placeholder="構文・機能を検索（例: print, if, Python）" aria-label="説明書を検索">
+                <select id="category" aria-label="カテゴリで絞り込み">
+                    <option value="">すべてのカテゴリ</option>
+                    <option value="実行">実行</option>
+                    <option value="変数">変数</option>
+                    <option value="制御構文">制御構文</option>
+                    <option value="モジュール">モジュール</option>
+                    <option value="開発">開発</option>
+                </select>
+            </div>
+            <p id="count" class="muted small" aria-live="polite"></p>
+
+            <div class="grid" id="cards">
+                <article class="card" data-category="変数">
+                    <span class="tag">変数</span>
+                    <h3>整数</h3>
+                    <p><code>int</code> は整数を宣言します。数値リテラルや、先に宣言した整数変数の加算を使えます。</p>
+                    <pre><code>int apples = 3;
+int total = apples + 2;
+println(total);</code></pre>
+                </article>
+                <article class="card" data-category="変数">
+                    <span class="tag">変数</span>
+                    <h3>文字列</h3>
+                    <p><code>string</code> は文字列を宣言します。文字列リテラルや既存の文字列変数を <code>+</code> で連結できます。</p>
+                    <pre><code>string greeting = "Hello, ";
+string message = greeting + "world!";
+println(message);</code></pre>
+                </article>
+                <article class="card" data-category="変数">
+                    <span class="tag">変数</span>
+                    <h3>数値・真偽値の型</h3>
+                    <p>実装には <code>uint</code>、<code>sint</code>、<code>short</code>、<code>long</code>、<code>float</code>、<code>double</code>、<code>bool</code> などの型処理があります。演算や利用できる式は型ごとの実装に従います。</p>
+                    <div class="signature">int / uint / sint / short / ushort / sshort / long / ulong / slong / float / double / bool</div>
+                </article>
+                <article class="card" data-category="実行">
+                    <span class="tag">実行</span>
+                    <h3>print と println</h3>
+                    <p>文字列リテラルまたは宣言済みの変数を出力できます。<code>print</code> は改行せず、<code>println</code> は改行します。</p>
+                    <pre><code>string name = "Yuto";
+print("Name: ");
+println(name);</code></pre>
+                </article>
+                <article class="card" data-category="制御構文">
+                    <span class="tag">制御構文</span>
+                    <h3>if / elif / else</h3>
+                    <p>条件式は整数リテラルまたは整数変数を比較します。比較演算子は <code>==</code>、<code>!=</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>&gt;</code>、<code>&gt;=</code> です。</p>
+                    <pre><code>int score = 80;
+if (score >= 60) {
+    println("合格");
+} else {
+    println("もう一度挑戦");
+}</code></pre>
+                </article>
+                <article class="card" data-category="制御構文">
+                    <span class="tag">制御構文</span>
+                    <h3>for ループ</h3>
+                    <p>初期化・条件・更新をセミコロンで区切ります。ループ条件や更新式は現在の整数ループ実装で扱える形式を使用してください。</p>
+                    <pre><code>for (int i = 0; i &lt; 3; i++) {
+    println(i);
+}</code></pre>
+                </article>
+                <article class="card" data-category="モジュール">
+                    <span class="tag">モジュール</span>
+                    <h3>モジュールの読み込み</h3>
+                    <p>一部機能は <code>import</code> 行で有効化します。認識されるモジュール名は大文字・小文字を含めて実装に合わせてください。</p>
+                    <pre><code>import "Array";
+import "math";
+import "python";
+import "windows";</code></pre>
+                </article>
+                <article class="card" data-category="モジュール">
+                    <span class="tag">モジュール</span>
+                    <h3>組み込み機能の分野</h3>
+                    <p>ソースには配列、数学、時刻、スレッド、Python連携、SQL、HTML、Windows API、PC情報、ネットワーク、アセンブリなどのモジュールがあります。個々のAPIは対応するモジュール実装を確認してください。</p>
+                    <div class="signature">Array · Mathematics · Python · SQL · HTML · Windows API · Thread · PCData · NET · Assembly</div>
+                </article>
+                <article class="card" data-category="開発">
+                    <span class="tag">開発</span>
+                    <h3>Windows向けビルド</h3>
+                    <p>ルートのMakefileはARM64を既定ターゲットとし、MSYS2 CLANGARM64とGTKmmを使用します。</p>
+                    <pre><code>mingw32-make ARCH=arm64</code></pre>
+                </article>
+                <article class="card" data-category="開発">
+                    <span class="tag">開発</span>
+                    <h3>エラーの確認</h3>
+                    <p>実行エラー時はコンソールの行番号とメッセージを確認してください。構文によっては該当行がエディター内で強調表示されます。</p>
+                    <div class="signature">式・型・import名・ブロックの { } を確認</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="modules">
+            <h2>モジュール利用時の注意</h2>
+            <div class="note">
+                <p>モジュール一覧はリポジトリ内の実装ファイルをもとにしています。名前が一覧にあることは、すべてのAPIが現行の実行経路で利用可能であることを意味しません。使用する関数の引数、必要なimport、Windows依存条件を個別の実装で確認してください。</p>
+            </div>
+        </section>
+
+        <section id="build">
+            <h2>説明書アプリの起動</h2>
+            <article class="card">
+                <span class="tag">Flask</span>
+                <h3>ローカルで表示する</h3>
+                <p><code>docs/README</code> に移動し、Conda環境を有効化してFlaskサーバーを起動します。</p>
+                <pre><code>conda activate ogyt_env
+python app.py</code></pre>
+                <p>ブラウザーで <a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a> を開きます。サーバー終了後に <code>conda deactivate</code> で環境を抜けます。</p>
+            </article>
+        </section>
+
+        <footer>
+            <p>このガイドはOgYtScriptC++リポジトリの現行ソースから作成した非網羅的な説明書です。</p>
+        </footer>
+    </main>
+
+    <script>
+        const search = document.getElementById("search");
+        const category = document.getElementById("category");
+        const cards = Array.from(document.querySelectorAll("#cards .card"));
+        const count = document.getElementById("count");
+
+        function filterCards() {
+            const query = search.value.trim().toLocaleLowerCase();
+            const selectedCategory = category.value;
+            let visible = 0;
+
+            for (const card of cards) {
+                const matchesQuery = card.textContent.toLocaleLowerCase().includes(query);
+                const matchesCategory = !selectedCategory || card.dataset.category === selectedCategory;
+                const show = matchesQuery && matchesCategory;
+                card.hidden = !show;
+                if (show) {
+                    visible += 1;
+                }
+            }
+
+            count.textContent = `${visible} / ${cards.length} 件を表示`;
+        }
+
+        search.addEventListener("input", filterCards);
+        category.addEventListener("change", filterCards);
+        filterCards();
+    </script>
+</body>
+
+</html>

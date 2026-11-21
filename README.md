@@ -26,3 +26,9 @@ Install the recommended Go extension (`golang.go`) in VS Code. Go completion
 suggestions are enabled for Go files, and the workspace uses the Go
 installation at `C:\Program Files\Go`. If Go is installed elsewhere, update `go.goroot` in
 `.vscode/settings.json`.
+
+## OgYtScriptC++ manual
+
+A searchable Japanese language guide is available as a local Flask app. See
+[docs/README/README.md](./docs/README/README.md) for Conda setup and launch
+instructions.
