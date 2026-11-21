@@ -128,10 +128,13 @@ namespace ImportError
 
     inline bool is_net_imported(LINE line_num, MESSAGE result_text, BUFFER buffer, IMPORT is_net_imported, FUNCNAME net_func_name)
     {
-        result_text += ErrorLogic::build_msg(line_num, "The 'NET' library is required to use '" + net_func_name + "'. Pleace add 'import \"NET\"';");
-        ErrorLogic::highlight_line(buffer, line_num);
+        if (!is_net_imported)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "The 'NET' library is required to use '" + net_func_name + "'. Pleace add 'import \"NET\"';");
+            ErrorLogic::highlight_line(buffer, line_num);
 
-        return false;
+            return false;
+        }
     }
 
     inline bool is_rpc_imported(LINE line_num, MESSAGE result_text, BUFFER buffer, IMPORT is_rpc_imported, FUNCNAME rpc_func_name)

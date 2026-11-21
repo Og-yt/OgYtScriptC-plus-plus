@@ -99,6 +99,14 @@ typedef struct
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_new_packet_source_decode_option_zero_allocation.go"
+
+#include <stdlib.h>
+#include <stdbool.h>
+
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_new_packet_source_error_live_capture.go"
 
 #include <stdlib.h>
@@ -229,6 +237,7 @@ extern int NewInactiveHandleSetPromisc(int cDeviceCode);
 extern int NewInactiveHandleSetTimeout(int cDeviceCode);
 extern int NewPacketSourceDecodeOption(char* cFile);
 extern int NewPacketSourceDecodeOptionByte(char* cEthernet, char* cIPv4, char* cUDP, char* cMessage);
+extern int NewPacketSourceDecodeOptionZeroAllocation(int cDeviceCode, int cSnapLen, _Bool cPromisc, int cTimeOut);
 extern int NewPacketSourceErrorLivecapture(char* cFile);
 extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool cPromiscuous, int cTimeOut);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
