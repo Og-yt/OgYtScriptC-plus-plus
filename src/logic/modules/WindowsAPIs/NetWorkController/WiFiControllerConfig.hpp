@@ -24,5 +24,6 @@
 #include "WiFiController/NewPacketSourceDecodeOptionZeroAllocation.h"
 #include "WiFiController/NewPacketSourcePacket.h"
 #include "WiFiController/PacketSourceNextPacketDetail.h"
+#include "WiFiController/PacketSourceNextPacket.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP

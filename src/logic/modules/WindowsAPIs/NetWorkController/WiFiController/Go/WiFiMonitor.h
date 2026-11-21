@@ -141,6 +141,59 @@ typedef bool GoBool;
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_packet_source_next_packet.go"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum
+{
+	STATUS_OK = 0,
+	STATUS_ERR_NULL = 1,
+	STATUS_ERR_OVERFLOW = 2,
+};
+
+
+static int build_greeting(const char* name, int count, char* out_buf, size_t out_cap)
+{
+	if (name == NULL || out_buf == NULL || out_cap == 0)
+	{
+		return STATUS_ERR_NULL;
+	}
+
+	int needed = snprintf(NULL, 0, "Hello, %s (#%d)!", name, count);
+	if (needed < 0)
+	{
+		return STATUS_ERR_OVERFLOW;
+	}
+
+	if ((size_t)needed + 1 > out_cap)
+	{
+		return STATUS_ERR_OVERFLOW;
+	}
+
+	snprintf(out_buf, out_cap, "Hello, %s (#%d)!", name, count);
+	return STATUS_OK;
+}
+
+static long long compute_sum(const int* data, size_t len)
+{
+	if (data == NULL || len == 0)
+	{
+		return 0;
+	}
+	long long total = 0;
+	for (size_t i = 0; i < len; i++)
+	{
+		total += (long long)data[i];
+	}
+
+	return total;
+}
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_packet_source_next_packet_detailed.go"
 
 #include <stdlib.h>
@@ -257,6 +310,7 @@ extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool c
 extern int NewPacketSourcePacket(int cDeviceCode, int cSnapLen, _Bool cPromiscuous, int cTimeOut);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
+extern int PacketSourceNextPacket(char* cName, int cCount1, int cCount2, int cMaxLen1, int cMaxLen2);
 extern int PacketSourceNextPacketDetail(void);
 extern int StartWiFiCapture(char* device);
 extern int GetWiFiPacket(WiFiPacket* output);
