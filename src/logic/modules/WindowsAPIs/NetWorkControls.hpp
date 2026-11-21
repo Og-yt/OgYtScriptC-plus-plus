@@ -844,6 +844,67 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewPacketSourceDecodeOptionZeroAllocation");
                     return false;
                 }
+
+                /**
+                 * 
+                 * @brief NewPacketSourcePacket function.
+                 * 
+                 */
+                inline bool handle_new_packet_source_packet(const std::string &line,
+                                                            int line_num,
+                                                            std::string &result_text,
+                                                            Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                            bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "NewPacketSourcePacket()");
+                        return false;
+                    }
+
+                    static const std::regex new_packet_source_packet_re("NewPacketSourcePacket\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, new_packet_source_packet_re))
+                    {
+                        try
+                        {
+                            int deviceCode = std::stoi(match[1]);
+                            int snapLen = std::stoi(match[2]);
+                            int boolean = std::stoi(match[3]);
+                            int timeOut = std::stoi(match[4]);
+
+                            bool _boolean;
+                            if (boolean == 0)
+                            {
+                                _boolean = false;
+                            }
+                            else if (boolean == 1)
+                            {
+                                _boolean = true;
+                            }
+                            else
+                            {
+                                return false;
+                            }
+
+                            return handle_new_packet_source_packet_sub_func(deviceCode, snapLen, _boolean, timeOut, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "NewPacketSourcePacket");
+                            return false;
+                        }
+                    }
+                    
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "NewPacketSourcePacket");
+                    return false;
+                }
             }
 
             /**
