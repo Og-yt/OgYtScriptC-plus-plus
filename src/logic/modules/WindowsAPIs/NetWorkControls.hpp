@@ -947,7 +947,10 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketSourceNextPacketDetail");
                     return false;
                 }
+            }
 
+            namespace PacketAnalizer
+            {
                 /**
                  * 
                  * @brief PacketSourceNextPacket function.
@@ -995,11 +998,48 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketSourceNextPacket");
                     return false;
                 }
-            }
 
-            namespace PacketAnalizer
-            {
-                //
+                /**
+                 * 
+                 * @brief PacketNetworkLayerInspect function
+                 * 
+                 */
+                inline bool handle_packet_network_layer_inspect(const std::string &line,
+                                                                int line_num,
+                                                                std::string &result_text,
+                                                                Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "PacketNetworkLayerInspect()");
+                        return false;
+                    }
+
+                    static const std::regex packet_network_layer_inspect_re("PacketNetworkLayerInspect\\(\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, packet_network_layer_inspect_re))
+                    {
+                        try
+                        {
+                            return handle_packet_network_layer_inspect_sub_func(line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "PacketNetworkLayerInspect");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketNetworkLayerInspect");
+                    return false;
+                }
             }
 
             /**
