@@ -141,6 +141,19 @@ typedef bool GoBool;
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_packet_app_inspect_application_c.go"
+
+#include <stdint.h>
+#include <stdlib.h>
+
+typedef struct {
+	int      has_app_layer;
+	uint8_t *payload;
+	int      payload_len;
+} ApplicationInfo;
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_packet_network_layer_inspect.go"
 
 #include <stdint.h>
@@ -472,6 +485,7 @@ extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool c
 extern int NewPacketSourcePacket(int cDeviceCode, int cSnapLen, _Bool cPromiscuous, int cTimeOut);
 extern int OpenLive(char* cDevice, int32_t cSnaplen);
 extern int OpenOffline(char* cFile);
+extern ApplicationInfo PacketAppInspectApplicationC(uint8_t* data, int length, int linkType);
 extern int PacketNetworkLayerInspect(void);
 extern int PacketSourceNextPacket(char* cName, int cCount1, int cCount2, int cMaxLen1, int cMaxLen2);
 extern int PacketSourceNextPacketDetail(void);

@@ -208,7 +208,7 @@ namespace NetWorkControl
                 /**
                  *
                  * @brief NewInactiveHandleEnabledHandle function
-                 *
+                 * 
                  * @param deviceCode
                  *
                  */
@@ -1084,6 +1084,52 @@ namespace NetWorkControl
                     }
 
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketTransportInspectC");
+                    return false;
+                }
+
+                /**
+                 * 
+                 * @brief PacketAppInspectApplicationC function
+                 * 
+                 */
+                inline bool handle_packet_app_inspect_application_c(const std::string &line,
+                                                                    int line_num,
+                                                                    std::string &result_text,
+                                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                                    bool is_imported)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "PacketAppInspectApplicationC()");
+                        return false;
+                    }
+
+                    static const std::regex packet_app_inspect_application_c_re("PacketAppInspectApplicationC\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, packet_app_inspect_application_c_re))
+                    {
+                        try
+                        {
+                            uint8_t data = std::stoi(match[1]);
+                            int length = std::stoi(match[2]);
+                            int linkType = std::stoi(match[3]);
+
+                            return handle_packet_app_inspect_application_c_sub_func(&data, length, linkType, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "PacketAppInspectApplicationC");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketAppInspectApplicationC");
                     return false;
                 }
             }
