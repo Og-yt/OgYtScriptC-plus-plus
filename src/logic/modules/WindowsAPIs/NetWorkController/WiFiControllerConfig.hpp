@@ -29,5 +29,6 @@
 #include "WiFiController/PacketTransportInspectC.h"
 #include "WiFiController/PacketAppInspectApplicationC.h"
 #include "WiFiController/PacketDataInspectPacketDataC.h"
+#include "WiFiController/PacketNewSerializeBufferBuildUDPPC.h"
 
 #endif // WIFICONTROLLERCONFIG_HPP

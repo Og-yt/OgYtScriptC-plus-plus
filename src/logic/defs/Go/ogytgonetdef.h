@@ -59,8 +59,10 @@ typedef unsigned char GOUCHAR;
 typedef bool GOBOOL;
 typedef int32_t GOINT32;
 typedef uint8_t GOUINT8;
+typedef uint16_t GOUINT16;
 
 typedef GOUINT8 *PGOUINT8;
+typedef GOUINT16 *PGOUINT16;
 
 typedef GOINT *PGOINT;
 
@@ -86,6 +88,7 @@ typedef GOINT GOTIMEOUT;
 typedef GOINT GOCOUNT;
 typedef GOINT GOMAXLENGTH;
 typedef GOINT GOLINKTYPE;
+typedef GOINT GOPAYLOADLENGTH;
 
 /* *int */
 typedef PGOINT GOOUTLEN;
@@ -120,6 +123,7 @@ typedef PGOCHAR GOKEY;
 typedef PGOCHAR GOVALUE;
 typedef PGOCHAR GOWIFICAPTURE;
 typedef PGOCHAR GODEVICE;
+typedef PGOCHAR GOPAYLOAD;
 
 /* bool */
 typedef GOBOOL GOPROMISCUOUS;
@@ -134,5 +138,9 @@ typedef PGOCHAR GONAME;
 
 /* uint8_t */
 typedef PGOUINT8 GOTRASDATA;
+
+/* uint16_t */
+typedef PGOUINT16 GOSRCPORT16;
+typedef PGOUINT16 GODSTPORT16;
 
 #endif // OGYTGONETDEF_H

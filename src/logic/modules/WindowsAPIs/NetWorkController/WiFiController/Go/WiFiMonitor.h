@@ -299,6 +299,19 @@ static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_
 
 #line 1 "cgo-generated-wrapper"
 
+#line 3 "wifi_control_packet_new_serialize_buffer_build_udpp_c.go"
+
+#include <stdint.h>
+#include <stdlib.h>
+
+typedef struct {
+	uint8_t *buf;
+	int      len;
+	int      err_code;
+} SerializedPacket;
+
+#line 1 "cgo-generated-wrapper"
+
 #line 3 "wifi_control_packet_source_next_packet.go"
 
 #include <stdio.h>
@@ -500,6 +513,7 @@ extern int OpenOffline(char* cFile);
 extern ApplicationInfo PacketAppInspectApplicationC(uint8_t* data, int length, int linkType);
 extern RawPacketData PacketDataInspectPacketDataC(uint8_t* data, int length, int linkType);
 extern int PacketNetworkLayerInspect(void);
+extern SerializedPacket PacketNewSerializeBufferBuildUDPPC(uint16_t srcPort, uint16_t dstPort, char* payload, int payloadLen);
 extern int PacketSourceNextPacket(char* cName, int cCount1, int cCount2, int cMaxLen1, int cMaxLen2);
 extern int PacketSourceNextPacketDetail(void);
 extern TransportInfo PacketTransportInspectC(uint8_t* data, int length, int linkType);
