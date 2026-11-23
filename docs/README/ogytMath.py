@@ -70,5 +70,17 @@ MATH_FUNCTIONS = [
         "name": "MathCbrt",
         "description": "cbrt(x), 3√x を求めます。",
         "example": 'double x = MathCbrt(5);\nprint(x);\n\nint a = 10;\ndouble y = MathCbrt(a);\nprint(y);',
+    },
+    {
+        "category": "累乗",
+        "name": "MathPower",
+        "description": "power(x, y), x^y を求めます。",
+        "example": 'int, double, long long x = MathPower(2, 10);\nprint(x);\n\nint a = 10;\nlong long y = MathPower(2, a);\nprint(y);',
+    },
+    {
+        "category": "累乗",
+        "name": "MathPower2",
+        "description": "power(x, 2), x^2, 平方数を求めます。",
+        "example": 'int, double, long long x = MathPower2(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower2(a);\nprint(y);',
     }
 ]
