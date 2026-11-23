@@ -2,7 +2,6 @@
 
 /* package OgYt-NetWork/WiFiController/Go */
 
-
 #line 1 "cgo-builtin-export-prolog"
 
 #include <stddef.h>
@@ -11,7 +10,11 @@
 #define GO_CGO_EXPORT_PROLOGUE_H
 
 #ifndef GO_CGO_GOSTRING_TYPEDEF
-typedef struct { const char *p; ptrdiff_t n; } _GoString_;
+typedef struct
+{
+	const char *p;
+	ptrdiff_t n;
+} _GoString_;
 extern size_t _GoStringLen(_GoString_ s);
 extern const char *_GoStringPtr(_GoString_ s);
 #endif
@@ -19,7 +22,6 @@ extern const char *_GoStringPtr(_GoString_ s);
 #endif
 
 /* Start of preamble from import "C" comments.  */
-
 
 #line 3 "wifi_control_find_all_devs.go"
 
@@ -36,6 +38,13 @@ typedef struct
 	uint64_t received;
 	uint64_t sent;
 } WiFiStats;
+
+#line 1 "cgo-generated-wrapper"
+
+#line 3 "wifi_control_handle_write_packet_data_c.go"
+
+#include <stdint.h>
+#include <stdlib.h>
 
 #line 1 "cgo-generated-wrapper"
 
@@ -104,7 +113,6 @@ typedef struct
 #include <stdlib.h>
 #include <stdbool.h>
 
-
 #line 1 "cgo-generated-wrapper"
 
 #line 3 "wifi_control_new_packet_source_error_live_capture.go"
@@ -146,10 +154,11 @@ typedef bool GoBool;
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct {
-	int      has_app_layer;
+typedef struct
+{
+	int has_app_layer;
 	uint8_t *payload;
-	int      payload_len;
+	int payload_len;
 } ApplicationInfo;
 
 #line 1 "cgo-generated-wrapper"
@@ -159,9 +168,10 @@ typedef struct {
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct {
+typedef struct
+{
 	uint8_t *data;
-	int      len;
+	int len;
 } RawPacketData;
 
 #line 1 "cgo-generated-wrapper"
@@ -183,19 +193,20 @@ enum
 typedef struct
 {
 	int has_network_layer; // 1 if IPv4/IPv6/other L3 found, 0 if absent/truncated
-	int kind;              // NET_KIND_*
+	int kind;			   // NET_KIND_*
 	uint16_t ether_type;   // Host byte order
-	uint8_t next_proto;    // IPv4 protocol or IPv6 next header
-	uint8_t ttl_or_hop;    // IPv4 TTL or IPv6 Hop Limit
-	uint16_t ip_id;        // IPv4 identification (0 for IPv6)
+	uint8_t next_proto;	   // IPv4 protocol or IPv6 next header
+	uint8_t ttl_or_hop;	   // IPv4 TTL or IPv6 Hop Limit
+	uint16_t ip_id;		   // IPv4 identification (0 for IPv6)
 	uint16_t frag_offset;  // IPv4 fragment offset in 8-byte units (0 for IPv6)
-	int more_fragments;    // IPv4 MF flag (0/1)
-	int payload_len;       // Remaining bytes after L3 header within captured slice
+	int more_fragments;	   // IPv4 MF flag (0/1)
+	int payload_len;	   // Remaining bytes after L3 header within captured slice
 	uint8_t src_ip[16];
 	uint8_t dst_ip[16];
 } CNetworkLayerInfo;
 
-static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_len) {
+static CNetworkLayerInfo parse_eth_network_layer(const uint8_t *buf, size_t cap_len)
+{
 	CNetworkLayerInfo info;
 	memset(&info, 0, sizeof(info));
 
@@ -219,12 +230,13 @@ static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_
 
 	info.ether_type = ethertype;
 
-	if (ethertype == 0x0800) {
+	if (ethertype == 0x0800)
+	{
 		if (cap_len < offset + 20)
 		{
 			return info;
 		}
-		const uint8_t* ip = buf + offset;
+		const uint8_t *ip = buf + offset;
 		uint8_t version = (ip[0] >> 4) & 0x0F;
 		uint8_t ihl_words = ip[0] & 0x0F;
 		size_t ip_hdr_len = (size_t)ihl_words * 4;
@@ -266,7 +278,7 @@ static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_
 		{
 			return info;
 		}
-		const uint8_t* ip6 = buf + offset;
+		const uint8_t *ip6 = buf + offset;
 		uint8_t version = (ip6[0] >> 4) & 0x0F;
 		if (version != 6)
 		{
@@ -274,9 +286,9 @@ static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_
 		}
 
 		uint32_t vtf = ((uint32_t)ip6[0] << 24) |
-		               ((uint32_t)ip6[1] << 16) |
-		               ((uint32_t)ip6[2] << 8)  |
-		               (uint32_t)ip6[3];
+					   ((uint32_t)ip6[1] << 16) |
+					   ((uint32_t)ip6[2] << 8) |
+					   (uint32_t)ip6[3];
 		(void)vtf;
 
 		uint16_t ipv6_payload_len = ((uint16_t)ip6[4] << 8) | (uint16_t)ip6[5];
@@ -304,10 +316,11 @@ static CNetworkLayerInfo parse_eth_network_layer(const uint8_t* buf, size_t cap_
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct {
+typedef struct
+{
 	uint8_t *buf;
-	int      len;
-	int      err_code;
+	int len;
+	int err_code;
 } SerializedPacket;
 
 #line 1 "cgo-generated-wrapper"
@@ -325,8 +338,7 @@ enum
 	STATUS_ERR_OVERFLOW = 2,
 };
 
-
-static int build_greeting(const char* name, int count, char* out_buf, size_t out_cap)
+static int build_greeting(const char *name, int count, char *out_buf, size_t out_cap)
 {
 	if (name == NULL || out_buf == NULL || out_cap == 0)
 	{
@@ -348,7 +360,7 @@ static int build_greeting(const char* name, int count, char* out_buf, size_t out
 	return STATUS_OK;
 }
 
-static long long compute_sum(const int* data, size_t len)
+static long long compute_sum(const int *data, size_t len)
 {
 	if (data == NULL || len == 0)
 	{
@@ -380,8 +392,8 @@ static long long compute_sum(const int* data, size_t len)
 typedef enum
 {
 	TRANSPORT_NONE = 0,
-	TRANSPORT_TCP  = 1,
-	TRANSPORT_UDP  = 2,
+	TRANSPORT_TCP = 1,
+	TRANSPORT_UDP = 2,
 	TRANSPORT_OTHER = 3
 } TransportKind;
 
@@ -392,12 +404,11 @@ typedef struct
 	uint16_t dst_port;
 	uint32_t tcp_seq;
 	uint32_t tcp_ack;
-	uint8_t  tcp_syn;
-	uint8_t  tcp_ack_flag;
-	uint8_t  tcp_fin;
+	uint8_t tcp_syn;
+	uint8_t tcp_ack_flag;
+	uint8_t tcp_fin;
 	uint16_t udp_length;
 } TransportInfo;
-
 
 #line 1 "cgo-generated-wrapper"
 
@@ -432,9 +443,7 @@ static void inspect_packet_in_c(const uint8_t *data, size_t len)
 
 #line 1 "cgo-generated-wrapper"
 
-
 /* End of preamble from import "C" comments.  */
-
 
 /* Start of boilerplate cgo prologue.  */
 #line 1 "cgo-gcc-export-header-prolog"
@@ -474,53 +483,64 @@ typedef double _Complex GoComplex128;
   static assertion to make sure the file is being used on architecture
   at least with matching size of GoInt.
 */
-typedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void*)==64/8 ? 1:-1];
+typedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void *) == 64 / 8 ? 1 : -1];
 
 #ifndef GO_CGO_GOSTRING_TYPEDEF
 typedef _GoString_ GoString;
 #endif
 typedef void *GoMap;
 typedef void *GoChan;
-typedef struct { void *t; void *v; } GoInterface;
-typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
+typedef struct
+{
+	void *t;
+	void *v;
+} GoInterface;
+typedef struct
+{
+	void *data;
+	GoInt len;
+	GoInt cap;
+} GoSlice;
 
 #endif
 
 /* End of boilerplate cgo prologue.  */
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
-extern int FindAllDevs(void);
-extern int GetWiFiStats(WiFiStats* stats);
-extern int NewInactiveHandleSetSnaplen(int cDeviceCode, int cByteCount);
-extern int NewInactiveHandleEnabledHandle(int cDeviceCode);
-extern int NewInactiveHandleNewPacketSource(int cDeviceCode, char* cExpr);
-extern int NewInactiveHandleSetBPFFilter(int cDeviceCode, char* cExpr);
-extern int NewInactiveHandleSetBufferSize(int cDeviceCode, int cBufferSize);
-extern int NewInactiveHandleSetimmediateMode(int cDeviceCode);
-extern int NewInactiveHandleSetPromisc(int cDeviceCode);
-extern int NewInactiveHandleSetTimeout(int cDeviceCode);
-extern int NewPacketSourceDecodeOption(char* cFile);
-extern int NewPacketSourceDecodeOptionByte(char* cEthernet, char* cIPv4, char* cUDP, char* cMessage);
-extern int NewPacketSourceDecodeOptionZeroAllocation(int cDeviceCode, int cSnapLen, _Bool cPromisc, int cTimeOut);
-extern int NewPacketSourceErrorLivecapture(char* cFile);
-extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool cPromiscuous, int cTimeOut);
-extern int NewPacketSourcePacket(int cDeviceCode, int cSnapLen, _Bool cPromiscuous, int cTimeOut);
-extern int OpenLive(char* cDevice, int32_t cSnaplen);
-extern int OpenOffline(char* cFile);
-extern ApplicationInfo PacketAppInspectApplicationC(uint8_t* data, int length, int linkType);
-extern RawPacketData PacketDataInspectPacketDataC(uint8_t* data, int length, int linkType);
-extern int PacketNetworkLayerInspect(void);
-extern SerializedPacket PacketNewSerializeBufferBuildUDPPC(uint16_t srcPort, uint16_t dstPort, char* payload, int payloadLen);
-extern int PacketSourceNextPacket(char* cName, int cCount1, int cCount2, int cMaxLen1, int cMaxLen2);
-extern int PacketSourceNextPacketDetail(void);
-extern TransportInfo PacketTransportInspectC(uint8_t* data, int length, int linkType);
-extern int StartWiFiCapture(char* device);
-extern int GetWiFiPacket(WiFiPacket* output);
-extern int StopWiFiCapture(void);
-extern int ZeroCopyReadPacketData(int cDeviceCode, int cSnaplen);
+	extern int FindAllDevs(void);
+	extern int GetWiFiStats(WiFiStats *stats);
+	extern int HandleWritePacketDataC(char *iface, uint8_t *data, int length);
+	extern int NewInactiveHandleSetSnaplen(int cDeviceCode, int cByteCount);
+	extern int NewInactiveHandleEnabledHandle(int cDeviceCode);
+	extern int NewInactiveHandleNewPacketSource(int cDeviceCode, char *cExpr);
+	extern int NewInactiveHandleSetBPFFilter(int cDeviceCode, char *cExpr);
+	extern int NewInactiveHandleSetBufferSize(int cDeviceCode, int cBufferSize);
+	extern int NewInactiveHandleSetimmediateMode(int cDeviceCode);
+	extern int NewInactiveHandleSetPromisc(int cDeviceCode);
+	extern int NewInactiveHandleSetTimeout(int cDeviceCode);
+	extern int NewPacketSourceDecodeOption(char *cFile);
+	extern int NewPacketSourceDecodeOptionByte(char *cEthernet, char *cIPv4, char *cUDP, char *cMessage);
+	extern int NewPacketSourceDecodeOptionZeroAllocation(int cDeviceCode, int cSnapLen, _Bool cPromisc, int cTimeOut);
+	extern int NewPacketSourceErrorLivecapture(char *cFile);
+	extern int NewPacketSourceLiveCapture(int cDeviceCode, int cSnapshotlen, _Bool cPromiscuous, int cTimeOut);
+	extern int NewPacketSourcePacket(int cDeviceCode, int cSnapLen, _Bool cPromiscuous, int cTimeOut);
+	extern int OpenLive(char *cDevice, int32_t cSnaplen);
+	extern int OpenOffline(char *cFile);
+	extern ApplicationInfo PacketAppInspectApplicationC(uint8_t *data, int length, int linkType);
+	extern RawPacketData PacketDataInspectPacketDataC(uint8_t *data, int length, int linkType);
+	extern int PacketNetworkLayerInspect(void);
+	extern SerializedPacket PacketNewSerializeBufferBuildUDPPC(uint16_t srcPort, uint16_t dstPort, char *payload, int payloadLen);
+	extern int PacketSourceNextPacket(char *cName, int cCount1, int cCount2, int cMaxLen1, int cMaxLen2);
+	extern int PacketSourceNextPacketDetail(void);
+	extern TransportInfo PacketTransportInspectC(uint8_t *data, int length, int linkType);
+	extern int StartWiFiCapture(char *device);
+	extern int GetWiFiPacket(WiFiPacket *output);
+	extern int StopWiFiCapture(void);
+	extern int ZeroCopyReadPacketData(int cDeviceCode, int cSnaplen);
 
 #ifdef __cplusplus
 }

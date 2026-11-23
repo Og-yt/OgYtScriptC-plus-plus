@@ -1228,6 +1228,52 @@ namespace NetWorkControl
                     NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "PacketNewSerializeBufferBuildUDPPC");
                     return false;
                 }
+
+                /**
+                 * 
+                 * @brief HandleWritePacketDataC function.
+                 * 
+                 */
+                inline bool handle_handle_write_packet_data_c(const std::string &line,
+                                                              int line_num,
+                                                              std::string &result_text,
+                                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                              bool is_imported,
+                                                              const std::map<std::string, std::string> &str_vars)
+                {
+                    if (!is_imported)
+                    {
+                        ImportError::is_net_imported(line_num, result_text, buffer, is_imported, "HandleWritePacketDataC()");
+                        return false;
+                    }
+
+                    static const std::regex handle_write_packet_data_c_re("HandleWritePacketDataC\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+                    std::smatch match;
+
+                    if (std::regex_search(line, match, handle_write_packet_data_c_re))
+                    {
+                        try
+                        {
+                            uint8_t data = std::stoi(match[2]);
+                            int length = std::stoi(match[3]);
+
+                            return handle_handle_write_packet_data_c_sub_func(UCharToStringMatch(str_vars, 1, match), &data, length, line_num, result_text, buffer);
+                        }
+                        catch (EX_IA ia)
+                        {
+                            NetWorkError::handle_net_work_invalid_argument(line_num, result_text, buffer);
+                            return false;
+                        }
+                        catch (EX_E e)
+                        {
+                            NetWorkError::handle_net_work_exception(line_num, result_text, buffer, "HandleWritePacketDataC");
+                            return false;
+                        }
+                    }
+
+                    NetWorkError::handle_net_work_call_error(line_num, result_text, buffer, "HandleWritePacketDataC");
+                    return false;
+                }
             }
 
             /**
