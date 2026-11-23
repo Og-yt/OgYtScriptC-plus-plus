@@ -41,4 +41,34 @@ MATH_FUNCTIONS = [
         "description": "pi, π を求めます。",
         "example": 'double x = MathPI();\nprint(x);',
     },
+    {
+        "category": "対数",
+        "name": "MathLog2",
+        "description": "log2(x) を求めます。",
+        "example": 'double x = MathLog2(5);\nprint(x);\n\nint a = 10;\ndouble y = MathLog2(a);\nprint(y);',
+    },
+    {
+        "category": "対数",
+        "name": "MathLog3",
+        "description": "log3(x) を求めます。",
+        "example": 'double x = MathLog3(5);\nprint(x);\n\nint a = 10;\ndouble y = MathLog3(a);\nprint(y);',
+    },
+    {
+        "category": "対数",
+        "name": "MathLog4",
+        "description": "log4(x) を求めます。",
+        "example": 'double x = MathLog4(5);\nprint(x);\n\nint a = 10;\ndouble y = MathLog4(a);\nprint(y);',
+    },
+    {
+        "category": "根",
+        "name": "MathSqrt",
+        "description": "sqrt(x), √x を求めます。",
+        "example": 'double x = MathSqrt(5);\nprint(x);\n\nint a = 10;\ndouble y = MathSqrt(a);\nprint(y);',
+    },
+    {
+        "category": "根",
+        "name": "MathCbrt",
+        "description": "cbrt(x), 3√x を求めます。",
+        "example": 'double x = MathCbrt(5);\nprint(x);\n\nint a = 10;\ndouble y = MathCbrt(a);\nprint(y);',
+    }
 ]
