@@ -82,5 +82,23 @@ MATH_FUNCTIONS = [
         "name": "MathPower2",
         "description": "power(x, 2), x^2, 平方数を求めます。",
         "example": 'int, double, long long x = MathPower2(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower2(a);\nprint(y);',
+    },
+    {
+        "category": "累乗",
+        "name": "MathPower3",
+        "description": "power(x, 3), x^3, 立法数を求めます。",
+        "example": 'int, double, long long x = MathPower3(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower3(a);\nprint(y);',
+    },
+    {
+        "category": "次数",
+        "name": "MathPower4",
+        "description": "power(x, 4), x^4, 4次関数を求めます。",
+        "example": 'int, double, long long x = MathPower4(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower4(a);\nprint(y);',
+    },
+    {
+        "category": "次数",
+        "name:": "MathPower5",
+        "description": "power(x, 5), x^5, 5次関数を求めます。",
+        "example": 'int, double, long long x = MathPower(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower5(a);\nprint(y);',
     }
 ]
