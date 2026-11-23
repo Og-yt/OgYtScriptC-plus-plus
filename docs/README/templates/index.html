@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OgYtScriptC++ 言語ガイド</title>
+    <link rel="stylesheet" href="../static/main.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
 </head>
 
@@ -30,6 +31,7 @@
             <a class="pill" href="#build">ビルド</a>
         </nav>
 
+        <!--  SECTION  -->
         <section id="getting-started">
             <h2>はじめに</h2>
             <div class="grid">
@@ -55,6 +57,7 @@ println("こんにちは");</code></pre>
             </div>
         </section>
 
+        <!--  SECTION  -->
         <section id="language-basics">
             <h2>基本構文</h2>
             <div class="toolbar">
@@ -150,6 +153,24 @@ import "windows";</code></pre>
             </div>
         </section>
 
+        <!--  SECTION  -->
+        <section id="module">
+            <h2>モジュールの一覧</h2>
+            <div class="grid" id="cards">
+                <article class="card" data-category="数学">
+                    <span class="tag">モジュール</span>
+                    <h3>数学ライブラリ</h3>
+                    <a href="/math-functions">関数の一覧</a>
+                </article>
+                <article class="card" data-category="プログラマー">
+                    <span class="tag">モジュール</span>
+                    <h3>プログラマーライブラリ</h3>
+                    <a href="/programmer-functions">関数の一覧</a>
+                </article>
+            </div>
+        </section>
+
+        <!--  SECTION  -->
         <section id="modules">
             <h2>モジュール利用時の注意</h2>
             <div class="note">
@@ -157,6 +178,7 @@ import "windows";</code></pre>
             </div>
         </section>
 
+        <!--  SECTION  -->
         <section id="build">
             <h2>説明書アプリの起動</h2>
             <article class="card">
@@ -174,6 +196,7 @@ python app.py</code></pre>
         </footer>
     </main>
 
+    <script src="../static/main.js"></script>
     <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 

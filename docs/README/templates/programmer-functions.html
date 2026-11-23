@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OgYtScriptC++ プログラマーライブラリ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">OGYTSCRIPT C++ / LANGUAGE GUIDE / PROGRAMMER</div>
+        <h1>OgYtScriptC++ プログラマーライブラリ</h1>
+        <p><a href="/">説明書の一覧へ戻る</a></p>
+    </header>
+
+    <main>
+        <section id="programmer-functions">
+            <h2>進数型・関数</h2>
+            <div class="toolbar">
+                <input id="search" type="search" placeholder="進数・型・機能を検索" aria-label="説明書を検索">
+                <select id="category" aria-label="カテゴリで絞り込み">
+                    <option value="">すべてのカテゴリ</option>
+                    {% for category in categories %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <p id="count" class="muted small" aria-live="polite"></p>
+
+            <div class="grid" id="cards">
+                {% for function in functions %}
+                <article class="card" data-category="{{ function.category }}">
+                    <span class="tag">型・機能</span>
+                    <h3>{{ function.name }}</h3>
+                    <p><code>{{ function.name }}</code> {{ function.description }}</p>
+                    <pre><code>{{ function.example }}</code></pre>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="module">
+            <h2>モジュール利用時の注意</h2>
+            <div class="note">
+                <p><code>import "programmer";</code> を追加するとプログラマーライブラリを利用できます。汎用進数型は2〜62の範囲で指定します。</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>
