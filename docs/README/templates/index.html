@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OgYtScriptC++ 言語ガイド</title>
-    <link rel="stylesheet" href="Styles/main.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
 </head>
 
 <body>
@@ -174,7 +174,7 @@ python app.py</code></pre>
         </footer>
     </main>
 
-    <script src="Script/main.js"></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 
 </html>
