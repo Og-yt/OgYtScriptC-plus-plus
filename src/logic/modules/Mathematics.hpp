@@ -15,6 +15,8 @@
 
 #include "Mathematics/MathFunctionTable.h"
 
+#include "Mathematics/MathModuleConfig.h"
+
 // Helper to trim whitespace from a string
 inline STEXT trim(CTEXT &s)
 {
@@ -33,39 +35,6 @@ namespace Math
 {
     namespace Assembly
     {
-        using SvdScalarFunction = double (*)(long long, long long, long long,
-                                             long long, long long, long long);
-
-        struct SvdModule
-        {
-            HMODULE handle = nullptr;
-            SvdScalarFunction function = nullptr;
-            DWORD error = ERROR_SUCCESS;
-
-            SvdModule()
-            {
-                handle = LoadLibraryA("__arm64_svd.dll");
-                if (handle == nullptr)
-                {
-                    error = GetLastError();
-                    return;
-                }
-
-                function = reinterpret_cast<SvdScalarFunction>(
-                    GetProcAddress(handle, "__r_svd_scalar"));
-                if (function == nullptr)
-                {
-                    error = GetLastError();
-                    if (error == ERROR_SUCCESS)
-                    {
-                        error = ERROR_PROC_NOT_FOUND;
-                    }
-                    FreeLibrary(handle);
-                    handle = nullptr;
-                }
-            }
-        };
-
         inline bool try_svd_scalar(long long a, long long b, long long c,
                                    long long d, long long e, long long f,
                                    double &result, DWORD &error)
