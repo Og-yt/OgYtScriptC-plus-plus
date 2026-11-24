@@ -63,6 +63,20 @@ namespace Math
                 result = module.function(min, max, dx);
                 return true;
             }
+
+            inline bool try_double_integral_int_ex1(long long xmin, long long xmax, long long ymin, long long ymax, long long f, double &result, DWORD &error)
+            {
+                static const DoubleIntegralEx1Module module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(xmin, xmax, ymin, ymax, f);
+                return true;
+            }
         }
 
         inline bool handle_math_integral_int(CTEXT &line,
@@ -118,7 +132,7 @@ namespace Math
                     double_vars[var_name] = result;
                 }
 #else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.");
+                result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.\n");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
@@ -126,10 +140,80 @@ namespace Math
                 return true;
             }
 
-            result_text += ErrorLogic::build_msg(
-                line_num,
-                "Invalid ARM64MathIntegralInt syntax. Use ARM64MathIntegralInt(min, max, dx); or double name = ARM64MathIntegralInt(min, max, dx);");
+            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathIntegralInt syntax. Use ARM64MathIntegralInt(min, max, dx); or double name = ARM64MathIntegralInt(min, max, dx);");
             ErrorLogic::highlight_line(buffer, line_num);
+            
+            return false;
+        }
+
+        inline bool handle_double_integral_int_ex1(const std::string &line,
+                                                   std::map<std::string, double> &double_vars,
+                                                   std::map<std::string, int> &int_vars,
+                                                   int line_num,
+                                                   std::string &result_text,
+                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                   bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathDoubleIntegralIntEx1()");
+                return false;
+            }
+
+            static const std::regex double_integral_int_ex1_re(
+                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                "ARM64DoubleMathIntegralIntEx1\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                "\\s*([^\\)]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, double_integral_int_ex1_re))
+            {
+                std::string var_name = match[1].str();
+                std::string x_min = trim(match[2].str());
+                std::string x_max = trim(match[3].str());
+                std::string y_min = trim(match[4].str());
+                std::string y_max = trim(match[5].str());
+                std::string f = trim(match[6].str());
+                long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
+
+                if (!math_arg_5(double_vars, int_vars,
+                                x_min, y_min,
+                                y_min, y_max,
+                                f, x_min_val, x_max_val,
+                                y_min_val, y_max_val, f_val,
+                                line_num, result_text, buffer,
+                                "ARM64DoubleIntegralIntEx1", "'Xmin'",
+                                "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                {
+                    return false;
+                }
+
+#if defined(_M_ARM64) || defined(__aarch64__)
+                double result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_ex1.dll", "__double_integral_int_ex1");
+                    return false;
+                }
+
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+#else
+                result_text += ErrorLogic::build_msg(line_num, "ARM64MathDoubleIntegralIntEx1 is only supported on ARM64.\n");
+                ErrorLogic::highlight_line(buffer, line_num);
+
+                return false;
+#endif
+                return true;
+            }
+
+            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathDoubleIntegralIntEx1 syntax. Use ARM64MathDoubleIntegralIntEx(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathDoubleIntegralIntEx1(Xmin, Xmax, Ymin, Ymax, f);");
+            ErrorLogic::highlight_line(buffer, line_num);
+
             return false;
         }
     }

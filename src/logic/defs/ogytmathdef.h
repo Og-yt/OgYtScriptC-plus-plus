@@ -6,7 +6,13 @@
 #define __SLONG64 signed long long
 
 typedef const double CMATHDOUBLE;
+typedef const std::string &MATHDLLNAME;
+typedef const std::string &MATHDLLGLOBALNAME;
+
+typedef unsigned long MATHULONG;
 
 typedef CMATHDOUBLE EPSILON;
+
+typedef MATHULONG MATHDLLERROR;
 
 #endif // OGYTMATHDEF_H

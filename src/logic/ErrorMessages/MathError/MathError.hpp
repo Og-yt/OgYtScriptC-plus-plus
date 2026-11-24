@@ -5,6 +5,17 @@
 
 namespace MathError
 {
+    namespace AssemblyError
+    {
+        inline bool handle_math_library_dll_error(LINE line_num, MESSAGE result_text, BUFFER buffer, MATHDLLERROR dll_error, MATHDLLNAME dllName, MATHDLLGLOBALNAME dllGlobalName)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "Failed to load " + dllName + " or resolve " + dllGlobalName + ". Windows error: " + std::to_string(dll_error));
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+    }
+
     namespace ArcSinError
     {
         inline bool arg_1_is_min2_max2(double arg_1,
