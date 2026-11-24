@@ -35,18 +35,94 @@ namespace Math
 {
     namespace Assembly
     {
-        inline bool try_svd_scalar(long long a, long long b, long long c,
-                                   long long d, long long e, long long f,
-                                   double &result, DWORD &error)
+        namespace Module
         {
-            static const SvdModule module;
-            if (module.function == nullptr)
+            inline bool try_svd_scalar(long long a, long long b, long long c, long long d, long long e, long long f, double &result, DWORD &error)
             {
-                error = module.error;
+                static const SvdModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+                    return false;
+                }
+
+                result = module.function(a, b, c, d, e, f);
+                return true;
+            }
+
+            inline bool try_integral_int(long long min, long long max, long long dx, double &result, DWORD &error)
+            {
+                static const IntegralModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(min, max, dx);
+                return true;
+            }
+        }
+
+        inline bool handle_math_integral_int(CTEXT &line,
+                                             DOUBLEV &double_vars,
+                                             INTV &int_vars,
+                                             int line_num,
+                                             STEXT &result_text,
+                                             GTEXTBUF buffer,
+                                             bool is_imported)
+        {
+            if (!ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathIntegralInt"))
+            {
                 return false;
             }
 
-            result = module.function(a, b, c, d, e, f);
+            static const std::regex integral_int_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+                "ARM64MathIntegralInt\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                "\\s*([^\\)]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, integral_int_re))
+            {
+                STEXT var_name = match[1].str();
+                STEXT min_str = trim(match[2].str());
+                STEXT max_str = trim(match[3].str());
+                STEXT dx_str = trim(match[4].str());
+                long long min_val, max_val, dx_val;
+
+                if (!math_arg_3(double_vars, int_vars,
+                                min_str, max_str, dx_str,
+                                min_val, max_val, dx_val,
+                                line_num, result_text, buffer,
+                                "ARM64MathIntegralInt", "'min'", "'max'", "'dx'"))
+                {
+                    return false;
+                }
+
+#if defined(_M_ARM64) || defined(__aarch64__)
+                double result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Assembly::try_integral_int(min_val, max_val, dx_val, result, dll_error))
+                {
+                    result_text += ErrorLogic::build_msg(line_num, "Failed to load __arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+                }
+
+                double_vars[var_name] = result;
+#else
+                result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.");
+                ErrorLogic::highlight_line(buffer, line_num);
+
+                return false;
+#endif
+                return true;
+            }
+
             return true;
         }
     }

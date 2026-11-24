@@ -488,6 +488,15 @@ inline bool onclick(Glib::RefPtr<Gtk::TextBuffer> buffer)
                 break;
             }
         }
+        else if (line.find("MathIntegralInt") != std::string::npos)
+        {
+            if (!Math::handle_math_integral_int(line, double_vars, vars,
+                                                lineCount, resultText, buffer,
+                                                math_imported))
+            {
+                break;
+            }
+        }
         else if (line.find("MathIntegral") != std::string::npos)
         {
             if (!Math::handle_1integral(line, double_vars, long_long_vars, vars, lineCount, resultText, buffer, math_imported))

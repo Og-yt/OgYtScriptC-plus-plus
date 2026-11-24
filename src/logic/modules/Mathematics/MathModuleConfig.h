@@ -1,6 +1,7 @@
 #ifndef MATHMODULECONFIG_H
 #define MATHMODULECONFIG_H
 
-#include "Modules/SvdModule.h"
+#include "MathModules/SvdModule.h"
+#include "MathModules/IntegralModule.h"
 
 #endif // MATHMODULECONFIG_H
