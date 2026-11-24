@@ -43,24 +43,51 @@ __r_svd_scalar:
     fmul    d19, d19, d18  // d19 * d18 -> ((aa * bb) * 4 ->         d19
     fmul    d18, d17, d17  // (aa + bb) ^ 2, d17 ^ 2 ->              d18
     fsub    d19, d18, d19  // ((aa + bb) ^ 2) - (aa * bb) ->         d19
+    // discriminant  -> d19
 
-    fcmp    d19, #0.0
-    b.vs    .Ldisc_zero
-    b.ge    .Ldisc_sqrt
-.Ldisc_zero:
-    fmov    d19, #0.0
-.Ldisc_sqrt:
-    fsqrt   d19, d19
+    fcmp    d19, #0.0   // d19 = 0 <double> ->  d19
+
+    b.vs    .Ldisc_zero // function < Ldisc_zero() > , var b.vs
+    b.ge    .Ldisc_sqrt // function < Ldisc_sqrt() > , var b.ge
+
+/* ---------- */
+.Ldisc_zero:            // --- Ldisc_zero() function
+    fmov    d19, #0.0   // d19 = 0.0 -> d19
+
+/* ---------- */
+.Ldisc_sqrt:            // --- Ldisc_sqrt() function
+    fsqrt   d19, d19    // sqrt(d19)
 
     // result = sqrt(max(0, (trace + discriminant) / 2))
-    fadd    d0, d17, d19
-    fmov    d18, #0.5
-    fmul    d0, d0, d18
-    fcmp    d0, #0.0
-    b.vs    .Lresult_zero
-    b.ge    .Lresult_sqrt
+    fadd    d0, d17, d19  // (aa + bb) + sqrt(((aa + bb) ^ 2) - (aa * bb)) ->            d0
+    fmov    d18, #0.5     // d18 = 0.5
+    fmul    d0, d0, d18   // d0 * 0.5 , (aa + bb) + sqrt(((aa + bb) ^ 2) - (aa * bb)) -> d0
+    fcmp    d0, #0.0      // d0 = 0
+
+    b.vs    .Lresult_zero //
+    /*
+        if (d0 is NaN)
+        {
+            jump to clamp to 0.0
+        }
+    */
+
+    b.ge    .Lresult_sqrt //
+    /*
+        if (d0 >= 0.0)
+        {
+            skip clamping and jump tp sqrt()
+        }
+    */
+
+/* ---------- */
 .Lresult_zero:
-    fmov    d0, #0.0
+    fmov    d0, #0.0 // d0 = 0.0
+
+/* ---------- */
 .Lresult_sqrt:
-    fsqrt   d0, d0
+    fsqrt   d0, d0 // √d0, sqrt(d0) -> d0
     ret
+
+// fcmp --> https://support.arm.com/documentation/ddi0602/2024-09/SIMD-FP-Instructions/FCMP--Floating-point-quiet-compare--scalar--?lang=en
+// fmov --> https://support.arm.com/documentation/ddi0602/2024-09/SIMD-FP-Instructions/FMOV--scalar--immediate---Floating-point-move-immediate--scalar--?lang=en
