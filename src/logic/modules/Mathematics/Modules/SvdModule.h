@@ -20,8 +20,7 @@ struct SvdModule
             return;
         }
 
-        function = reinterpret_cast<SvdScalarFunction>(
-            GetProcAddress(handle, "__r_svd_scalar"));
+        function = reinterpret_cast<SvdScalarFunction>(GetProcAddress(handle, "__r_svd_scalar"));
         if (function == nullptr)
         {
             error = GetLastError();
