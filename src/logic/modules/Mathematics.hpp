@@ -31,6 +31,57 @@ inline STEXT trim(CTEXT &s)
 
 namespace Math
 {
+    namespace Assembly
+    {
+        using SvdScalarFunction = double (*)(long long, long long, long long,
+                                             long long, long long, long long);
+
+        struct SvdModule
+        {
+            HMODULE handle = nullptr;
+            SvdScalarFunction function = nullptr;
+            DWORD error = ERROR_SUCCESS;
+
+            SvdModule()
+            {
+                handle = LoadLibraryA("__arm64_svd.dll");
+                if (handle == nullptr)
+                {
+                    error = GetLastError();
+                    return;
+                }
+
+                function = reinterpret_cast<SvdScalarFunction>(
+                    GetProcAddress(handle, "__r_svd_scalar"));
+                if (function == nullptr)
+                {
+                    error = GetLastError();
+                    if (error == ERROR_SUCCESS)
+                    {
+                        error = ERROR_PROC_NOT_FOUND;
+                    }
+                    FreeLibrary(handle);
+                    handle = nullptr;
+                }
+            }
+        };
+
+        inline bool try_svd_scalar(long long a, long long b, long long c,
+                                   long long d, long long e, long long f,
+                                   double &result, DWORD &error)
+        {
+            static const SvdModule module;
+            if (module.function == nullptr)
+            {
+                error = module.error;
+                return false;
+            }
+
+            result = module.function(a, b, c, d, e, f);
+            return true;
+        }
+    }
+
     const std::string math_re;
 
     extern "C" double x86_64MathSin(double value);
@@ -2916,9 +2967,25 @@ namespace Math
                 return false;
             }
 
-            double result = __r_svd(arg1_val, arg2_val,
-                                    arg3_val, arg4_val,
-                                    arg5_val, arg6_val);
+            double result;
+#if defined(_M_ARM64) || defined(__aarch64__)
+            DWORD dll_error = ERROR_SUCCESS;
+            if (!Assembly::try_svd_scalar(arg1_val, arg2_val, arg3_val,
+                                          arg4_val, arg5_val, arg6_val,
+                                          result, dll_error))
+            {
+                result_text += ErrorLogic::build_msg(
+                    line_num,
+                    "Failed to load __arm64_svd.dll or resolve __r_svd_scalar. Windows error: " +
+                        std::to_string(dll_error));
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+#else
+            result = __r_svd(arg1_val, arg2_val,
+                             arg3_val, arg4_val,
+                             arg5_val, arg6_val);
+#endif
 
             double_vars[var_name] = result;
 
