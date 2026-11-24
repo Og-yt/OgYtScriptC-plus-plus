@@ -1,0 +1,6 @@
+#ifndef MATHFUNCTIONTABLE_H
+#define MATHFUNCTIONTABLE_H
+
+#include "C/svd.h"
+
+#endif // MATHFUNCTIONTABLE_H

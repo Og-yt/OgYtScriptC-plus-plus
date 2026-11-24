@@ -782,6 +782,14 @@ inline bool onclick(Glib::RefPtr<Gtk::TextBuffer> buffer)
                 break;
             }
         }
+        else if (line.find("MathSvd") != std::string::npos)
+        {
+            if (!Math::handle_math_svd(line, double_vars, long_long_vars, vars,
+                                       lineCount, resultText, buffer, math_imported))
+            {
+                break;
+            }
+        }
         else if (line.find("double") == 0)
         {
             if (!InterpreterLogic::DOUBLE::handle_double(line, double_vars, vars, lineCount, resultText, buffer))

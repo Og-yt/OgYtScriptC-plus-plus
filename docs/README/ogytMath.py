@@ -81,24 +81,48 @@ MATH_FUNCTIONS = [
         "category": "累乗",
         "name": "MathPower2",
         "description": "power(x, 2), x^2, 平方数を求めます。",
-        "example": 'int, double, long long x = MathPower2(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower2(a);\nprint(y);',
+        "example": 'int, double, long long x = MathPower2(5);\nprint(x);\n\nint a = 10;\nlong long y = MathPower2(a);\nprint(y);',
     },
     {
         "category": "累乗",
         "name": "MathPower3",
         "description": "power(x, 3), x^3, 立法数を求めます。",
-        "example": 'int, double, long long x = MathPower3(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower3(a);\nprint(y);',
+        "example": 'int, double, long long x = MathPower3(5);\nprint(x);\n\nint a = 10;\nlong long y = MathPower3(a);\nprint(y);',
     },
     {
         "category": "次数",
         "name": "MathPower4",
         "description": "power(x, 4), x^4, 4次関数を求めます。",
-        "example": 'int, double, long long x = MathPower4(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower4(a);\nprint(y);',
+        "example": 'int, double, long long x = MathPower4(5);\nprint(x);\n\nint a = 10;\nlong long y = MathPower4(a);\nprint(y);',
     },
     {
         "category": "次数",
-        "name:": "MathPower5",
+        "name": "MathPower5",
         "description": "power(x, 5), x^5, 5次関数を求めます。",
-        "example": 'int, double, long long x = MathPower(x);\nprint(x);\n\nint a = 10;\nlong long y = MathPower5(a);\nprint(y);',
+        "example": 'int, double, long long x = MathPower5(5);\nprint(x);\n\nint a = 10;\nlong long y = MathPower5(a);\nprint(y);',
+    },
+    {
+        "category": "階乗",
+        "name": "MathFact",
+        "description": "fact(n), n! を求めます。",
+        "example": 'int, double, long long x = MathFact(5);\nprint(x);\n\nint a = 9;\nlong long y = MathFact(a);\nprint(y);',
+    },
+    {
+        "category": "順列",
+        "name": "MathPermutation",
+        "description": "n P r を求めます。",
+        "example": 'int double, long long x = MathPermutation(9, 7);\nprint(x);\n\nint a = 9;\nint b = 8;\nlong long y = MathPermutation(a, b);',
+    },
+    {
+        "category": "組合",
+        "name": "MathCombination",
+        "description": "n C r を求めます。",
+        "example": 'int, double, long long x = MathCombination(9, 7);\nprint(x);\n\nint a = 9;\nint b = 8;\nlong long y = MathCombination(a, b);',
+    },
+    {
+        "category": "積分",
+        "name": "MathIntegral",
+        "description": "Integral(min, max, dx) を求めます。",
+        "example": 'double x = MathIntegral(1, 4, 2);\nprint(x);\n\nint a = 5;\ndouble y = MathIntegral(1, 10, a);\nprint(y);',
     }
 ]

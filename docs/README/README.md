@@ -11,6 +11,8 @@ python app.py
 
 ブラウザーで <http://127.0.0.1:5000> を開きます。終了するときはサーバーを起動した端末で `Ctrl+C` を押し、その後 `conda deactivate` を実行します。次回は `conda activate ogyt_env` の後に `python app.py` を実行してください。
 
+`ogytMath.py` などのPythonファイルを保存すると、サーバーが自動で再起動して変更が反映されます。
+
 環境定義を更新した場合は、環境を有効化してから次のコマンドを実行します。
 
 ```powershell

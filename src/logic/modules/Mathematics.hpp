@@ -4,7 +4,6 @@
 #include <gtkmm.h>
 #include <iostream>
 #include <cmath>
-#include <numbers>
 #include <string>
 #include <map>
 #include <regex>
@@ -13,6 +12,8 @@
 #include "../ErrorMessages/Messages.hpp"
 #include "../ErrorLogic.hpp"
 #include "Mathematics/MathematicsConfig.hpp"
+
+#include "Mathematics/MathFunctionTable.h"
 
 // Helper to trim whitespace from a string
 inline STEXT trim(CTEXT &s)
@@ -972,16 +973,8 @@ namespace Math
                 return false;
             }
 
-            MathError::CombinationError::arg_2_is_thats_all(n_val,
-                                                            r_val,
-                                                            line_num,
-                                                            result_text,
-                                                            buffer);
-            MathError::CombinationError::arg_1_2_is_0_or_negative(n_val,
-                                                                  r_val,
-                                                                  line_num,
-                                                                  result_text,
-                                                                  buffer);
+            MathError::CombinationError::arg_2_is_thats_all(n_val, r_val, line_num, result_text, buffer);
+            MathError::CombinationError::arg_1_2_is_0_or_negative(n_val, r_val, line_num, result_text, buffer);
 
             long long result = __COMBINATION(n_val, r_val);
 
@@ -2873,12 +2866,74 @@ namespace Math
         return true;
     }
 
+    /* MathSvd function. */
+    inline bool handle_math_svd(const std::string &line,
+                                std::map<std::string, double> &double_vars,
+                                std::map<std::string, long long> &long_long_vars,
+                                std::map<std::string, int> &int_vars,
+                                int line_num,
+                                std::string &result_text,
+                                Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                bool is_imported)
+    {
+        if (!ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathSvd"))
+        {
+            return false;
+        }
+
+        static const std::regex svd_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+            "MathSvd\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+            "\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+            "\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, svd_re))
+        {
+
+            std::string var_name = match[1].str();
+            std::string arg1_str = trim(match[2].str());
+            std::string arg2_str = trim(match[3].str());
+            std::string arg3_str = trim(match[4].str());
+            std::string arg4_str = trim(match[5].str());
+            std::string arg5_str = trim(match[6].str());
+            std::string arg6_str = trim(match[7].str());
+            long long arg1_val, arg2_val,
+                arg3_val, arg4_val,
+                arg5_val, arg6_val;
+
+            if (!math_arg_6(double_vars, int_vars,
+                            arg1_str, arg2_str,
+                            arg3_str, arg4_str,
+                            arg5_str, arg6_str,
+                            arg1_val, arg2_val,
+                            arg3_val, arg4_val,
+                            arg5_val, arg6_val,
+                            line_num, result_text, buffer,
+                            "MathSvd", "'a'", "'b'", "'c'",
+                            "'d'", "'e'", "'f'"))
+            {
+                return false;
+            }
+
+            double result = __r_svd(arg1_val, arg2_val,
+                                    arg3_val, arg4_val,
+                                    arg5_val, arg6_val);
+
+            double_vars[var_name] = result;
+
+            return true;
+        }
+
+        return false;
+    }
+
     /**
-     * 
-     * 
+     *
+     *
      * @bug Mathematics
-     * 
-     * 
+     *
+     *
      */
 }
 

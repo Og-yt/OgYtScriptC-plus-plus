@@ -12,6 +12,8 @@
 #include "defs/ogytbit.h"
 #include "defs/ogytexcept.h"
 
+#include "defs/ogytmathdef.h"
+
 #include "defs/Go/ogytgonetdef.h"
 #include "defs/Go/ogytgofiledef.h"
 #include "defs/Rust/ogytrustsecuredef.h"
