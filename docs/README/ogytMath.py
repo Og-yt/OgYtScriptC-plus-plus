@@ -124,5 +124,17 @@ MATH_FUNCTIONS = [
         "name": "MathIntegral",
         "description": "Integral(min, max, dx) を求めます。",
         "example": 'double x = MathIntegral(1, 4, 2);\nprint(x);\n\nint a = 5;\ndouble y = MathIntegral(1, 10, a);\nprint(y);',
+    },
+    {
+        "category": "積分",
+        "name": "MathDoubleIntegral",
+        "description": "DoubleIntegral(min, max, min, max, dx, dy) を求めます。",
+        "example": 'double x = MathDoubleIntegral(1, 4, 2, 6, 2, 3);\nprint(x);\n\nint a = 5;\nint b = 6;\ndouble y = MathDoubleIntegral(1, 10, 2, 11, a, b);\nprint(y);',
+    },
+    {
+        "category": "積分",
+        "name": "MathTripleIntegral",
+        "description": "TripleIntegral(min, max, min, max, min, max, dx, dy, dz) を求めます。",
+        "example": 'double x = MathTripleIntegral(1, 4, 2, 6, 3, 8, 2, 3, 4);\nprint(x);\n\nint a = 5;\nint b = 6;\nint c = 7;\ndouble y = MathTripleIntegral(1, 10, 2, 11, 3, 12, a, b, c);\nprint(y);',
     }
 ]
