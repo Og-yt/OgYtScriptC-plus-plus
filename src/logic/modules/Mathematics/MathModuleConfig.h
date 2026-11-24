@@ -4,5 +4,6 @@
 #include "MathModules/SvdModule.h"
 #include "MathModules/IntegralModule.h"
 #include "MathModules/DoubleIntegralEx1.h"
+#include "MathModules/DoubleIntegralFast.h"
 
 #endif // MATHMODULECONFIG_H
