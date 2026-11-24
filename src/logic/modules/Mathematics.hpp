@@ -79,7 +79,7 @@ namespace Math
             }
 
             static const std::regex integral_int_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
                 "ARM64MathIntegralInt\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
                 "\\s*([^\\)]+)\\s*\\);");
             std::smatch match;
@@ -105,7 +105,7 @@ namespace Math
                 double result;
                 DWORD dll_error = ERROR_SUCCESS;
 
-                if (!Assembly::try_integral_int(min_val, max_val, dx_val, result, dll_error))
+                if (!Module::try_integral_int(min_val, max_val, dx_val, result, dll_error))
                 {
                     result_text += ErrorLogic::build_msg(line_num, "Failed to load __arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
                     ErrorLogic::highlight_line(buffer, line_num);
@@ -113,7 +113,10 @@ namespace Math
                     return false;
                 }
 
-                double_vars[var_name] = result;
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
 #else
                 result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.");
                 ErrorLogic::highlight_line(buffer, line_num);
@@ -123,7 +126,11 @@ namespace Math
                 return true;
             }
 
-            return true;
+            result_text += ErrorLogic::build_msg(
+                line_num,
+                "Invalid ARM64MathIntegralInt syntax. Use ARM64MathIntegralInt(min, max, dx); or double name = ARM64MathIntegralInt(min, max, dx);");
+            ErrorLogic::highlight_line(buffer, line_num);
+            return false;
         }
     }
 
@@ -3015,9 +3022,9 @@ namespace Math
             double result;
 #if defined(_M_ARM64) || defined(__aarch64__)
             DWORD dll_error = ERROR_SUCCESS;
-            if (!Assembly::try_svd_scalar(arg1_val, arg2_val, arg3_val,
-                                          arg4_val, arg5_val, arg6_val,
-                                          result, dll_error))
+            if (!Assembly::Module::try_svd_scalar(arg1_val, arg2_val, arg3_val,
+                                                  arg4_val, arg5_val, arg6_val,
+                                                  result, dll_error))
             {
                 result_text += ErrorLogic::build_msg(
                     line_num,

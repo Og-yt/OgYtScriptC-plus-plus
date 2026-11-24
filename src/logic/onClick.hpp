@@ -490,9 +490,9 @@ inline bool onclick(Glib::RefPtr<Gtk::TextBuffer> buffer)
         }
         else if (line.find("MathIntegralInt") != std::string::npos)
         {
-            if (!Math::handle_math_integral_int(line, double_vars, vars,
-                                                lineCount, resultText, buffer,
-                                                math_imported))
+            if (!Math::Assembly::handle_math_integral_int(
+                    line, double_vars, vars, lineCount, resultText, buffer,
+                    math_imported))
             {
                 break;
             }
