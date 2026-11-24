@@ -119,359 +119,454 @@ namespace Math
                 result = module.function(xmin, xmax, ymin, ymax, zmin, zmax, f);
                 return true;
             }
+
+            inline bool try_tetra_integral_int_ex(long long xmin, long long xmax, long long ymin, long long ymax, long long zmin, long long zmax, long long wmin, long long wmax, long long f, double &result, DWORD &error)
+            {
+                static const TetraIntegralIntEx1Module module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(xmin, xmax, ymin, ymax, zmin, zmax, wmin, wmax);
+                return true;
+            }
         }
 
-        inline bool handle_math_integral_int(CTEXT &line,
-                                             DOUBLEV &double_vars,
-                                             INTV &int_vars,
-                                             int line_num,
-                                             STEXT &result_text,
-                                             GTEXTBUF buffer,
-                                             bool is_imported)
+        namespace Integral
         {
-            if (!ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathIntegralInt"))
+            inline bool handle_math_integral_int(CTEXT &line,
+                                                 DOUBLEV &double_vars,
+                                                 INTV &int_vars,
+                                                 int line_num,
+                                                 STEXT &result_text,
+                                                 GTEXTBUF buffer,
+                                                 bool is_imported)
             {
-                return false;
-            }
-
-            static const std::regex integral_int_re(
-                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
-                "ARM64MathIntegralInt\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
-                "\\s*([^\\)]+)\\s*\\);");
-            std::smatch match;
-
-            if (std::regex_search(line, match, integral_int_re))
-            {
-                STEXT var_name = match[1].str();
-                STEXT min_str = trim(match[2].str());
-                STEXT max_str = trim(match[3].str());
-                STEXT dx_str = trim(match[4].str());
-                long long min_val, max_val, dx_val;
-
-                if (!math_arg_3(double_vars, int_vars,
-                                min_str, max_str, dx_str,
-                                min_val, max_val, dx_val,
-                                line_num, result_text, buffer,
-                                "ARM64MathIntegralInt", "'min'", "'max'", "'dx'"))
+                if (!ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathIntegralInt"))
                 {
                     return false;
                 }
 
-#if defined(_M_ARM64) || defined(__aarch64__)
-                double result;
-                DWORD dll_error = ERROR_SUCCESS;
+                static const std::regex integral_int_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64MathIntegralInt\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
 
-                if (!Module::try_integral_int(min_val, max_val, dx_val, result, dll_error))
+                if (std::regex_search(line, match, integral_int_re))
                 {
-                    result_text += ErrorLogic::build_msg(line_num, "Failed to load __arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
+                    STEXT var_name = match[1].str();
+                    STEXT min_str = trim(match[2].str());
+                    STEXT max_str = trim(match[3].str());
+                    STEXT dx_str = trim(match[4].str());
+                    long long min_val, max_val, dx_val;
+
+                    if (!math_arg_3(double_vars, int_vars,
+                                    min_str, max_str, dx_str,
+                                    min_val, max_val, dx_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64MathIntegralInt", "'min'", "'max'", "'dx'"))
+                    {
+                        return false;
+                    }
+
+#if defined(_M_ARM64) || defined(__aarch64__)
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
+
+                    if (!Module::try_integral_int(min_val, max_val, dx_val, result, dll_error))
+                    {
+                        result_text += ErrorLogic::build_msg(line_num, "Failed to load __arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
+                        ErrorLogic::highlight_line(buffer, line_num);
+
+                        return false;
+                    }
+
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
+#else
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.\n");
                     ErrorLogic::highlight_line(buffer, line_num);
 
                     return false;
+#endif
+                    return true;
                 }
 
-                if (!var_name.empty())
-                {
-                    double_vars[var_name] = result;
-                }
-#else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathIntegralInt is only supported on ARM64.\n");
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathIntegralInt syntax. Use ARM64MathIntegralInt(min, max, dx); or double name = ARM64MathIntegralInt(min, max, dx);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
-#endif
-                return true;
             }
 
-            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathIntegralInt syntax. Use ARM64MathIntegralInt(min, max, dx); or double name = ARM64MathIntegralInt(min, max, dx);");
-            ErrorLogic::highlight_line(buffer, line_num);
-
-            return false;
-        }
-
-        inline bool handle_double_integral_int_ex1(const std::string &line,
-                                                   std::map<std::string, double> &double_vars,
-                                                   std::map<std::string, int> &int_vars,
-                                                   int line_num,
-                                                   std::string &result_text,
-                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                   bool is_imported)
-        {
-            if (!is_imported)
+            inline bool handle_double_integral_int_ex1(const std::string &line,
+                                                       std::map<std::string, double> &double_vars,
+                                                       std::map<std::string, int> &int_vars,
+                                                       int line_num,
+                                                       std::string &result_text,
+                                                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                       bool is_imported)
             {
-                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralIntEx1()");
-                return false;
-            }
-
-            static const std::regex double_integral_int_ex1_re(
-                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
-                "ARM64DoubleMathIntegralIntEx1\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
-                "\\s*([^\\)]+)\\s*\\);");
-            std::smatch match;
-
-            if (std::regex_search(line, match, double_integral_int_ex1_re))
-            {
-                std::string var_name = match[1].str();
-                std::string x_min = trim(match[2].str());
-                std::string x_max = trim(match[3].str());
-                std::string y_min = trim(match[4].str());
-                std::string y_max = trim(match[5].str());
-                std::string f = trim(match[6].str());
-                long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
-
-                if (!math_arg_5(double_vars, int_vars,
-                                x_min, y_min,
-                                y_min, y_max,
-                                f, x_min_val, x_max_val,
-                                y_min_val, y_max_val, f_val,
-                                line_num, result_text, buffer,
-                                "ARM64DoubleIntegralIntEx1", "'Xmin'",
-                                "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                if (!is_imported)
                 {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralIntEx1()");
                     return false;
                 }
+
+                static const std::regex double_integral_int_ex1_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64DoubleMathIntegralIntEx1\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, double_integral_int_ex1_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string x_min = trim(match[2].str());
+                    std::string x_max = trim(match[3].str());
+                    std::string y_min = trim(match[4].str());
+                    std::string y_max = trim(match[5].str());
+                    std::string f = trim(match[6].str());
+                    long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
+
+                    if (!math_arg_5(double_vars, int_vars,
+                                    x_min, y_min,
+                                    y_min, y_max,
+                                    f, x_min_val, x_max_val,
+                                    y_min_val, y_max_val, f_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64DoubleIntegralIntEx1", "'Xmin'",
+                                    "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                    {
+                        return false;
+                    }
 
 #if defined(_M_ARM64) || defined(__aarch64__)
-                double result;
-                DWORD dll_error = ERROR_SUCCESS;
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
 
-                if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
-                {
-                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_ex1.dll", "__double_integral_int_ex1");
-                    return false;
-                }
+                    if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_ex1.dll", "__double_integral_int_ex1");
+                        return false;
+                    }
 
-                if (!var_name.empty())
-                {
-                    double_vars[var_name] = result;
-                }
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
 #else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntEx1 is only supported on ARM64.\n");
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntEx1 is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                    return true;
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntEx1 syntax. Use ARM64MathTripleIntegralIntEx(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntEx1(Xmin, Xmax, Ymin, Ymax, f);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
-#endif
-                return true;
             }
 
-            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntEx1 syntax. Use ARM64MathTripleIntegralIntEx(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntEx1(Xmin, Xmax, Ymin, Ymax, f);");
-            ErrorLogic::highlight_line(buffer, line_num);
-
-            return false;
-        }
-
-        inline bool handle_double_integral_int_fast(const std::string &line,
-                                                    std::map<std::string, double> &double_vars,
-                                                    std::map<std::string, int> &int_vars,
-                                                    int line_num,
-                                                    std::string &result_text,
-                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                    bool is_imported)
-        {
-            if (!is_imported)
+            inline bool handle_double_integral_int_fast(const std::string &line,
+                                                        std::map<std::string, double> &double_vars,
+                                                        std::map<std::string, int> &int_vars,
+                                                        int line_num,
+                                                        std::string &result_text,
+                                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                        bool is_imported)
             {
-                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralFast()");
-                return false;
-            }
-
-            static const std::regex double_integral_int_fast_re(
-                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
-                "ARM64DoubleMathIntegralIntFast\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
-                "\\s*([^\\)]+)\\s*\\);");
-            std::smatch match;
-
-            if (std::regex_search(line, match, double_integral_int_fast_re))
-            {
-                std::string var_name = match[1].str();
-                std::string x_min = trim(match[2].str());
-                std::string x_max = trim(match[3].str());
-                std::string y_min = trim(match[4].str());
-                std::string y_max = trim(match[5].str());
-                std::string f = trim(match[6].str());
-                long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
-
-                if (!math_arg_5(double_vars, int_vars,
-                                x_min, y_min,
-                                y_min, y_max,
-                                f, x_min_val, x_max_val,
-                                y_min_val, y_max_val, f_val,
-                                line_num, result_text, buffer,
-                                "ARM64DoubleIntegralIntFast", "'Xmin'",
-                                "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                if (!is_imported)
                 {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralFast()");
                     return false;
                 }
+
+                static const std::regex double_integral_int_fast_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64DoubleMathIntegralIntFast\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, double_integral_int_fast_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string x_min = trim(match[2].str());
+                    std::string x_max = trim(match[3].str());
+                    std::string y_min = trim(match[4].str());
+                    std::string y_max = trim(match[5].str());
+                    std::string f = trim(match[6].str());
+                    long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
+
+                    if (!math_arg_5(double_vars, int_vars,
+                                    x_min, y_min,
+                                    y_min, y_max,
+                                    f, x_min_val, x_max_val,
+                                    y_min_val, y_max_val, f_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64DoubleIntegralIntFast", "'Xmin'",
+                                    "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                    {
+                        return false;
+                    }
 
 #if defined(_M_ARM64) || defined(__aarch64__)
-                double result;
-                DWORD dll_error = ERROR_SUCCESS;
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
 
-                if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
-                {
-                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
-                    return false;
-                }
+                    if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
+                        return false;
+                    }
 
-                if (!var_name.empty())
-                {
-                    double_vars[var_name] = result;
-                }
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
 #else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntFast is only supported on ARM64.\n");
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntFast is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                    return true;
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntFast syntax. Use ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
-#endif
-                return true;
             }
 
-            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntFast syntax. Use ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
-            ErrorLogic::highlight_line(buffer, line_num);
-
-            return false;
-        }
-
-        inline bool handle_triple_integral_int_ex1(const std::string &line,
-                                                   std::map<std::string, double> &double_vars,
-                                                   std::map<std::string, int> &int_vars,
-                                                   int line_num,
-                                                   std::string &result_text,
-                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                   bool is_imported)
-        {
-            if (!is_imported)
+            inline bool handle_triple_integral_int_ex1(const std::string &line,
+                                                       std::map<std::string, double> &double_vars,
+                                                       std::map<std::string, int> &int_vars,
+                                                       int line_num,
+                                                       std::string &result_text,
+                                                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                       bool is_imported)
             {
-                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntergralIntEx1()");
-                return false;
-            }
-
-            static const std::regex triple_integral_int_ex1_re(
-                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
-                "ARM64TripleMathIntegralIntEx1\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
-                "\\s*([^\\)]+)\\s*\\);");
-            std::smatch match;
-
-            if (std::regex_search(line, match, triple_integral_int_ex1_re))
-            {
-                std::string var_name = match[1].str();
-                std::string x_min = trim(match[2].str());
-                std::string x_max = trim(match[3].str());
-                std::string y_min = trim(match[4].str());
-                std::string y_max = trim(match[5].str());
-                std::string f = trim(match[6].str());
-                long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
-
-                if (!math_arg_5(double_vars, int_vars,
-                                x_min, y_min,
-                                y_min, y_max,
-                                f, x_min_val, x_max_val,
-                                y_min_val, y_max_val, f_val,
-                                line_num, result_text, buffer,
-                                "ARM64MathTripleIntegralIntFast", "'Xmin'",
-                                "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                if (!is_imported)
                 {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntergralIntEx1()");
                     return false;
                 }
+
+                static const std::regex triple_integral_int_ex1_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64TripleMathIntegralIntEx1\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, triple_integral_int_ex1_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string x_min = trim(match[2].str());
+                    std::string x_max = trim(match[3].str());
+                    std::string y_min = trim(match[4].str());
+                    std::string y_max = trim(match[5].str());
+                    std::string f = trim(match[6].str());
+                    long long x_min_val, x_max_val, y_min_val, y_max_val, f_val;
+
+                    if (!math_arg_5(double_vars, int_vars,
+                                    x_min, y_min,
+                                    y_min, y_max,
+                                    f, x_min_val, x_max_val,
+                                    y_min_val, y_max_val, f_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64MathTripleIntegralIntFast", "'Xmin'",
+                                    "'Xmax'", "'Ymin'", "'Ymax'", "'f'"))
+                    {
+                        return false;
+                    }
 
 #if defined(_M_ARM64) || defined(__aarch64__)
-                double result;
-                DWORD dll_error = ERROR_SUCCESS;
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
 
-                if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
-                {
-                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
-                    return false;
-                }
+                    if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
+                        return false;
+                    }
 
-                if (!var_name.empty())
-                {
-                    double_vars[var_name] = result;
-                }
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
 #else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntFast is only supported on ARM64.\n");
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntFast is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                    return true;
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntFast syntax. Use ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
-#endif
-                return true;
             }
 
-            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntFast syntax. Use ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
-            ErrorLogic::highlight_line(buffer, line_num);
-
-            return false;
-        }
-
-        inline bool handle_math_triple_integral_int_fast(const std::string &line,
-                                                         std::map<std::string, double> &double_vars,
-                                                         std::map<std::string, int> &int_vars,
-                                                         int line_num,
-                                                         std::string &result_text,
-                                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                         bool is_imported)
-        {
-            if (!is_imported)
+            inline bool handle_math_triple_integral_int_fast(const std::string &line,
+                                                             std::map<std::string, double> &double_vars,
+                                                             std::map<std::string, int> &int_vars,
+                                                             int line_num,
+                                                             std::string &result_text,
+                                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                             bool is_imported)
             {
-                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralIntFast()");
-                return false;
-            }
-
-            static const std::regex triple_integral_int_fast_re(
-                "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
-                "ARM64MathTripleIntegralIntFast\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
-                "\\s*([^\\)]+)\\s*\\);");
-            std::smatch match;
-
-            if (std::regex_search(line, match, triple_integral_int_fast_re))
-            {
-                std::string var_name = match[1].str();
-                std::string xmin = trim(match[2].str());
-                std::string xmax = trim(match[3].str());
-                std::string ymin = trim(match[4].str());
-                std::string ymax = trim(match[5].str());
-                std::string zmin = trim(match[6].str());
-                std::string zmax = trim(match[7].str());
-                long long xmin_val, xmax_val, ymin_val, ymax_val, zmin_val, zmax_val, f_val;
-
-                if (!math_arg_6(double_vars, int_vars,
-                                xmin, xmax,
-                                ymin, ymax,
-                                zmin, zmax,
-                                xmin_val, xmax_val,
-                                ymin_val, ymax_val,
-                                zmin_val, zmax_val,
-                                line_num, result_text, buffer,
-                                "ARM64MathTripleIntegralIntFast",
-                                "'xmin'", "'xmax'", "'ymin'", "'ymax'", "'zmin'", "'zmax'"))
+                if (!is_imported)
                 {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTripleIntegralIntFast()");
                     return false;
                 }
+
+                static const std::regex triple_integral_int_fast_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64MathTripleIntegralIntFast\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, triple_integral_int_fast_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string xmin = trim(match[2].str());
+                    std::string xmax = trim(match[3].str());
+                    std::string ymin = trim(match[4].str());
+                    std::string ymax = trim(match[5].str());
+                    std::string zmin = trim(match[6].str());
+                    std::string zmax = trim(match[7].str());
+                    long long xmin_val, xmax_val, ymin_val, ymax_val, zmin_val, zmax_val, f_val;
+
+                    if (!math_arg_6(double_vars, int_vars,
+                                    xmin, xmax,
+                                    ymin, ymax,
+                                    zmin, zmax,
+                                    xmin_val, xmax_val,
+                                    ymin_val, ymax_val,
+                                    zmin_val, zmax_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64MathTripleIntegralIntFast",
+                                    "'xmin'", "'xmax'", "'ymin'", "'ymax'", "'zmin'", "'zmax'"))
+                    {
+                        return false;
+                    }
 
 #if defined(_M_ARM64) || defined(__aarch64__)
-                double result;
-                DWORD dll_error = ERROR_SUCCESS;
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
 
-                if (!Module::try_triple_integral_int_fast(xmin_val, xmax_val, ymin_val, ymax_val, zmin_val, zmax_val, f_val, result, dll_error))
-                {
-                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_triple_integral_int_fast.dll", "__triple_integral_int_fast");
-                    return false;
-                }
+                    if (!Module::try_triple_integral_int_fast(xmin_val, xmax_val, ymin_val, ymax_val, zmin_val, zmax_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_triple_integral_int_fast.dll", "__triple_integral_int_fast");
+                        return false;
+                    }
 
-                if (!var_name.empty())
-                {
-                    double_vars[var_name] = result;
-                }
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
 #else
-                result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntEx1 is only supported on ARM64.\n");
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntEx1 is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntEx1 syntax. Use ARM64MathTripleIntegralIntEx(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntEx1(Xmin, Xmax, Ymin, Ymax, f);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;
-#endif
             }
 
-            result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTripleIntegralIntEx1 syntax. Use ARM64MathTripleIntegralIntEx(Xmin, Xmax, Ymin, Ymax, f); or double name = ARM64MathTripleIntegralIntEx1(Xmin, Xmax, Ymin, Ymax, f);");
-            ErrorLogic::highlight_line(buffer, line_num);
+            inline bool handle_tetra_integral_int_ex(const std::string &line,
+                                                     std::map<std::string, double> &double_vars,
+                                                     std::map<std::string, int> &int_vars,
+                                                     int line_num,
+                                                     std::string &result_text,
+                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                     bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathTetraIntegralIntEx()");
+                    std::smatch match;
+                }
 
-            return false;
+                static const std::regex tetra_integral_int_ex_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64TetraMathIntegralIntEx\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, tetra_integral_int_ex_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string x_min = trim(match[2].str());
+                    std::string x_max = trim(match[3].str());
+                    std::string y_min = trim(match[4].str());
+                    std::string y_max = trim(match[5].str());
+                    std::string z_min = trim(match[6].str());
+                    std::string z_max = trim(match[7].str());
+                    std::string w_min = trim(match[8].str());
+                    std::string w_max = trim(match[9].str());
+                    std::string f = trim(match[6].str());
+                    long long x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val;
+
+                    if (!math_arg_8(double_vars, int_vars,
+                                    x_min, y_min,
+                                    y_min, y_max,
+                                    z_min, z_max,
+                                    w_min, w_max,
+                                    x_min_val, x_max_val,
+                                    y_min_val, y_max_val,
+                                    z_min_val, z_max_val,
+                                    w_min_val, w_max_val, f_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64DoubleIntegralIntFast", "'Xmin'",
+                                    "'Xmax'", "'Ymin'", "'Ymax'", "'Zmin'",
+                                    "'Zmax'", "'Wmin'", "'Wmax'", "'f'"))
+                    {
+                        return false;
+                    }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
+
+                    if (!Module::try_tetra_integral_int_ex(x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_tetra_integral_int_ex1.dll", "__tetra_integral_int_ex");
+                        return false;
+                    }
+
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
+#else
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTetraIntegralIntEx is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTetraIntegralIntEx syntax. Use ARM64MathTetraIntegralIntEx(Xmin, Xmax, Ymin, Ymax, Zmin, Zmax, Wmin, Wmax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
+                ErrorLogic::highlight_line(buffer, line_num);
+
+                return false;
+            }
         }
     }
 
