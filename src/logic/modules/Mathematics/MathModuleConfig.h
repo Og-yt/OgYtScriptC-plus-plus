@@ -6,5 +6,6 @@
 #include "MathModules/DoubleIntegralEx1.h"
 #include "MathModules/DoubleIntegralFast.h"
 #include "MathModules/TripleIntegralIntEx1.h"
+#include "MathModules/TripleIntegralIntFast.h"
 
 #endif // MATHMODULECONFIG_H
