@@ -1149,7 +1149,7 @@ private:
             }
             else if (line.find("ARM64MathTripleIntegralIntFast") != std::string::npos)
             {
-                if (!Math::Assembly::handle_triple_integral_int_ex1(line, double_vars, int_vars, lineCount, resultText, buffer, math_imported))
+                if (!Math::Assembly::handle_triple_integral_int_ex1(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
                 {
                     break;
                 }
