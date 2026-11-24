@@ -1,3 +1,5 @@
+# import "math"
+
 MATH_FUNCTIONS = [
     {
         "category": "三角関数",
@@ -136,5 +138,17 @@ MATH_FUNCTIONS = [
         "name": "MathTripleIntegral",
         "description": "TripleIntegral(min, max, min, max, min, max, dx, dy, dz) を求めます。",
         "example": 'double x = MathTripleIntegral(1, 4, 2, 6, 3, 8, 2, 3, 4);\nprint(x);\n\nint a = 5;\nint b = 6;\nint c = 7;\ndouble y = MathTripleIntegral(1, 10, 2, 11, 3, 12, a, b, c);\nprint(y);',
+    },
+    {
+        "category": "積分",
+        "name": "MathTetraIntegral",
+        "description": "TetraIntegral(min, max, min, max, min, max, min, max, dx, dy, dz, dw) を求めます。",
+        "example": 'double x = MathTetralIntegral(1, 4, 2, 6, 3, 8, 4, 10, 2, 3, 4, 5);\nprint(x);\nint a = 5;\nint b = 6;\nint c = 7;\nint d = 8;\ndouble y = MathTetraIntegral(1, 10, 2, 11, 3, 12, 4, 13, a, b, c, d);\nprint(y);',
+    },
+    {
+        "category": "積分",
+        "name": "MathPentaIntegral",
+        "description": "PentaIntegral(min, max, min, max, min, max, min, max, min, max, dx, dy, dz, dw, dv) を求めます。",
+        "example": 'double x = MathPentaIntegral(1, 4, 2, 6, 3, 8, 4, 10, 5, 12, 2, 3, 4, 5, 6);\nprint(x);\nint a = 5;\nint b = 6;\nint c = 7;\nint d = 8:\nint e = 9;\ndouble y = MathPentaIntegral(1, 10, 2, 11, 3, 12, 4, 13, 5, 14, a, b, c, d, e);\nprint(y);',
     }
 ]
