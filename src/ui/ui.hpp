@@ -207,7 +207,7 @@ private:
         std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx|GetFileTime|GetFileType|GetFinalPathNameByHandleW|GetFullPathNameW|Chtimes|CreateTemp|OpenFile|OpenFileAppend|OpenInRoot|ExpandEnv|GetEnv|LookupEnv)\\b");
 
         // x86-64 Assembly
-        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx)\\b");
+        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast)\\b");
 
         /* time関連 & 国コード(3桁)  */
         std::regex time_re("\\b(CurrentTime|CurrentWorldTime)\\b");
@@ -1164,6 +1164,13 @@ private:
             else if (line.find("ARM64MathTetraIntegralIntEx") != std::string::npos)
             {
                 if (!Math::Assembly::Integral::handle_tetra_integral_int_ex(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("ARM64TetraMathIntegralIntFast") != std::string::npos)
+            {
+                if (!Math::Assembly::Integral::handle_tetra_integral_int_fast(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
                 {
                     break;
                 }

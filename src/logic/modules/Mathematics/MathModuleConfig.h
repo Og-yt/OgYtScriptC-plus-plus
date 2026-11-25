@@ -8,5 +8,6 @@
 #include "MathModules/TripleIntegralIntEx1.h"
 #include "MathModules/TripleIntegralIntFast.h"
 #include "MathModules/TetraIntegralIntEx1.h"
+#include "MathModules/TetraIntegralIntFast.h"
 
 #endif // MATHMODULECONFIG_H
