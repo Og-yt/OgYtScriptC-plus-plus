@@ -3,5 +3,6 @@
 
 #include "C/svd.h"
 #include "C/inversematrix.h"
+#include "C/average.h"
 
 #endif // MATHFUNCTIONTABLE_H
