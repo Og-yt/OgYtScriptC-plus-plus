@@ -158,7 +158,8 @@ namespace Math
                     return false;
                 }
 
-                result = module.function(xmin, xmax, ymin, ymax, zmin, zmax, wmin, wmax, vmin, vmax, f);
+                result = module.function(f, xmin, xmax, ymin, ymax,
+                                         zmin, zmax, wmin, wmax, vmin, vmax);
                 return true;
             }
         }
@@ -207,7 +208,7 @@ namespace Math
 
                     if (!Module::try_integral_int(min_val, max_val, dx_val, result, dll_error))
                     {
-                        result_text += ErrorLogic::build_msg(line_num, "Failed to load __arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
+                        result_text += ErrorLogic::build_msg(line_num, "Failed to load dll\\__arm64_integral_int.dll or resolve __integral_int. Windows error: " + std::to_string(dll_error));
                         ErrorLogic::highlight_line(buffer, line_num);
 
                         return false;
@@ -280,7 +281,7 @@ namespace Math
 
                     if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_ex1.dll", "__double_integral_int_ex1");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_double_integral_int_ex1.dll", "__double_integral_int_ex1");
                         return false;
                     }
 
@@ -351,7 +352,7 @@ namespace Math
 
                     if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
                         return false;
                     }
 
@@ -422,7 +423,7 @@ namespace Math
 
                     if (!Module::try_double_integral_int_ex1(x_min_val, x_max_val, y_min_val, y_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_double_integral_int_fast.dll", "__double_integral_int_fast");
                         return false;
                     }
 
@@ -496,7 +497,7 @@ namespace Math
 
                     if (!Module::try_triple_integral_int_fast(xmin_val, xmax_val, ymin_val, ymax_val, zmin_val, zmax_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_triple_integral_int_fast.dll", "__triple_integral_int_fast");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_triple_integral_int_fast.dll", "__triple_integral_int_fast");
                         return false;
                     }
 
@@ -574,7 +575,7 @@ namespace Math
 
                     if (!Module::try_tetra_integral_int_ex(x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_tetra_integral_int_ex1.dll", "__tetra_integral_int_ex");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_tetra_integral_int_ex1.dll", "__tetra_integral_int_ex");
                         return false;
                     }
 
@@ -652,7 +653,7 @@ namespace Math
 
                     if (!Module::try_tetra_integral_int_ex(x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_tetra_integral_int_fast.dll", "__tetra_integral_int_fast");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_tetra_integral_int_fast.dll", "__tetra_integral_int_fast");
                         return false;
                     }
 
@@ -734,7 +735,7 @@ namespace Math
 
                     if (!Module::try_tetra_integral_int_ex(x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val, result, dll_error))
                     {
-                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_tetra_integral_int_fast.dll", "__tetra_integral_int_fast");
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_tetra_integral_int_fast.dll", "__tetra_integral_int_fast");
                         return false;
                     }
 
@@ -3652,7 +3653,7 @@ namespace Math
             {
                 result_text += ErrorLogic::build_msg(
                     line_num,
-                    "Failed to load __arm64_svd.dll or resolve __r_svd_scalar. Windows error: " +
+                    "Failed to load dll\\__arm64_svd.dll or resolve __r_svd_scalar. Windows error: " +
                         std::to_string(dll_error));
                 ErrorLogic::highlight_line(buffer, line_num);
                 return false;

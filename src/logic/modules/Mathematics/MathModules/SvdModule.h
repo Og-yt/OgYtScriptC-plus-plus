@@ -13,7 +13,7 @@ struct SvdModule
 
     SvdModule()
     {
-        handle = LoadLibraryA("__arm64_svd.dll");
+        handle = LoadMathModuleDll("__arm64_svd.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

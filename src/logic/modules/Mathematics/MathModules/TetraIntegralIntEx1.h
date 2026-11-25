@@ -13,7 +13,7 @@ struct TetraIntegralIntEx1Module
 
     TetraIntegralIntEx1Module()
     {
-        handle = LoadLibraryA("__arm64_tetra_integral_int_ex1.dll");
+        handle = LoadMathModuleDll("__arm64_tetra_integral_int_ex1.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

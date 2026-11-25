@@ -3,7 +3,9 @@
 
 #include <windows.h>
 
-using PentaIntegralIntEx1Function = double (*)(long long, long long, long long, long long, long long, long long, long long, long long, long long, long long);
+using PentaIntegralIntEx1Function = double (*)(
+    long long, long long, long long, long long, long long, long long,
+    long long, long long, long long, long long, long long);
 
 struct PentaIntegralIntEx1Module
 {
@@ -13,7 +15,7 @@ struct PentaIntegralIntEx1Module
 
     PentaIntegralIntEx1Module()
     {
-        handle = LoadLibraryA("__arm64_penta_integral_int_ex1.dll");
+        handle = LoadMathModuleDll("__arm64_penta_integral_int_ex1.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

@@ -13,7 +13,7 @@ struct IntegralModule
 
     IntegralModule()
     {
-        handle = LoadLibraryA("__arm64_integral_int.dll");
+        handle = LoadMathModuleDll("__arm64_integral_int.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

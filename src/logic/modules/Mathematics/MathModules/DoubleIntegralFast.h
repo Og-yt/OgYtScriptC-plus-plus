@@ -13,7 +13,7 @@ struct DoubleIntegralFastModule
 
     DoubleIntegralFastModule()
     {
-        handle = LoadLibraryA("__arm64_double_integral_int_fast.dll");
+        handle = LoadMathModuleDll("__arm64_double_integral_int_fast.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

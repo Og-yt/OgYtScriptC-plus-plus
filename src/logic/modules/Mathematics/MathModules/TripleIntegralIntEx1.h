@@ -13,7 +13,7 @@ struct TripleIntegralIntEx1Module
 
     TripleIntegralIntEx1Module()
     {
-        handle = LoadLibraryA("__arm64_triple_integral_int_ex1.dll");
+        handle = LoadMathModuleDll("__arm64_triple_integral_int_ex1.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

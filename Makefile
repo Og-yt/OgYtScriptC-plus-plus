@@ -8,7 +8,7 @@ PKG_CONFIG = $(MSYS2_PREFIX)/bin/pkg-config.exe
 export PKG_CONFIG_PATH := $(MSYS2_PREFIX)/lib/pkgconfig;$(MSYS2_PREFIX)/share/pkgconfig
 ASM_SRCS = src/logic/modules/Mathematics/aarch64.S \
 	   src/logic/modules/Assemblys/Print/AsmPrint-aarch64.S
-ARM64_SVD_DLL = __arm64_svd.dll
+ARM64_SVD_DLL = dll/__arm64_svd.dll
 IPV4_IMPORT_LIB = src/logic/modules/WindowsAPIs/NetWorkController/Assembly/core/ipv4.lib
 RPC_CFLAGS = -D__RPC_WIN64__
 else ifeq ($(ARCH),x86_64)
@@ -66,10 +66,13 @@ $(TARGET): $(OBJS) $(ARM64_SVD_DLL) Makefile
 	$(CXX) $(OBJS) -o $(TARGET) $(LIBS)
 
 # ARM64 SVD assembly DLL
-$(ARM64_SVD_DLL): src/logic/modules/Mathematics/Assembly/__arm64_svd.asm
+$(ARM64_SVD_DLL): src/logic/modules/Mathematics/Assembly/__arm64_svd.asm | dll
 	$(CXX) -shared -x assembler -Wl,--export-all-symbols -o $@ $<
 
 arm64-svd: $(ARM64_SVD_DLL)
+
+dll:
+	mkdir -p $@
 
 # RPCスタブをIDLから生成
 $(RPC_HEADER): $(RPC_IDL)
@@ -107,7 +110,7 @@ clean:
 		src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.x86_64.o \
 		src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.arm64.o \
 		src/logic/modules/Mathematics/x86-64.o src/logic/modules/Mathematics/aarch64.o \
-		__arm64_svd.dll \
+		dll/__arm64_svd.dll \
 		src/logic/modules/Assemblys/Print/AsmPrint.o \
 		src/logic/modules/Assemblys/Print/AsmPrint-aarch64.o \
 		$(TARGET) $(RPC_HEADER) $(RPC_SERVER_STUB)

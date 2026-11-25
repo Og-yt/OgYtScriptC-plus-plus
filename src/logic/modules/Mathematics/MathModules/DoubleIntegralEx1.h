@@ -13,7 +13,7 @@ struct DoubleIntegralEx1Module
 
     DoubleIntegralEx1Module()
     {
-        handle = LoadLibraryA("__arm64_double_integral_int_ex1.dll");
+        handle = LoadMathModuleDll("__arm64_double_integral_int_ex1.dll");
         if (handle == nullptr)
         {
             error = GetLastError();

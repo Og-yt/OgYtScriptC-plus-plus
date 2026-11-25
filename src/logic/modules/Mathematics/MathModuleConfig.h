@@ -1,6 +1,44 @@
 #ifndef MATHMODULECONFIG_H
 #define MATHMODULECONFIG_H
 
+#include <string>
+#include <windows.h>
+
+inline HMODULE LoadMathModuleDll(const char *dll_name)
+{
+    char executable_path[MAX_PATH];
+    const DWORD path_length = GetModuleFileNameA(
+        nullptr, executable_path, static_cast<DWORD>(sizeof(executable_path)));
+    if (path_length == 0)
+    {
+        return nullptr;
+    }
+    if (path_length >= sizeof(executable_path))
+    {
+        SetLastError(ERROR_INSUFFICIENT_BUFFER);
+        return nullptr;
+    }
+
+    std::string dll_path(executable_path, path_length);
+    const size_t separator = dll_path.find_last_of("\\/");
+    if (separator == std::string::npos)
+    {
+        SetLastError(ERROR_PATH_NOT_FOUND);
+        return nullptr;
+    }
+
+    dll_path.resize(separator + 1);
+    dll_path += "dll\\";
+    dll_path += dll_name;
+    if (dll_path.size() >= sizeof(executable_path))
+    {
+        SetLastError(ERROR_INSUFFICIENT_BUFFER);
+        return nullptr;
+    }
+
+    return LoadLibraryA(dll_path.c_str());
+}
+
 #include "MathModules/SvdModule.h"
 #include "MathModules/IntegralModule.h"
 #include "MathModules/DoubleIntegralEx1.h"

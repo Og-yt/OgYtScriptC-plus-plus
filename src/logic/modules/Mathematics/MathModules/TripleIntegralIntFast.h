@@ -13,7 +13,7 @@ struct TripleIntegralIntFastModule
 
     TripleIntegralIntFastModule()
     {
-        handle = LoadLibraryA("__arm64_triple_integral_int_fast.dll");
+        handle = LoadMathModuleDll("__arm64_triple_integral_int_fast.dll");
         if (handle == nullptr)
         {
             error = GetLastError();
