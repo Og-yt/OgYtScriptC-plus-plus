@@ -11,9 +11,9 @@ __tetra_integral_int_ex:
     stp x29, x30, [sp, #0]
     stp x19, x20, [sp, #16]  
     stp x21, x22, [sp, #32]  
-    stp x23,      [sp, #48]  
+    stp x23, x24, [sp, #48]
 
-    stp d8, d9    [sp, #64]  
+    stp d8, d9,   [sp, #64]
     stp d10, d11, [sp, #80]  
     stp d12, d13, [sp, #96]  
     stp d14, d15, [sp, #112]
@@ -48,7 +48,7 @@ __tetra_integral_int_ex:
 
     // dy = (Ymax - Ymin) / 100.0
     fsub d13, d1, d9
-    fdiv d13, d14, d4
+    fdiv d13, d13, d4
 
     // dz = (Zmax - Zmin) / 100.0
     fsub d14, d2, d10
@@ -84,7 +84,7 @@ __tetra_integral_int_ex:
     // l = 0
     mov w23, #0
 
-.L_LOOP_L
+.L_LOOP_L:
     // Set midpoint constant
     fmov d4, #0.5
 
@@ -158,7 +158,7 @@ __tetra_integral_int_ex:
 
     ldp x19, x20, [sp, #16]
     ldp x21, x22, [sp, #32]
-    ldp x23       [sp, #48]
+    ldp x23, x24, [sp, #48]
     ldp x29, x30, [sp, #0]
 
     // release stack memory

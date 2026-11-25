@@ -147,6 +147,20 @@ namespace Math
                 result = module.function(xmin, xmax, ymin, ymax, zmin, zmax, wmin, wmax);
                 return true;
             }
+
+            inline bool try_penta_integral_int_ex1(long long xmin, long long xmax, long long ymin, long long ymax, long long zmin, long long zmax, long long wmin, long long wmax, long long vmin, long long vmax, long long f, double& result, DWORD &error)
+            {
+                static const PentaIntegralIntEx1Module module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(xmin, xmax, ymin, ymax, zmin, zmax, wmin, wmax, vmin, vmax, f);
+                return true;
+            }
         }
 
         namespace Integral
@@ -655,6 +669,88 @@ namespace Math
                 }
 
                 result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathTetraIntegralIntFast syntax. Use ARM64MathTetraIntegralIntFast(Xmin, Xmax, Ymin, Ymax, Zmin, Zmax, Wmin, Wmax, f); or double name = ARM64MathTripleIntegralIntFast(Xmin, Xmax, Ymin, Ymax, f);");
+                ErrorLogic::highlight_line(buffer, line_num);
+
+                return false;
+            }
+
+            inline bool handle_penta_integral_int_ex1(const std::string &line,
+                                                      std::map<std::string, double> &double_vars,
+                                                      std::map<std::string, int> &int_vars,
+                                                      int line_num,
+                                                      std::string &result_text,
+                                                      Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                      bool is_imported)
+            {
+                if (!is_imported)
+                {
+                    ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathPentaIntegralIntEx()");
+                    return false;
+                }
+
+                static const std::regex tetra_integral_int_fast_re(
+                    "(?:double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*)?"
+                    "ARM64TetraMathIntegralIntFast\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+                    "\\s*([^\\)]+)\\s*\\);");
+                std::smatch match;
+
+                if (std::regex_search(line, match, tetra_integral_int_fast_re))
+                {
+                    std::string var_name = match[1].str();
+                    std::string x_min = trim(match[2].str());
+                    std::string x_max = trim(match[3].str());
+                    std::string y_min = trim(match[4].str());
+                    std::string y_max = trim(match[5].str());
+                    std::string z_min = trim(match[6].str());
+                    std::string z_max = trim(match[7].str());
+                    std::string w_min = trim(match[8].str());
+                    std::string w_max = trim(match[9].str());
+                    std::string v_min = trim(match[10].str());
+                    std::string v_max = trim(match[11].str());
+                    std::string f = trim(match[12].str());
+                    long long x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, v_min_val, v_max_val, f_val;
+
+                    if (!math_arg_10(double_vars, int_vars,
+                                    x_min, y_min,
+                                    y_min, y_max,
+                                    z_min, z_max,
+                                    w_min, w_max,
+                                    v_min, v_max,
+                                    x_min_val, x_max_val,
+                                    y_min_val, y_max_val,
+                                    z_min_val, z_max_val,
+                                    w_min_val, w_max_val,
+                                    v_min_val, v_max_val,
+                                    line_num, result_text, buffer,
+                                    "ARM64DoubleIntegralIntFast", "'Xmin'",
+                                    "'Xmax'", "'Ymin'", "'Ymax'", "'Zmin'",
+                                    "'Zmax'", "'Wmin'", "'Wmax'", "'Vmin'", "Vmax"))
+                    {
+                        return false;
+                    }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                    double result;
+                    DWORD dll_error = ERROR_SUCCESS;
+
+                    if (!Module::try_tetra_integral_int_ex(x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, f_val, result, dll_error))
+                    {
+                        MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "__arm64_tetra_integral_int_fast.dll", "__tetra_integral_int_fast");
+                        return false;
+                    }
+
+                    if (!var_name.empty())
+                    {
+                        double_vars[var_name] = result;
+                    }
+#else
+                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathPentaIntegralIntEx is only supported on ARM64.\n");
+                    ErrorLogic::highlight_line(buffer, line_num);
+
+                    return false;
+#endif
+                }
+
+                result_text += ErrorLogic::build_msg(line_num, "Invalid ARM64MathPentaIntegralIntEx syntax. Use ARM64MathTetraIntegralIntFast(Xmin, Xmax, Ymin, Ymax, Zmin, Zmax, Wmin, Wmax, f); or double name = ARM64MathPentaIntegralIntEx(Xmin, Xmax, Ymin, Ymax, Zmin, Zmax, Wmin, Wmax, Vmin, Vmax, f);");
                 ErrorLogic::highlight_line(buffer, line_num);
 
                 return false;

@@ -9,5 +9,6 @@
 #include "MathModules/TripleIntegralIntFast.h"
 #include "MathModules/TetraIntegralIntEx1.h"
 #include "MathModules/TetraIntegralIntFast.h"
+#include "MathModules/PentaIntegralIntEx1.h"
 
 #endif // MATHMODULECONFIG_H
