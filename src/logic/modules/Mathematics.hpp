@@ -19,6 +19,8 @@
 
 #include "Mathematics/MathModuleConfig.h"
 
+#include "Mathematics/MathSwiftModule.h"
+
 // Helper to trim whitespace from a string
 inline STEXT trim(CTEXT &s)
 {
@@ -840,6 +842,18 @@ namespace Math
 
                 return false;
             }
+        }
+    }
+
+    namespace Swift
+    {
+        inline bool handle_swift_add(const std::string &line,
+                                     int line_num,
+                                     std::string &result_text,
+                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                     bool is_imported)
+        {
+            //
         }
     }
 
