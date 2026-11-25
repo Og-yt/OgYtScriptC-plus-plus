@@ -1,82 +1,48 @@
-#ifndef INVERSEMARIX_H
-#define INVERSEMARIX_H
+#ifndef INVERSEMATRIX_H
+#define INVERSEMATRIX_H
 
-#include <iomanip>
+#include <cmath>
 
-inline bool __inverse_mtrix(int n, int a[INT_MAX], int inverse[INT_MAX])
+inline bool __inverse_matrix(double a,
+                             double b,
+                             double c,
+                             double d,
+                             double inverse[4])
 {
-    int augcols = 2 * n;
-    double* aug = new double[n * augcols];
-
-    for (int i = 0; i < n; i++)
+    if (inverse == nullptr)
     {
-        for (int j = 0; j < n; j++)
-        {
-            aug[i * augcols + j] = a[i * n + j];
-            aug[i * augcols + (j + n)] = (i == j) ? 1.0 : 0.0;
-        }
+        return false;
     }
 
-    for (int i = 0; i < n; i++)
+    const double ad = a * d;
+    const double bc = b * c;
+    const double determinant = ad - bc;
+    const double determinant_scale = std::abs(ad) + std::abs(bc);
+    if (!std::isfinite(determinant) || determinant_scale == 0.0 ||
+        std::abs(determinant) <= 1e-12 * determinant_scale)
     {
-        int pivotrow = i;
-        double maxval = std::abs(aug[i * augcols + i]);
+        return false;
+    }
 
-        for (int k = i + 1; k < n; k++)
+    const double values[4] = {
+        d / determinant,
+        -b / determinant,
+        -c / determinant,
+        a / determinant
+    };
+    for (int i = 0; i < 4; ++i)
+    {
+        if (!std::isfinite(values[i]))
         {
-            double val = std::abs(aug[k * augcols + i]);
-
-            if (val > maxval)
-            {
-                maxval = val;
-                pivotrow = k;
-            }
-        }
-
-        if (std::abs(aug[pivotrow * augcols + i]) < 1e-12)
-        {
-            delete[] aug;
             return false;
         }
-
-        if (pivotrow != i)
-        {
-            for (int j = 0; j < augcols; j++)
-            {
-                double temp = aug[i * augcols + j];
-                aug[i * augcols + j] = aug[pivotrow * augcols + j];
-                aug[pivotrow * augcols + j] = temp;
-            }
-        }
-
-        double pivotval = aug[i * augcols + i];
-        for (int j = i; j < augcols; j++)
-        {
-            aug[i * augcols + j] /= pivotrow;
-        }
-
-        for (int k = 0; k < n; k++)
-        {
-            if (k != i)
-            {
-                double factor = aug[k * augcols + i];
-                for (int j = i; j < augcols; j++)
-                {
-                    aug[k * augcols + j] -= factor * aug[i * augcols + j];
-                }
-            }
-        }
     }
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < 4; ++i)
     {
-        for (int j = 0; j < n; j++)
-        {
-            inverse[i * n + j] = aug[i * augcols + (j + n)];
-        }
+        inverse[i] = values[i];
     }
-    delete[] aug;
     return true;
 }
 
-#endif // INVERSEMARIX_H
+#endif // INVERSEMATRIX_H

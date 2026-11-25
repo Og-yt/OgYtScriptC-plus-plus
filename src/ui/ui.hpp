@@ -177,7 +177,7 @@ private:
         std::regex number_re("\\b(0x[0-9a-fA-F]+|\\d+\\.?\\d*)\\b");
 
         // Math型
-        std::regex math_re("\\b(MathSin|MathCos|MathTan|MathASin|MathACos|MathATan|MathSqrt|MathCbrt|MathLog[2-9]|MathLog[1][1-6]|MathPower|MathFact|MathE|MathPI|MathPower[2-5]|MathPermutation|MathCombination|MathIntegralInt|MathIntegral|MathDoubleIntegral|MathTripleIntegral|MathTetraIntegral|MathPentaIntegral|Math[1-4]EQT|MathPhi|MathMobius|MathDiv0|MathDiv1|MathDivS|MathPrime|MathExtGCD|MathBell|MathGamma|MathCatalan|MathECatalan|MathFibonacci|MathLucas|MathAAiry|MathBAiry|MathDwIntegral|MathFreIntegral|MathClausen|MathLerTransc|MathPolyLog|MathHWzeta|MathBarnesInteger|MathBarnesReal|MathDigamma|MathTrigamma|MathPolygamma|MathWeiss|MathJacoSN|MathJacoDN|MathWeissP|MathJacoT1|MathSvd)\\b");
+        std::regex math_re("\\b(MathSin|MathCos|MathTan|MathASin|MathACos|MathATan|MathSqrt|MathCbrt|MathLog[2-9]|MathLog[1][1-6]|MathPower|MathFact|MathE|MathPI|MathPower[2-5]|MathPermutation|MathCombination|MathIntegralInt|MathIntegral|MathDoubleIntegral|MathTripleIntegral|MathTetraIntegral|MathPentaIntegral|Math[1-4]EQT|MathPhi|MathMobius|MathDiv0|MathDiv1|MathDivS|MathPrime|MathExtGCD|MathBell|MathGamma|MathCatalan|MathECatalan|MathFibonacci|MathLucas|MathAAiry|MathBAiry|MathDwIntegral|MathFreIntegral|MathClausen|MathLerTransc|MathPolyLog|MathHWzeta|MathBarnesInteger|MathBarnesReal|MathDigamma|MathTrigamma|MathPolygamma|MathWeiss|MathJacoSN|MathJacoDN|MathWeissP|MathJacoT1|MathSvd|MathInverseMatrix)\\b");
 
         // windows関連
         std::regex windows_re("\\b(RegCreateKeyExA|RegOpenKeyExA|RegCloseKey|RegDeleteKeyExA|RegSetValueExA|RegQueryValueExA|WinCreateMsgBox|GTKCreateMsgBox|HWGetMemoryInfo|HWGetCPUCoreInfo|PBGetDiskInfo|PBGetLogicalDriveInfo|NetGetIPAddress|GetGlobalMemoryInfo|GetMemoryUsageInfo|GetTotalRAMInfo|GetAvailabelRAMInfo|GetTotalPageFileInfo|GetAvailabelPageFileInfo|GetAvailabelVirtualMemorySizeInfo|GetTotalVirtualMemorySizeInfo|GetAvailabelExtendedVirtualMemorySizeInfo|GetMemoryInformationCode|GetOgYtScriptMemoryUsageInfo|OpenServiceManager|GetServiceInfo|OpenCommand|CreateMsgBox|VolPysDiskMitigationIO|CreateORGetObjectID|CreateUSNJournalData|GetCSVLocalNodeControl|FSCTLDeleteObjectId|FSCTLDeleteUSNJournal|SetCursorPosition|GetCurrentCursorPosition|ExSetCursorPosition|CtrlKeyControl|Command|GetCPUName|GetCerealNumber|GetSystemProductName|GetProductName|GetSystemRoot)\\b");
@@ -1003,7 +1003,18 @@ private:
 
             else if (line.find("Array") == 0)
             {
-                if (!Array::handle_type_array(line, array_store, lineCount, resultText, buffer, array_imported))
+                if (line.find("MathInverseMatrix") != std::string::npos)
+                {
+                    if (!Math::handle_math_inverse_matrix(
+                            line, double_vars, vars, array_store, lineCount,
+                            resultText, buffer, math_imported, array_imported))
+                    {
+                        break;
+                    }
+                }
+                else if (!Array::handle_type_array(
+                             line, array_store, lineCount, resultText, buffer,
+                             array_imported))
                 {
                     break;
                 }
@@ -1483,7 +1494,7 @@ private:
                     break;
                 }
             }
-            else if (line.find("MathSvd") != std::string::npos)
+            else if (line.find("ARM64MathSvd") != std::string::npos)
             {
                 if (!Math::handle_math_svd(line, double_vars, long_long_vars, vars, lineCount, resultText, buffer, math_imported))
                 {

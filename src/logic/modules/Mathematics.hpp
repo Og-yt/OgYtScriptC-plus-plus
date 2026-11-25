@@ -9,11 +9,13 @@
 #include <regex>
 #include <sstream>
 #include <thread>
+#include <vector>
 #include "../ErrorMessages/Messages.hpp"
 #include "../ErrorLogic.hpp"
 #include "Mathematics/MathematicsConfig.hpp"
 
 #include "Mathematics/MathFunctionTable.h"
+#include "Arrays/ArrayStore.hpp"
 
 #include "Mathematics/MathModuleConfig.h"
 
@@ -148,7 +150,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_penta_integral_int_ex1(long long xmin, long long xmax, long long ymin, long long ymax, long long zmin, long long zmax, long long wmin, long long wmax, long long vmin, long long vmax, long long f, double& result, DWORD &error)
+            inline bool try_penta_integral_int_ex1(long long xmin, long long xmax, long long ymin, long long ymax, long long zmin, long long zmax, long long wmin, long long wmax, long long vmin, long long vmax, long long f, double &result, DWORD &error)
             {
                 static const PentaIntegralIntEx1Module module;
                 if (module.function == nullptr)
@@ -163,7 +165,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_linear_equation(long long a, long long b, long long c, long long d, double& result, DWORD &error)
+            inline bool try_linear_equation(long long a, long long b, long long c, long long d, double &result, DWORD &error)
             {
                 static const LinearEquationModule module;
                 if (module.function == nullptr)
@@ -726,20 +728,20 @@ namespace Math
                     long long x_min_val, x_max_val, y_min_val, y_max_val, z_min_val, z_max_val, w_min_val, w_max_val, v_min_val, v_max_val, f_val;
 
                     if (!math_arg_10(double_vars, int_vars,
-                                    x_min, y_min,
-                                    y_min, y_max,
-                                    z_min, z_max,
-                                    w_min, w_max,
-                                    v_min, v_max,
-                                    x_min_val, x_max_val,
-                                    y_min_val, y_max_val,
-                                    z_min_val, z_max_val,
-                                    w_min_val, w_max_val,
-                                    v_min_val, v_max_val,
-                                    line_num, result_text, buffer,
-                                    "ARM64DoubleIntegralIntFast", "'Xmin'",
-                                    "'Xmax'", "'Ymin'", "'Ymax'", "'Zmin'",
-                                    "'Zmax'", "'Wmin'", "'Wmax'", "'Vmin'", "Vmax"))
+                                     x_min, y_min,
+                                     y_min, y_max,
+                                     z_min, z_max,
+                                     w_min, w_max,
+                                     v_min, v_max,
+                                     x_min_val, x_max_val,
+                                     y_min_val, y_max_val,
+                                     z_min_val, z_max_val,
+                                     w_min_val, w_max_val,
+                                     v_min_val, v_max_val,
+                                     line_num, result_text, buffer,
+                                     "ARM64DoubleIntegralIntFast", "'Xmin'",
+                                     "'Xmax'", "'Ymin'", "'Ymax'", "'Zmin'",
+                                     "'Zmax'", "'Wmin'", "'Wmax'", "'Vmin'", "Vmax"))
                     {
                         return false;
                     }
@@ -3693,35 +3695,18 @@ namespace Math
 
         static const std::regex svd_re(
             "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
-            "MathSvd\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+            "ARM64MathSvd\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
             "\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
             "\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, svd_re))
         {
-
             std::string var_name = match[1].str();
-            std::string arg1_str = trim(match[2].str());
-            std::string arg2_str = trim(match[3].str());
-            std::string arg3_str = trim(match[4].str());
-            std::string arg4_str = trim(match[5].str());
-            std::string arg5_str = trim(match[6].str());
-            std::string arg6_str = trim(match[7].str());
-            long long arg1_val, arg2_val,
-                arg3_val, arg4_val,
-                arg5_val, arg6_val;
-
-            if (!math_arg_6(double_vars, int_vars,
-                            arg1_str, arg2_str,
-                            arg3_str, arg4_str,
-                            arg5_str, arg6_str,
-                            arg1_val, arg2_val,
-                            arg3_val, arg4_val,
-                            arg5_val, arg6_val,
-                            line_num, result_text, buffer,
-                            "MathSvd", "'a'", "'b'", "'c'",
-                            "'d'", "'e'", "'f'"))
+            MathArgumentParser args(match, double_vars, int_vars,
+                                    line_num, result_text, buffer);
+            long long arg_values[11] = {};
+            if (!args.arg_jud(arg_values, "ARM64MathSvd"))
             {
                 return false;
             }
@@ -3729,8 +3714,9 @@ namespace Math
             double result;
 #if defined(_M_ARM64) || defined(__aarch64__)
             DWORD dll_error = ERROR_SUCCESS;
-            if (!Assembly::Module::try_svd_scalar(arg1_val, arg2_val, arg3_val,
-                                                  arg4_val, arg5_val, arg6_val,
+            if (!Assembly::Module::try_svd_scalar(arg_values[0], arg_values[1],
+                                                  arg_values[2], arg_values[3],
+                                                  arg_values[4], arg_values[5],
                                                   result, dll_error))
             {
                 result_text += ErrorLogic::build_msg(
@@ -3741,9 +3727,9 @@ namespace Math
                 return false;
             }
 #else
-            result = __r_svd(arg1_val, arg2_val,
-                             arg3_val, arg4_val,
-                             arg5_val, arg6_val);
+            result = __r_svd(arg_values[0], arg_values[1],
+                             arg_values[2], arg_values[3],
+                             arg_values[4], arg_values[5]);
 #endif
 
             double_vars[var_name] = result;
@@ -3751,6 +3737,75 @@ namespace Math
             return true;
         }
 
+        return false;
+    }
+
+    /**
+     *
+     * @brief MathInverseMatrix() 関数
+     *
+     */
+    inline bool handle_math_inverse_matrix(const std::string &line,
+                                           std::map<std::string, double> &double_vars,
+                                           std::map<std::string, int> &int_vars,
+                                           ArrayVariables::Store &array_store,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool math_imported,
+                                           bool array_imported)
+    {
+        if (!math_imported)
+        {
+            ImportError::is_math_imported(
+                line_num, result_text, buffer, math_imported, "MathInverseMatrix()");
+            return false;
+        }
+
+        if (!array_imported)
+        {
+            ImportError::is_array_imported(
+                line_num, result_text, buffer, array_imported, "MathInverseMatrix()");
+            return false;
+        }
+
+        static const std::regex math_inverse_matrix_re(
+            "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+            "MathInverseMatrix\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,"
+            "\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
+        std::smatch match;
+
+        if (std::regex_match(line, match, math_inverse_matrix_re))
+        {
+            std::string var_name = match[1].str();
+            MathArgumentParser args(
+                match, double_vars, int_vars, line_num, result_text, buffer);
+            double arg_values[11] = {};
+            if (!args.arg_double_jud(arg_values, "MathInverseMatrix"))
+            {
+                return false;
+            }
+
+            double inverse[4] = {};
+            if (!__inverse_matrix(arg_values[0], arg_values[1],
+                                  arg_values[2], arg_values[3], inverse))
+            {
+                result_text += ErrorLogic::build_msg(
+                    line_num, "MathInverseMatrix requires a nonsingular 2x2 matrix.");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            array_store.variables[var_name] = {
+                "double",
+                std::vector<double>{inverse[0], inverse[1], inverse[2], inverse[3]}};
+            return true;
+        }
+
+        result_text += ErrorLogic::build_msg(
+            line_num,
+            "Invalid MathInverseMatrix syntax. Use Array<double> inverse = MathInverseMatrix(a, b, c, d);");
+        ErrorLogic::highlight_line(buffer, line_num);
         return false;
     }
 

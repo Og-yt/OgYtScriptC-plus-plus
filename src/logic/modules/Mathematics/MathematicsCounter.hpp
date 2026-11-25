@@ -1,8 +1,10 @@
 #ifndef MATHEMATICSCOUNTER_HPP
 #define MATHEMATICSCOUNTER_HPP
 
+#include <cstddef>
 #include <string>
 #include <map>
+#include <regex>
 #include "../../ErrorLogic.hpp"
 
 // 1 arg Math function
@@ -40,6 +42,173 @@ inline bool math_arg_1(std::map<std::string, double> &double_vars,
 
     return true;
 }
+
+inline bool math_arg_1_double(std::map<std::string, double> &double_vars,
+                              const std::map<std::string, int> &int_vars,
+                              const std::string &arg_str,
+                              double &arg_val,
+                              int line_num,
+                              std::string &result_text,
+                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                              const std::string &math_func_name,
+                              const std::string &arg_name);
+
+class MathArgumentParser
+{
+public:
+    MathArgumentParser(const std::smatch &match,
+                       std::map<std::string, double> &double_vars,
+                       const std::map<std::string, int> &int_vars,
+                       int line_num,
+                       std::string &result_text,
+                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                       int argument_capture_offset = 1)
+        : match_(match),
+          double_vars_(double_vars),
+          int_vars_(int_vars),
+          line_num_(line_num),
+          result_text_(result_text),
+          buffer_(buffer),
+          argument_capture_offset_(argument_capture_offset)
+    {
+    }
+
+    long long arg(int idx, const std::string &func_name)
+    {
+        return static_cast<long long>(arg_double(idx, func_name));
+    }
+
+    double arg_double(int idx, const std::string &func_name)
+    {
+        std::string arg_str;
+        std::string arg_name;
+        if (!get_argument_text(idx, func_name, arg_str, arg_name))
+        {
+            return 0.0;
+        }
+
+        double value = 0.0;
+        if (!math_arg_1_double(double_vars_, int_vars_, arg_str, value,
+                               line_num_, result_text_, buffer_,
+                               func_name, arg_name))
+        {
+            valid_ = false;
+        }
+        return value;
+    }
+
+    bool arg_jud(long long (&arg_values)[11], const std::string &func_name)
+    {
+        const int count = get_argument_count(func_name);
+        if (count < 0)
+        {
+            return false;
+        }
+
+        for (int idx = 1; idx <= count; ++idx)
+        {
+            arg_values[idx - 1] = arg(idx, func_name);
+            if (!valid())
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    bool arg_double_jud(double (&arg_values)[11], const std::string &func_name)
+    {
+        const int count = get_argument_count(func_name);
+        if (count < 0)
+        {
+            return false;
+        }
+
+        for (int idx = 1; idx <= count; ++idx)
+        {
+            arg_values[idx - 1] = arg_double(idx, func_name);
+            if (!valid())
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    bool valid() const
+    {
+        return valid_;
+    }
+
+private:
+    bool get_argument_text(int idx,
+                           const std::string &func_name,
+                           std::string &arg_str,
+                           std::string &arg_name)
+    {
+        if (idx < 1 || idx > 11)
+        {
+            result_text_ += ErrorLogic::build_msg(
+                line_num_, "Invalid argument index for " + func_name + ".");
+            ErrorLogic::highlight_line(buffer_, line_num_);
+            valid_ = false;
+            return false;
+        }
+
+        const int match_index = idx + argument_capture_offset_;
+        if (match_index < 0 ||
+            static_cast<std::size_t>(match_index) >= match_.size())
+        {
+            result_text_ += ErrorLogic::build_msg(
+                line_num_, "Invalid argument index for " + func_name + ".");
+            ErrorLogic::highlight_line(buffer_, line_num_);
+            valid_ = false;
+            return false;
+        }
+
+        arg_str = match_[match_index].str();
+        const std::size_t first = arg_str.find_first_not_of(" \t\r\n");
+        if (first == std::string::npos)
+        {
+            arg_str.clear();
+        }
+        else
+        {
+            const std::size_t last = arg_str.find_last_not_of(" \t\r\n");
+            arg_str = arg_str.substr(first, last - first + 1);
+        }
+
+        arg_name = "'" + std::string(1, static_cast<char>('a' + idx - 1)) + "'";
+        return true;
+    }
+
+    int get_argument_count(const std::string &func_name)
+    {
+        const int count =
+            static_cast<int>(match_.size()) - argument_capture_offset_ - 1;
+        if (count < 0 || count > 11)
+        {
+            result_text_ += ErrorLogic::build_msg(
+                line_num_, "Invalid argument count for " + func_name + ".");
+            ErrorLogic::highlight_line(buffer_, line_num_);
+            valid_ = false;
+            return -1;
+        }
+
+        return count;
+    }
+
+    const std::smatch &match_;
+    std::map<std::string, double> &double_vars_;
+    const std::map<std::string, int> &int_vars_;
+    int line_num_;
+    std::string &result_text_;
+    Glib::RefPtr<Gtk::TextBuffer> buffer_;
+    int argument_capture_offset_;
+    bool valid_ = true;
+};
 
 inline bool math_arg_1_double(std::map<std::string, double> &double_vars,
                               const std::map<std::string, int> &int_vars,
