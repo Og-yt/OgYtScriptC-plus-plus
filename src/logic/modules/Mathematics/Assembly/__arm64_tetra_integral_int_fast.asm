@@ -77,28 +77,28 @@ __tetra_integral_int_fast:
     msub w12, w8, w21, w20 // 
 
     // k = (n / 10) % 100
-    udiv w9, w8, w21
-    msub w11, w9, w21, w9
+    udiv w9, w8, w21      // 
+    msub w11, w9, w21, w9 // 
 
     // j = (n / 10000) % 100
-    udiv w10, w9, w21
-    msub w0, w10, w21, w9
+    udiv w10, w9, w21     // 
+    msub w0, w10, w21, w9 // 
 
     // i = n / 1000000
     // i is stored in w10
 
     // midpoint constant
-    fmov d4, #0.5
+    fmov d4, #0.5 // d4 = 0.5
 
     // Calculate X
-    ucvtf d0, w10
-    fadd d0, d0, d4
-    fmadd d0, d0, d12, d8
+    ucvtf d0, w10         // 
+    fadd d0, d0, d4       // 
+    fmadd d0, d0, d12, d8 // 
 
     // Calculate Y
-    ucvtf d1, w9
-    fadd d1, d1, d4
-    fmadd d1, d1, d13, d9
+    ucvtf d1, w9          // 
+    fadd d1, d1, d4       // 
+    fmadd d1, d1, d13, d9 // 
 
     // Calculate Z
     ucvtf d2, w11
