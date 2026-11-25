@@ -2,7 +2,6 @@
 #define EQUATION_HPP
 
 #include <cmath>
-#include <numbers>
 
 #define __R_LINEAR_EQUATION__(A, B, C, D) \
     [&]() {\
