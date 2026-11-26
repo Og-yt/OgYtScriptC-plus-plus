@@ -50,5 +50,6 @@ inline HMODULE LoadMathModuleDll(const char *dll_name)
 #include "MathModules/PentaIntegralIntEx1.h"
 #include "MathModules/LinearEquation.h"
 #include "MathModules/ARM64Add.h"
+#include "MathModules/ARM64Factorial.h"
 
 #endif // MATHMODULECONFIG_H
