@@ -9,6 +9,8 @@ typedef const double CMATHDOUBLE;
 typedef const std::string &MATHDLLNAME;
 typedef const std::string &MATHDLLGLOBALNAME;
 
+typedef const std::string &MATHFUNCNAME;
+
 typedef unsigned long MATHULONG;
 
 typedef CMATHDOUBLE EPSILON;

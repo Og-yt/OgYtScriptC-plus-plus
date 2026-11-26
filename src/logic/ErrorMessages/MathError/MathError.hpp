@@ -292,6 +292,14 @@ namespace MathError
             return true;
         }
     }
+
+    inline bool handle_math_invalid_call(LINE line_num, MESSAGE result_text, BUFFER buffer, MATHFUNCNAME funcName)
+    {
+        result_text += ErrorLogic::build_msg(line_num, "Invalid " + funcName + "() call.\n");
+        ErrorLogic::highlight_line(buffer, line_num);
+
+        return false;
+    }
 }
 
 #endif // MATHERROR_HPP

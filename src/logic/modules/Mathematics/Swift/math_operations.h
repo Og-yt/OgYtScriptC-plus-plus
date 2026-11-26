@@ -16,6 +16,7 @@ SWIFT_MATH_API double swift_math_subtract(double lhs, double rhs);
 SWIFT_MATH_API double swift_math_multiply(double lhs, double rhs);
 /* Division uses IEEE-754 behavior when rhs is zero (infinity or NaN). */
 SWIFT_MATH_API double swift_math_divide(double lhs, double rhs);
+SWIFT_MATH_API int swift_math_modulo(int lhs, int rhs);
 
 #ifdef __cplusplus
 }
