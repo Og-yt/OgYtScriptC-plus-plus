@@ -955,6 +955,11 @@ namespace Math
         }
     }
 
+    namespace Fortran
+    {
+        //
+    }
+
     const std::string math_re;
 
     extern "C" double x86_64MathSin(double value);
