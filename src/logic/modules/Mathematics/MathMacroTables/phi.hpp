@@ -1,8 +1,6 @@
 #ifndef PHI_HPP
 #define PHI_HPP
 
-#include <cmath>
-
 #define __R_PHI_FUNCTION__(N) \
     [&]() {\
     long long RESULT = N;\

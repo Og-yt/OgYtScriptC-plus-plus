@@ -236,6 +236,20 @@ namespace Math
                 result = module.function(n);
                 return true;
             }
+
+            inline bool try_arm64_phi(long long n, long long &result, DWORD &error)
+            {
+                static const ARM64PhiModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(n);
+                return true;
+            }
         }
 
         namespace Integral
@@ -1125,6 +1139,64 @@ namespace Math
                 return true;
 #else
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathGamma");
+                return false;
+#endif
+            }
+
+            // Invalid call.
+            return false;
+        }
+
+        /**
+         * 
+         * @brief ARM64MathPhi function
+         * 
+         */
+        inline bool handle_arm64_math_phi(const std::string &line,
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathPhi()");
+                return false;
+            }
+
+            static const std::regex arm64_math_phi_re("long\\s+long\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathFactorial\\s*\\(\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, arm64_math_phi_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                long long a_val;
+
+                if (!math_arg_1(double_vars, int_vars, a_str, a_val, line_num, result_text, buffer, "ARM64MathPhi", "'a'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_phi(a_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_phi.dll", "__arm64_phi");
+                    return false;
+                }
+
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathPhi");
                 return false;
 #endif
             }

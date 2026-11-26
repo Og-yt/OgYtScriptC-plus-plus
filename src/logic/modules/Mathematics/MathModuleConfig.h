@@ -53,5 +53,6 @@ inline HMODULE LoadMathModuleDll(const char *dll_name)
 #include "MathModules/ARM64Factorial.h"
 #include "MathModules/ARM64Mobius.h"
 #include "MathModules/ARM64Gamma.h"
+#include "MathModules/ARM64Phi.h"
 
 #endif // MATHMODULECONFIG_H
