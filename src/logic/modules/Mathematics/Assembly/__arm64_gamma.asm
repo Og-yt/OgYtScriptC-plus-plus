@@ -5,9 +5,9 @@
 
 __arm64_gamma:
     // validate input: z >= 0.5
-    fmov d1, #0.5
-    fcmp d0, d1
-    b.lt .Lgamma_error
+    fmov d1, #0.5      // d1 = 0.5
+    fcmp d0, d1        // d0 = z; if (z >= 0.5)
+    b.lt .Lgamma_error // 
 
     // Allocate stack memory
     stp x29, x30, [sp, #-48]!
