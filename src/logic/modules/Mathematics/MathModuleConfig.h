@@ -49,5 +49,6 @@ inline HMODULE LoadMathModuleDll(const char *dll_name)
 #include "MathModules/TetraIntegralIntFast.h"
 #include "MathModules/PentaIntegralIntEx1.h"
 #include "MathModules/LinearEquation.h"
+#include "MathModules/ARM64Add.h"
 
 #endif // MATHMODULECONFIG_H

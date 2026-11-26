@@ -14,6 +14,14 @@ namespace MathError
 
             return false;
         }
+
+        inline bool handle_architecture_support_error(LINE line_num, MESSAGE result_text, BUFFER buffer, MATHFUNCNAME funcName)
+        {
+            result_text += ErrorLogic::build_msg(line_num, funcName + " is only supported on ARM64.\n");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
     }
 
     namespace ArcSinError

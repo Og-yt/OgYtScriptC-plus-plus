@@ -10,6 +10,10 @@ ASM_SRCS = src/logic/modules/Mathematics/aarch64.S \
 	   src/logic/modules/Assemblys/Print/AsmPrint-aarch64.S
 ARM64_SVD_DLL = dll/__arm64_svd.dll
 IPV4_IMPORT_LIB = src/logic/modules/WindowsAPIs/NetWorkController/Assembly/core/ipv4.lib
+SWIFT_MATH_DLL = dll/swift_math.dll
+SWIFT_MATH_IMPORT_LIB = dll/swift_math.lib
+SWIFT_MATH_SOURCE = src/logic/modules/Mathematics/Swift/main.swift
+SWIFT_MATH_BUILD_SCRIPT = src/logic/modules/Mathematics/Swift/build.ps1
 RPC_CFLAGS = -D__RPC_WIN64__
 else ifeq ($(ARCH),x86_64)
 export PKG_CONFIG_PATH := C:/msys64/mingw64/lib/pkgconfig;C:/msys64/mingw64/share/pkgconfig
@@ -26,6 +30,9 @@ endif
 CXXFLAGS = -Wall -Wextra -O2 -std=c++17 -Iinclude $(shell $(PKG_CONFIG) --cflags gtkmm-4.0)
 LIBS = $(shell $(PKG_CONFIG) --libs gtkmm-4.0) -lole32 -loleaut32 -lpdh -lwlanapi -lbthprops -lws2_32 -lrpcns4 -lrpcrt4 -lwinmm
 LIBS += $(IPV4_IMPORT_LIB)
+ifeq ($(ARCH),arm64)
+LIBS += $(SWIFT_MATH_IMPORT_LIB)
+endif
 WIDL ?= widl
 
 # 実行ファイル名
@@ -62,8 +69,21 @@ endif
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS) $(ARM64_SVD_DLL) Makefile
+$(TARGET): $(OBJS) $(ARM64_SVD_DLL) $(SWIFT_MATH_DLL) $(SWIFT_MATH_IMPORT_LIB) Makefile
 	$(CXX) $(OBJS) -o $(TARGET) $(LIBS)
+ifeq ($(ARCH),arm64)
+	cmd /C copy /Y dll\swift_math.dll swift_math.dll
+endif
+
+ifeq ($(ARCH),arm64)
+$(SWIFT_MATH_IMPORT_LIB): $(SWIFT_MATH_SOURCE) $(SWIFT_MATH_BUILD_SCRIPT) | dll
+	powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(SWIFT_MATH_BUILD_SCRIPT)"
+
+$(SWIFT_MATH_DLL): $(SWIFT_MATH_IMPORT_LIB)
+	cmd /C if not exist dll\swift_math.dll powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(SWIFT_MATH_BUILD_SCRIPT)"
+
+swift-math: $(SWIFT_MATH_DLL) $(SWIFT_MATH_IMPORT_LIB)
+endif
 
 # ARM64 SVD assembly DLL
 $(ARM64_SVD_DLL): src/logic/modules/Mathematics/Assembly/__arm64_svd.asm | dll
@@ -132,4 +152,4 @@ else
 		go build -trimpath -mod=vendor -buildmode=c-shared -o WiFiController/Go/WiFiMonitor.dll ./WiFiController/Go
 endif
 
-.PHONY: all arm64-svd clean run network wifi
+.PHONY: all arm64-svd clean run network wifi swift-math

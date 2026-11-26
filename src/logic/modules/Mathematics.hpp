@@ -180,6 +180,20 @@ namespace Math
                 result = module.function(a, b, c, d);
                 return true;
             }
+
+            inline bool try_arm64_add(long long a, long long b, long long &result, DWORD &error)
+            {
+                static const ARM64AddModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(a, b);
+                return true;
+            }
         }
 
         namespace Integral
@@ -524,9 +538,7 @@ namespace Math
                         double_vars[var_name] = result;
                     }
 #else
-                    result_text += ErrorLogic::build_msg(line_num, "ARM64MathTripleIntegralIntEx1 is only supported on ARM64.\n");
-                    ErrorLogic::highlight_line(buffer, line_num);
-
+                    MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathTripleIntegralIntEx1");
                     return false;
 #endif
                 }
@@ -842,6 +854,61 @@ namespace Math
 
                 return false;
             }
+        }
+
+        inline bool handle_arm64_math_add(const std::string &line,
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathAdd()");
+                return false;
+            }
+
+            static const std::regex arm64_math_add_re("double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathAdd\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, arm64_math_add_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                long long a_val, b_val;
+
+                if (math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "ARM64MathAdd", "'a'", "'b'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_add(a_val, b_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_add.dll", "__arm64_add");
+                    return false;
+                }
+
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64Add");
+                return false;
+#endif
+            }
+
+            // Invalid call.
+
+            return false;
         }
     }
 
