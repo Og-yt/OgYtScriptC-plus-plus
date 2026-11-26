@@ -3,6 +3,8 @@ import time
 import subprocess
 import os
 import shutil
+import tempfile
+import locale
 
 from Scripts.extract_build_errors import extract_error_sections
 

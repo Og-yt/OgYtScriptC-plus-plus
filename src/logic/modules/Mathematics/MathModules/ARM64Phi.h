@@ -1,9 +1,9 @@
-#ifndef ARM64PHI_H
-#define ARM64PHI_H
+#ifndef ARM64Phi_H
+#define ARM64Phi_H
 
 #include <windows.h>
 
-using ARM64PhiFunction = long long (*)(long long);
+using ARM64PhiFunction = long long(*)(long long);
 
 struct ARM64PhiModule
 {
@@ -13,14 +13,14 @@ struct ARM64PhiModule
 
     ARM64PhiModule()
     {
-        handle = LoadMathModuleDll("__arm64_phi.dll");
+        handle = LoadMathModuleDll("__arm64_Phi.dll");
         if (handle == nullptr)
         {
             error = GetLastError();
             return;
         }
 
-        function = reinterpret_cast<ARM64PhiFunction>(GetProcAddress(handle, "__arm64_phi"));
+        function = reinterpret_cast<ARM64PhiFunction>(GetProcAddress(handle, "__arm64_Phi"));
         if (function == nullptr)
         {
             error = GetLastError();
@@ -35,4 +35,4 @@ struct ARM64PhiModule
     }
 };
 
-#endif // ARM64PHI_H
+#endif // ARM64Phi_H
