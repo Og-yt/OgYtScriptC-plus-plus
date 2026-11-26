@@ -26,7 +26,7 @@ __arm64_gamma:
     add x1, x1, :lo12:.Lgamma_coeff
 
     // sum = coefficient[0]
-    ldr d9, [x1]
+    ldr d9, [x1] // d9 = [0]
 
     // i = 1
     mov w2, #1
@@ -39,14 +39,14 @@ __arm64_gamma:
     scvtf d1, w2
 
     // denominator = z + i
-    fadd d2, d8, d1
+    fadd d2, d8, d1 // d2 = d8 + d1
 
     // load coefficient[i]
     ldr d4, [x1, x2, sxtx #3]
 
     // sum += coefficient[i] / (z + i)
-    fdiv d3, d3, d2
-    fadd d9, d9, d3
+    fdiv d3, d3, d2 // d2 / d3<- ???
+    fadd d9, d9, d3 // d3 + d9<- ???
 
     // i++
     add w2, w2, #1
