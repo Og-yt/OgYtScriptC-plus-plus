@@ -1055,7 +1055,7 @@ namespace Math
 
                 if (!Module::try_arm64_mobius(a_val, result, dll_error))
                 {
-                    MathError::AssemblyError::handle_math_libary_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_mobius.dll", "__arm64_mobius");
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_mobius.dll", "__arm64_mobius");
                     return false;
                 }
 

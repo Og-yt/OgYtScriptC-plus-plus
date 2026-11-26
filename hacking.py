@@ -4,6 +4,9 @@ import subprocess
 import os
 import shutil
 import tempfile
+import locale
+
+from Scripts.extract_build_errors import extract_error_sections
 
 # import ...
 
@@ -19,6 +22,41 @@ RUNTIME_DLLS = (
     "libstdc++-6.dll",
     "libwinpthread-1.dll",
 )
+ERROR_TMP = "build-errors.tmp"
+
+
+def run_build():
+    """Run the build, preserve its output, and isolate compiler errors."""
+    error_tmp = os.path.abspath(ERROR_TMP)
+    try:
+        os.remove(error_tmp)
+    except FileNotFoundError:
+        pass
+
+    encoding = locale.getpreferredencoding(False)
+    process = subprocess.Popen(
+        BUILD_CMD,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding=encoding,
+        errors="replace",
+        bufsize=1,
+    )
+    output = []
+    assert process.stdout is not None
+    for line in process.stdout:
+        print(line, end="", flush=True)
+        output.append(line)
+
+    return_code = process.wait()
+    if return_code != 0:
+        extracted = extract_error_sections("".join(output))
+        if extracted:
+            with open(error_tmp, "w", encoding="utf-8", newline="\n") as tmp_file:
+                tmp_file.write(extracted + "\n")
+            print(f"Compiler error extracted to: {error_tmp}")
+    return return_code
 
 
 def launch_application(runtime_dir):
@@ -127,7 +165,7 @@ def main():
     try:
         # 初回ビルドと起動
         print("\n[Initial Build]")
-        if subprocess.call(BUILD_CMD) == 0:
+        if run_build() == 0:
             print(f"Starting {EXECUTABLE}...")
             if os.path.exists(EXECUTABLE):
                 process = launch_application(runtime_dir)
@@ -173,7 +211,7 @@ def main():
 
                     # 2. 再ビルド
                     print("Rebuilding...")
-                    if subprocess.call(BUILD_CMD) == 0:
+                    if run_build() == 0:
                         # 3. 再起動
                         print("Restarting application...")
                         process = launch_application(runtime_dir)

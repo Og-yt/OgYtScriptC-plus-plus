@@ -1,6 +1,8 @@
 # Build outputs
 *.o
 *.exe
+*.tmp
+__pycache__/
 /build/
 src/logic/modules/ServiceInterfaces/MyInterface.h
 src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.c
