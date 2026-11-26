@@ -1,0 +1,18 @@
+PROGRAM FORTRAN_ADD
+    IMPLICIT NONE
+    REAL :: A, B, TOTAL
+
+    A = 3.5
+    B = 2.0
+    TOTAL = A + B
+
+    ! PRINT *, TOTAL
+    ! PRINT *, ADD(A, B)
+
+CONTAINS
+    REAL FUNCTION ADD(X, Y)
+        REAL, INTENT(IN) :: X, Y
+
+        ADD = X + Y
+END FUNCTION ADD
+END PROGRAM FORTRAN_ADD
