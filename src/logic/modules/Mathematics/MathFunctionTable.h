@@ -6,5 +6,6 @@
 #include "C/average.h"
 #include "C/extgcd.h"
 #include "C/standarddeviation.h"
+#include "C/mode.h"
 
 #endif // MATHFUNCTIONTABLE_H
