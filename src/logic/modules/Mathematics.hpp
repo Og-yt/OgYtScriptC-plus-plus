@@ -4602,6 +4602,66 @@ namespace Math
     }
 
     /**
+     * 
+     * @brief MathQuartile function
+     * 
+     */
+    inline bool handle_math_quartile(const std::string &line,
+                                     std::map<std::string, double> &double_vars,
+                                     std::map<std::string, int> &int_vars,
+                                     int line_num,
+                                     std::string &result_text,
+                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                     bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathQuartile()");
+            return false;
+        }
+
+        static const std::regex math_quartile_re(
+            "^Quartile\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+            "MathQuartile\\s*\\(\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, math_quartile_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            long long a_val, b_val;
+
+            if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "MathQuartile", "'a'", "'b'"))
+            {
+                return false;
+            }
+
+            int arr_size = static_cast<int>(b_val - a_val + 1);
+            if (arr_size <= 0)
+            {
+                return false;
+            }
+
+            int *arr = new int[arr_size];
+            for (int i = 0; i < arr_size; i++)
+            {
+                arr[i] = static_cast<int>(a_val + i);
+            }
+
+            Quartile result = __quartile(arr, arr_size);
+            delete[] arr;
+
+            std::map<std::string, Quartile> quartile_vars;
+            quartile_vars[var_name] = result;
+            return true;
+        }
+
+        return true;
+    }
+
+    /**
      *
      *
      * @bug Mathematics

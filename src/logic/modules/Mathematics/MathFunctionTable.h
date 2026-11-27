@@ -7,5 +7,6 @@
 #include "C/extgcd.h"
 #include "C/standarddeviation.h"
 #include "C/mode.h"
+#include "C/quartile.h"
 
 #endif // MATHFUNCTIONTABLE_H
