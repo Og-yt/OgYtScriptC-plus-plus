@@ -5,5 +5,6 @@
 #include "C/inversematrix.h"
 #include "C/average.h"
 #include "C/extgcd.h"
+#include "C/standarddeviation.h"
 
 #endif // MATHFUNCTIONTABLE_H
