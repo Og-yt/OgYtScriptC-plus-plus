@@ -250,6 +250,20 @@ namespace Math
                 result = module.function(n);
                 return true;
             }
+
+            inline bool try_arm64_ext_gcd(long long a, long long b, long long x, long long y, long long &result, DWORD &error)
+            {
+                static const ARM64ExtGCDModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(a, b, x, y);
+                return true;
+            }
         }
 
         namespace Integral
@@ -1197,6 +1211,67 @@ namespace Math
                 return true;
 #else
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathPhi");
+                return false;
+#endif
+            }
+
+            // Invalid call.
+            return false;
+        }
+
+        /**
+         * 
+         * @brief ARM64MathExtGCD function
+         * 
+         */
+        inline bool handle_arm64_math_ext_gcd(const std::string &line,
+                                              std::map<std::string, double> &double_vars,
+                                              std::map<std::string, int> &int_vars,
+                                              int line_num,
+                                              std::string &result_text,
+                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                              bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "AMR64MathExtGCD()");
+                return false;
+            }
+
+            static const std::regex arm64_math_ext_gcd("long\\s+long\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathExtGCD\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
+            std::smatch match;
+
+            if (std::regex_search(line, match, arm64_math_ext_gcd))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                std::string c_str = trim(match[4].str());
+                std::string d_str = trim(match[5].str());
+                long long a_val, b_val, c_val, d_val;
+
+                if (!math_arg_4(double_vars, int_vars, a_str, b_str, c_str, d_str, a_val, b_val, c_val, d_val, line_num, result_text, buffer, "ARM64MathExtGCD", "'a'", "'b'", "'c'", "'d'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_ext_gcd(a_val, b_val, c_val, d_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_ext_gcd.dll", "__arm64_ext_gcd");
+                    return false;
+                }
+
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathExtGCD");
                 return false;
 #endif
             }
