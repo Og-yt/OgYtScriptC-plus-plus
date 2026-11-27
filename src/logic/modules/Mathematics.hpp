@@ -195,7 +195,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_factorial(long long n, long long& result, DWORD &error)
+            inline bool try_arm64_factorial(long long n, long long &result, DWORD &error)
             {
                 static const ARM64FactorialModule module;
                 if (module.function == nullptr)
@@ -223,7 +223,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_gamma(long double n, long double& result, DWORD &error)
+            inline bool try_arm64_gamma(long double n, long double &result, DWORD &error)
             {
                 static const ARM64GammaModule module;
                 if (module.function == nullptr)
@@ -262,6 +262,20 @@ namespace Math
                 }
 
                 result = module.function(a, b, x, y);
+                return true;
+            }
+
+            inline bool try_arm64_std_deviation(long long a, long long b, long long &result, DWORD &error)
+            {
+                static const ARM64StandardDeviationModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(a, b);
                 return true;
             }
         }
@@ -927,9 +941,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathAdd function.
-         * 
+         *
          */
         inline bool handle_arm64_math_add(const std::string &line,
                                           std::map<std::string, double> &double_vars,
@@ -987,9 +1001,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathFactorial function.
-         * 
+         *
          */
         inline bool handle_arm64_math_factorial(const std::string &line,
                                                 std::map<std::string, double> &double_vars,
@@ -1046,9 +1060,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathMobius function.
-         * 
+         *
          */
         inline bool handle_arm64_math_mobius(const std::string &line,
                                              std::map<std::string, double> &double_vars,
@@ -1104,9 +1118,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64Gamma function
-         * 
+         *
          */
         inline bool handle_arm64_math_gamma(const std::string &line,
                                             std::map<std::string, double> &double_vars,
@@ -1162,9 +1176,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathPhi function
-         * 
+         *
          */
         inline bool handle_arm64_math_phi(const std::string &line,
                                           std::map<std::string, double> &double_vars,
@@ -1220,9 +1234,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathExtGCD function
-         * 
+         *
          */
         inline bool handle_arm64_math_ext_gcd(const std::string &line,
                                               std::map<std::string, double> &double_vars,
@@ -1272,6 +1286,66 @@ namespace Math
                 return true;
 #else
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathExtGCD");
+                return false;
+#endif
+            }
+
+            // Invalid call.
+            return false;
+        }
+
+        /**
+         *
+         * @brief ARM64MathStdDeviation function.
+         *
+         */
+        inline bool handle_arm64_math_std_deviation(const std::string &line,
+                                                    std::map<std::string, double> &double_vars,
+                                                    std::map<std::string, int> &int_vars,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathStdDeviation()");
+                return false;
+            }
+
+            static const std::regex arm64_math_std_deviation_re(
+                "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+                "ARM64MathStdDeviation\\s*\\(\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
+            std::smatch match;
+
+            if (std::regex_search(line, match, arm64_math_std_deviation_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                long long a_val, b_val;
+
+                if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "ARM64MathStdDeviation", "'a'", "'b'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_std_deviation(a_val, b_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_standard_deviation.dll", "__arm64_standard_deviation");
+                    return false;
+                }
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathStdDeviation");
                 return false;
 #endif
             }
@@ -4296,9 +4370,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathAverage function.
-     * 
+     *
      */
     inline bool handle_math_average(const std::string &line,
                                     std::map<std::string, double> &double_vars,
@@ -4316,8 +4390,7 @@ namespace Math
 
         static const std::regex math_average_re(
             "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
-            "MathAverage\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*\\)\\"
-        );
+            "MathAverage\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*\\)\\");
         std::smatch match;
 
         if (std::regex_search(line, match, math_average_re))
@@ -4362,8 +4435,7 @@ namespace Math
 
         static const std::regex standard_deviation_re(
             "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
-            "MathStdDeviation\\s*\\(\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$"
-        );
+            "MathStdDeviation\\s*\\(\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
         std::smatch match;
 
         if (std::regex_search(line, match, standard_deviation_re))
@@ -4384,16 +4456,16 @@ namespace Math
                 result_text = "Error: Invalid range for MathStdDeviation";
                 return false;
             }
-            
-            int* arr = new int[arr_size];
+
+            int *arr = new int[arr_size];
             for (int i = 0; i < arr_size; i++)
             {
                 arr[i] = static_cast<int>(a_val + i);
             }
-            
+
             double result = __standard_deviation(arr, arr_size);
             delete[] arr;
-            
+
             double_vars[var_name] = result;
             return true;
         }
