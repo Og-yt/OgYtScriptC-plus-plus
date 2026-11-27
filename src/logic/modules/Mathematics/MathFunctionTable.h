@@ -4,5 +4,6 @@
 #include "C/svd.h"
 #include "C/inversematrix.h"
 #include "C/average.h"
+#include "C/extgcd.h"
 
 #endif // MATHFUNCTIONTABLE_H
