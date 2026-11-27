@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>OgYtScriptC++</title>
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --bg: #0b1220;
+
+            --panel: #111d30;
+
+            --line: #29405a;
+
+            --fg: #e9f1fb;
+
+            --muted: #a5b9cf;
+
+            --accent: #52c8e8;
+
+            --code: #08111e
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+
+            background: var(--bg);
+
+            color: var(--fg);
+
+            font: 15px/1.7 system-ui, 'Yu Gothic', Meiryo, sans-serif
+        }
+
+        header {
+            background: linear-gradient(120deg, #12324b, #122038);
+
+            padding: 48px max(24px, calc((100vw - 1100px)/2));
+
+            border-bottom: 1px solid var(--line)
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 42px);
+
+            line-height: 1.2;
+
+            margin: 10px 0
+        }
+
+        h2 {
+            margin: 40px 0 16px;
+
+            font-size: 23px
+        }
+
+        h3 {
+            margin: 0 0 6px;
+
+            font-size: 17px
+        }
+
+        p {
+            margin: 8px 0
+        }
+
+        main {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 22px 24px 80px
+        }
+
+        .eyebrow {
+            color: var(--accent);
+
+            letter-spacing: .12em;
+
+            font-weight: 700;
+
+            font-size: 12px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .note {
+            padding: 16px 18px;
+
+            border-left: 3px solid var(--accent);
+
+            background: #14263a;
+
+            border-radius: 5px;
+
+            margin: 20px 0
+        }
+
+        .toolbar {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin: 20px 0
+        }
+
+        input,
+        select {
+            background: #15253a;
+
+            color: var(--fg);
+
+            border: 1px solid var(--line);
+
+            border-radius: 9px;
+
+            padding: 12px;
+
+            font: inherit
+        }
+
+        input {
+            flex: 1;
+
+            min-width: 240px
+        }
+
+        select {
+            min-width: 180px
+        }
+
+        .grid {
+            display: grid;
+
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+
+            gap: 14px
+        }
+
+        .item {
+            background: var(--panel);
+
+            border: 1px solid var(--line);
+
+            border-radius: 12px;
+
+            padding: 18px;
+
+            min-width: 0
+        }
+
+        .tag {
+            display: inline-block;
+
+            font-size: 11px;
+
+            background: #1d4153;
+
+            color: #9fe9f5;
+
+            border-radius: 5px;
+
+            padding: 2px 8px;
+
+            margin-bottom: 10px
+        }
+
+        .signature {
+            font: 12px/1.7 ui-monospace, Consolas, monospace;
+
+            overflow-wrap: anywhere;
+
+            color: #9ce4be;
+
+            background: var(--code);
+
+            padding: 10px;
+
+            border-radius: 7px;
+
+            margin: 10px 0
+        }
+
+        pre {
+            background: var(--code);
+
+            border: 1px solid var(--line);
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            overflow-x: auto;
+
+            font: 13px/1.6 ui-monospace, Consolas, monospace
+        }
+
+        code {
+            color: #9ce4be
+        }
+
+        a {
+            color: #76d7ff
+        }
+
+        .small {
+            font-size: 13px
+        }
+
+        .pill {
+            display: inline-block;
+
+            border: 1px solid var(--line);
+
+            border-radius: 20px;
+
+            padding: 4px 12px;
+
+            color: var(--muted)
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+
+            padding-top: 20px;
+
+            color: var(--muted)
+        }
+
+        @media print {
+            body {
+                background: white;
+
+                color: #111
+            }
+
+            .item,
+            .note {
+                break-inside: avoid;
+
+                background: white;
+
+                color: #111
+            }
+
+            .signature,
+            pre {
+                background: #f1f4f8;
+
+                color: #111
+            }
+
+            header {
+                background: white;
+
+                color: #111
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">OGYTSCRIPT C++ / NETWORK API DOCUMENTATION</div>
+        <h1>GoPacket Wi-Fi・パケット操作 API 一覧</h1>
+        <p>Go / Windows / C-shared DLL 向けの実装リファレンス</p>
+        <p class="muted">対象: github.com/google/gopacket ・ gopacket/pcap ・ gopacket/layers</p>
+    </header>
+    <main>
+        <div class="note">
+            <strong>重要：</strong>gopacketはWi-Fi接続、切断、SSID変更、電波強度の制御用APIではありません。ネットワークインターフェースから観測できるパケットのキャプチャ、解析、パケット送信などを扱います。通常のWi-Fi接続では他端末のすべての通信を取得できるわけではありません。HTTPSの本文も復号されません。
+        </div>
+        <div class="toolbar"><input id="search" type="search" placeholder="関数名・用途で検索（例: Filter, TCP, DNS）"
+                aria-label="関数を検索"><select id="category" aria-label="カテゴリ">
+                <option value="">すべてのカテゴリ</option>
+                <option>デバイス・開始</option>
+                <option>キャプチャ設定</option>
+                <option>パケット取得</option>
+                <option>解析</option>
+                <option>送信・生成</option>
+                <option>統計・終了</option>
+            </select></div>
+        <p id="count" class="muted small"></p>
+        <div id="cards" class="grid"></div>
+        <h2>基本的な使用例</h2>
+        <p>選択したNpcapデバイスのIPv4/IPv6パケットを読み取る例です。<code>deviceName</code>は <code>pcap.FindAllDevs()</code>
+            で確認した値に置き換えてください。</p>
+        <pre><code>package main
+
+import (
+    "fmt"
+    "log"
+    "time"
+    "github.com/google/gopacket"
+    "github.com/google/gopacket/layers"
+    "github.com/google/gopacket/pcap"
+)
+
+func main() {
+    devices, err := pcap.FindAllDevs()
+    if err != nil { log.Fatal(err) }
+    for _, d := range devices {
+        fmt.Println(d.Name, d.Description)
+    }
+
+    deviceName := `\Device\NPF_{YOUR-ADAPTER-GUID}`
+    handle, err := pcap.OpenLive(deviceName, 65535, false, time.Second)
+    if err != nil { log.Fatal(err) }
+    defer handle.Close()
+
+    if err := handle.SetBPFFilter("ip or ip6"); err != nil {
+        log.Fatal(err)
+    }
+    source := gopacket.NewPacketSource(handle, handle.LinkType())
+    for packet := range source.Packets() {
+        if layer := packet.Layer(layers.LayerTypeIPv4); 
+        layer != nil {
+            ip := layer.(*layers.IPv4)
+            fmt.Printf("%s -> %s (%d bytes)\n", ip.SrcIP, ip.DstIP, len(packet.Data()))
+        }
+    }
+}</code></pre>
+        <h2>DLLへの組み込み</h2>
+        <p>複数の <code>.go</code> ファイルを1つのDLLにする場合は、同一ディレクトリ内のソースを <code>package main</code> に統一し、Cから呼び出す関数に
+            <code>//export</code> を付けます。<code>//export</code> を使用するファイルは <code>import "C"</code> が必要です。
+        </p>
+        <pre><code>go mod init ogyt-network          # 既存のgo.modがない場合のみ
+go get github.com/google/gopacket
+go mod tidy
+go build -buildmode=c-shared -o NetworkAPI.dll .</code></pre>
+        <div class="note"><strong>Windows
+                ARM64の注意：</strong><code>gopacket/pcap</code>にはNpcapのドライバ、ヘッダ、リンク用ライブラリとCGO対応のCコンパイラが必要です。ARM64向けの組み合わせを確認してください。<code>go get</code>だけではビルド要件を満たしません。<code>gopacket</code>単体のデコード機能と<code>gopacket/pcap</code>のネイティブキャプチャ機能は依存条件が異なります。
+        </div>
+        <h2>関連ドキュメント</h2>
+        <p><a href="https://pkg.go.dev/github.com/google/gopacket">gopacket</a> ・ <a
+                href="https://pkg.go.dev/github.com/google/gopacket/pcap">gopacket/pcap</a> ・ <a
+                href="https://pkg.go.dev/github.com/google/gopacket/layers">gopacket/layers</a> ・ <a
+                href="https://npcap.com/">Npcap</a></p>
+        <footer>
+            API名・代表的なシグネチャを学習向けに整理した非公式リファレンスです。すべての公開APIを網羅したものではありません。利用するgopacketバージョンの正式な型定義はpkg.go.devで確認してください。
+        </footer>
+    </main>
+    <script>
+        const entries = [
+            ['デバイス・開始', 'pcap.FindAllDevs', 'func FindAllDevs() ([]pcap.Interface, error)', '利用可能なキャプチャインターフェースを列挙。Name・Description・Addressesを確認できる。'],
+            ['デバイス・開始', 'pcap.OpenLive', 'func OpenLive(device string, snaplen int32, promisc bool, timeout time.Duration) (*pcap.Handle, error)', '指定デバイスでライブキャプチャを開始。promiscは全Wi-Fi通信の取得を保証しない。'],
+            ['デバイス・開始', 'pcap.OpenOffline', 'func OpenOffline(file string) (*pcap.Handle, error)', '保存済みpcapファイルを開き、記録されたパケットを解析する。'],
+            ['デバイス・開始', 'pcap.NewInactiveHandle', 'func NewInactiveHandle(device string) (*pcap.InactiveHandle, error)', 'アクティブ化前のキャプチャ設定を行うためのハンドルを作成。'],
+            ['デバイス・開始', 'InactiveHandle.Activate', 'func (h *InactiveHandle) Activate() (*Handle, error)', '設定済みInactiveHandleを有効化しキャプチャ用Handleを取得。'],
+            ['キャプチャ設定', 'InactiveHandle.SetSnapLen', 'func (h *InactiveHandle) SetSnapLen(n int) error', 'キャプチャするパケットの最大バイト数を指定。'],
+            ['キャプチャ設定', 'InactiveHandle.SetPromisc', 'func (h *InactiveHandle) SetPromisc(p bool) error', 'プロミスキャスモードを要求する。対応可否はデバイス・ドライバに依存。'],
+            ['キャプチャ設定', 'InactiveHandle.SetTimeout', 'func (h *InactiveHandle) SetTimeout(t time.Duration) error', 'キャプチャ読み取りのタイムアウトを設定。'],
+            ['キャプチャ設定', 'InactiveHandle.SetImmediateMode', 'func (h *InactiveHandle) SetImmediateMode(mode bool) error', '可能な環境で即時受信モードを設定。'],
+            ['キャプチャ設定', 'Handle.SetBPFFilter', 'func (h *Handle) SetBPFFilter(expr string) error', 'BPFフィルタを適用。例: tcp、udp port 53、ip or ip6。'],
+            ['キャプチャ設定', 'Handle.CompileBPFFilter', 'func (h *Handle) CompileBPFFilter(expr string) ([]BPFInstruction, error)', 'BPF式をコンパイルして命令列を取得。'],
+            ['パケット取得', 'Handle.ReadPacketData', 'func (h *Handle) ReadPacketData() ([]byte, gopacket.CaptureInfo, error)', 'パケットのバイト列と時刻・長さなどのメタデータを取得。'],
+            ['パケット取得', 'Handle.ZeroCopyReadPacketData', 'func (h *Handle) ZeroCopyReadPacketData() ([]byte, gopacket.CaptureInfo, error)', 'コピーを抑えて読み取る。返却バッファは次回の読み取りで上書きされ得る。'],
+            ['パケット取得', 'gopacket.NewPacketSource', 'func NewPacketSource(src PacketDataSource, decoder Decoder) *PacketSource', 'キャプチャソースからデコード済みパケットを読み出す仕組みを作成。'],
+            ['パケット取得', 'PacketSource.Packets', 'func (p *PacketSource) Packets() chan Packet', 'チャネル経由でパケットを継続的に受信。'],
+            ['パケット取得', 'PacketSource.NextPacket', 'func (p *PacketSource) NextPacket() (Packet, error)', '次の1パケットを同期的に取得。'],
+            ['パケット取得', 'Handle.LinkType', 'func (h *Handle) LinkType() layers.LinkType', 'キャプチャデータのリンク層形式を取得。デコーダ選択に使用。'],
+            ['解析', 'gopacket.NewPacket', 'func NewPacket(data []byte, firstLayerDecoder Decoder, options DecodeOptions) Packet', '生バイト列からプロトコルレイヤーを解析。'],
+            ['解析', 'Packet.Layer', 'func (p Packet) Layer(t LayerType) Layer', 'IPv4・IPv6・TCP・UDP・DNSなど指定レイヤーを取得。'],
+            ['解析', 'Packet.NetworkLayer', 'func (p Packet) NetworkLayer() NetworkLayer', 'IPなどネットワーク層を取得。'],
+            ['解析', 'Packet.TransportLayer', 'func (p Packet) TransportLayer() TransportLayer', 'TCP・UDPなどトランスポート層を取得。'],
+            ['解析', 'Packet.ApplicationLayer', 'func (p Packet) ApplicationLayer() ApplicationLayer', 'アプリケーション層のペイロードを取得できる場合に利用。'],
+            ['解析', 'Packet.Data', 'func (p Packet) Data() []byte', 'パケット全体の生バイト列を取得。'],
+            ['解析', 'Packet.Metadata', 'func (p Packet) Metadata() *PacketMetadata', 'キャプチャ時刻や長さなどのメタデータを参照。'],
+            ['解析', 'Layer.LayerPayload', 'func (l Layer) LayerPayload() []byte', 'レイヤーに続くペイロードを取得。具体的なレイヤー型で利用。'],
+            ['送信・生成', 'gopacket.SerializeLayers', 'func SerializeLayers(buf SerializeBuffer, opts SerializeOptions, layers ...SerializableLayer) error', 'Ethernet/IP/TCP/UDPなどのレイヤーをバイト列へシリアライズ。'],
+            ['送信・生成', 'gopacket.NewSerializeBuffer', 'func NewSerializeBuffer() SerializeBuffer', 'パケット生成用のシリアライズバッファを作成。'],
+            ['送信・生成', 'Handle.WritePacketData', 'func (h *Handle) WritePacketData(data []byte) error', '対応デバイスで生パケットを送信。Wi-Fiの任意802.11フレーム送信を保証しない。'],
+            ['統計・終了', 'Handle.Stats', 'func (h *Handle) Stats() (*pcap.Stats, error)', '受信・ドロップなどキャプチャ統計を取得。'],
+            ['統計・終了', 'Handle.Close', 'func (h *Handle) Close()', 'キャプチャハンドルを閉じてリソースを解放。'],
+            ['統計・終了', 'InactiveHandle.CleanUp', 'func (h *InactiveHandle) CleanUp()', '未アクティブのハンドルのリソースを解放。']
+        ];
+
+        const root = document.getElementById('cards'),
+            search = document.getElementById('search'),
+            category = document.getElementById('category'),
+            count = document.getElementById('count');
+
+        function render() {
+            const q = search.value.toLowerCase().trim(),
+                cat = category.value;
+
+            const filtered = entries.filter(e => (!cat || e[0] === cat) && e.join(' ').toLowerCase().includes(q));
+
+            root.replaceChildren();
+
+            for (const e of filtered) {
+                const card = document.createElement('article');
+
+                card.className = 'item';
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = e[0];
+                const h = document.createElement('h3');
+                h.textContent = e[1];
+                const sig = document.createElement('div');
+                sig.className = 'signature';
+                sig.textContent = e[2];
+                const p = document.createElement('p');
+                p.className = 'muted small';
+                p.textContent = e[3];
+                card.append(tag, h, sig, p);
+                root.append(card)
+            } count.textContent = `${filtered.length} / ${entries.length} 件を表示`;
+
+        } search.addEventListener('input', render);
+        category.addEventListener('change', render);
+        render();
+
+    </script>
+</body>
+
+</html>

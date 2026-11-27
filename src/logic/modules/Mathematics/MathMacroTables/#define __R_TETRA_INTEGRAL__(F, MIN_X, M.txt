@@ -1,0 +1,26 @@
+int __R_TETRA_INTEGRAL__(int F, int MIN_X, int MAX_X,int  MIN_Y,int MAX_Y,int MIN_Z,int MAX_Z,int MIN_W,int MAX_W)
+{
+    double DX = (MAX_X - MIN_X) / 100;
+    double DY = (MAX_Y - MIN_Y) / 100;
+    double DZ = (MAX_Z - MIN_Z) / 100;
+    double DW = (MAX_W - MIN_W) / 100;
+    double RESULT = 0.0;
+    for (int I = 0; I < 100; I++)
+    {
+        for (int J = 0; J < 100; J++)
+        {
+            for (int K = 0; K < 100; K++)
+            {
+                for (int L = 0; L < 100; L++)
+                {
+                    double X = MIN_X + (I + 0.5) * DX;
+                    double Y = MIN_Y + (J + 0.5) * DY;
+                    double Z = MIN_Z + (K + 0.5) * DZ;
+                    double W = MIN_W + (L + 0.5) * DW;
+                    RESULT += F(X, Y, Z, W) * DX * DY * DZ * DW;
+                }
+            }
+        }
+    }
+    return RESULT;
+}

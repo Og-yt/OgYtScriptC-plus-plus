@@ -15,6 +15,7 @@
 #include "../logic/Integration/pythonBridge.hpp"
 // #include "../logic/onClick.hpp"
 
+
 typedef InterpreterLogic::Variables VARIABLE;
 
 class MainWindow : public Gtk::Window
