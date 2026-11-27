@@ -1251,10 +1251,7 @@ namespace Math
 
     namespace Fortran
     {
-        inline bool handle_fortran_math_add()
-        {
-            //
-        }
+        //
     }
 
     const std::string math_re;
