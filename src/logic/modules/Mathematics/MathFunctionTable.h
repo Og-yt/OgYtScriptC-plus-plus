@@ -8,5 +8,6 @@
 #include "C/standarddeviation.h"
 #include "C/mode.h"
 #include "C/quartile.h"
+#include "C/covariance.h"
 
 #endif // MATHFUNCTIONTABLE_H

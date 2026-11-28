@@ -1592,6 +1592,13 @@ private:
                     break;
                 }
             }
+            else if (line.find("MathConvariance") != std::string::npos)
+            {
+                if (!Math::handle_math_covariance(line, double_vars, vars, array_store, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
 
             /**
              *
