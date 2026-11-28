@@ -10,7 +10,7 @@ long double __convariance(int arrX[INT_MAX], int arrY[INT_MAX], int conSize)
         return 0.0;
     }
 
-    double sumX, sumY = 0.0;
+    double sumX = 0.0, sumY = 0.0;
     for (int i = 0; i < conSize; i++)
     {
         sumX += arrX[i];

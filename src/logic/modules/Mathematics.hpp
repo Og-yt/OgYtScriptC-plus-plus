@@ -306,6 +306,20 @@ namespace Math
                 result = module.function(a, b);
                 return true;
             }
+
+            inline bool try_arm64_covariance(long long a, long long b, long long c, long long &result, DWORD &error)
+            {
+                static const ARM64CovarianceModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(a, b, c);
+                return true;
+            }
         }
 
         namespace Integral
@@ -1495,6 +1509,68 @@ namespace Math
                 return true;
 #else
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathQuartile");
+                return false;
+#endif
+            }
+
+            // Invalid call.
+            return false;
+        }
+
+        /**
+         *
+         * @brief ARM64MathCovariance function.
+         *
+         */
+        inline bool handle_arm64_math_covariance(const std::string &line,
+                                                 std::map<std::string, double> &double_vars,
+                                                 std::map<std::string, int> &int_vars,
+                                                 int line_num,
+                                                 std::string &result_text,
+                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                 bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathCovariance()");
+                return false;
+            }
+
+            static const std::regex math_covariance_re(
+                "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+                "ARM64MathCovariance\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
+            std::smatch match;
+
+            if (std::regex_search(line, match, math_covariance_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                std::string c_str = trim(match[4].str());
+                long long a_val, b_val, c_val;
+
+                if (!math_arg_3(double_vars, int_vars, a_str, b_str, c_str, a_val, b_val, c_val, line_num, result_text, buffer, "ARM64MathCovariance", "'a'", "'b'", "'c'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_covariance(a_val, b_val, c_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_covariance.dll", "__arm64_covariance");
+                    return false;
+                }
+
+                if (var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathCovariance");
                 return false;
 #endif
             }
@@ -4750,8 +4826,7 @@ namespace Math
 
         static const std::regex convariance_re(
             "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
-            "MathConvariance\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$"
-        );
+            "MathConvariance\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
         std::smatch match;
 
         if (std::regex_search(line, match, convariance_re))
@@ -4774,8 +4849,8 @@ namespace Math
                 return false;
             }
 
-            int* arrX = new int[arr_size];
-            int* arrY = new int[arr_size];
+            int *arrX = new int[arr_size];
+            int *arrY = new int[arr_size];
 
             for (int i = 0; i < arr_size; i++)
             {
@@ -4789,12 +4864,12 @@ namespace Math
 
             std::vector<double> cov_array;
             cov_array.push_back(static_cast<double>(result));
-            
+
             ArrayVariables::Variable var;
             var.type = "double";
             var.values = cov_array;
             array_store.variables[var_name] = var;
-            
+
             return true;
         }
         return false;
