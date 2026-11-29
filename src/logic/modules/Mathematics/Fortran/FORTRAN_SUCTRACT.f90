@@ -8,6 +8,6 @@ CONTAINS
         REAL(C_FLOAT), INTENT(IN) :: b
         REAL(C_FLOAT) :: answer
 
-        answer = a * b
+        answer = a - b
     END FUNCTION fortran_subtract_func
 END MODULE fortran_subtract_module
