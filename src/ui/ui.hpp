@@ -1641,6 +1641,19 @@ private:
                 }
             }
 
+            /**
+             * 
+             * @brief Fortran Math
+             * 
+             */
+            else if (line.find("F90MathAdd") != std::string::npos)
+            {
+                if (!Math::Fortran::handle_f90_math_add(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
+
             else if (line.find("double") == 0)
             {
                 if (!InterpreterLogic::DOUBLE::handle_double(line, double_vars, vars, lineCount, resultText, buffer))
