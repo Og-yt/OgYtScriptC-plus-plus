@@ -152,4 +152,28 @@ else
 		go build -trimpath -mod=vendor -buildmode=c-shared -o WiFiController/Go/WiFiMonitor.dll ./WiFiController/Go
 endif
 
-.PHONY: all arm64-svd clean run network wifi swift-math
+# Fortran DLLをビルド
+FORTRAN_DIR = src/logic/modules/Mathematics/Fortran
+
+fortran-add: | dll
+	powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(FORTRAN_DIR)/build_fortran_dll.ps1"
+
+# Fortran DLLテスト
+fortran-test: fortran-add
+	gcc -I. -o fortran_add_test.exe $(FORTRAN_DIR)/fortran_add_test.c -L./dll -lfortran_add
+	.\fortran_add_test.exe
+
+# Fortran C言語サンプルをコンパイル
+fortran-sample-c: fortran-add
+	gcc -o fortran_add_caller.exe $(FORTRAN_DIR)/fortran_add_caller.c -L./dll -lfortran_add
+	@echo "Run with: .\fortran_add_caller.exe"
+
+# Fortran C++サンプルをコンパイル
+fortran-sample-cpp: fortran-add
+	g++ -o fortran_add_caller_cpp.exe $(FORTRAN_DIR)/fortran_add_caller_cpp.cpp -L./dll -lfortran_add
+	@echo "Run with: .\fortran_add_caller_cpp.exe"
+
+# Fortranすべてのターゲット
+fortran-all: fortran-add fortran-sample-c fortran-sample-cpp fortran-test
+
+.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-sample-c fortran-sample-cpp fortran-all

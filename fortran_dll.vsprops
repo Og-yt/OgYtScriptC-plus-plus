@@ -1,0 +1,21 @@
+; Visual Studio property sheet for Fortran DLL integration
+; Usage: Add this file to your Visual Studio project
+
+[Directories]
+; Add the DLL directory to library paths
+LibPath=$(ProjectDir)dll\
+
+[Library]
+; Link against the Fortran DLL
+LibName=fortran_add.lib
+
+[Include]
+; Add header search path
+IncludeDir=$(ProjectDir)
+
+[Build]
+; Command to build the Fortran DLL
+PreBuildCommand=powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)src\logic\modules\Mathematics\Fortran\build_fortran_dll.ps1"
+
+; Clean DLL before rebuild
+PreCleanCommand=cd $(ProjectDir) && if exist dll\fortran_add.dll del dll\fortran_add.dll
