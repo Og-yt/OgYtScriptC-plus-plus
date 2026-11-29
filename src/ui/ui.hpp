@@ -142,6 +142,9 @@ private:
         auto x86_64_asm = buffer->create_tag("asmv");
         x86_64_asm->property_foreground() = "#ff00e6";
 
+        auto __f90_math = buffer->create_tag("__f90_math");
+        __f90_math->property_foreground() = "#5100ff";
+
         // エラー背景用のタグ (暗めの赤)
         auto tag_error = buffer->create_tag("error_bg");
         tag_error->property_background() = "#4b1818";
@@ -209,6 +212,9 @@ private:
         // x86-64 Assembly
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient)\\b");
 
+        // fortran 
+        std::regex __f90_math_re("\\b(F90MathAdd)\\b");
+
         /* time関連 & 国コード(3桁)  */
         std::regex time_re("\\b(CurrentTime|CurrentWorldTime)\\b");
         std::regex country_code_re("\\b(MID|NIU|ASM|USA_HL|COK_RAR|PYF|USA_ANC|GMD|USA_LOS|PCN|USA_CAM|USA_CHI|ECW|USA_NEW|EASTER|USA_CAR|BMU|ARG|SGS|CPV|CIV|GBR|ITA|GRC|KEN|RUS_MOS|IRQ|UAE|PAK|BGD|IDN|CHN|JPN|GUM|RUS_SAK|NRU)\\b");
@@ -251,6 +257,7 @@ private:
         apply_style(desk_ctrl_re, "special");
         apply_style(assembly_net_re, "special");
         apply_style(file_re, "special");
+        apply_style(__f90_math_re, "__f90_math");
 
         // 型の後に続く変数名をハイライト (キャプチャグループ 2 を使用)
         auto decl_begin = std::sregex_iterator(raw_text.begin(), raw_text.end(), var_decl_re);

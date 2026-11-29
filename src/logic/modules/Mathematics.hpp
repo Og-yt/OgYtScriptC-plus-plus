@@ -21,6 +21,8 @@
 
 #include "Mathematics/MathSwiftModule.h"
 
+#include "Mathematics/FortranModule.h"
+
 // Helper to trim whitespace from a string
 inline STEXT trim(CTEXT &s)
 {
@@ -1709,7 +1711,37 @@ namespace Math
                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
                                         bool is_imported)
         {
-            //
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathAdd()");
+                return false;
+            }
+
+            static const std::regex f90_add_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAdd\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, f90_add_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                long long a_val, b_val;
+
+                if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "F90MathAdd", "'a'", "'b'"))
+                {
+                    return false;
+                }
+
+                float result = __f90__::__f90_add(a_val, b_val);
+
+                double_vars[var_name] = result;
+
+                return true;
+            }
+
+            return false;
         }
     }
 
