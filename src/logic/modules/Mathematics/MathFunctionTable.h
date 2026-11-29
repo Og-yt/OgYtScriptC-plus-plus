@@ -9,5 +9,6 @@
 #include "C/mode.h"
 #include "C/quartile.h"
 #include "C/covariance.h"
+#include "C/correlationcoefficient.h"
 
 #endif // MATHFUNCTIONTABLE_H

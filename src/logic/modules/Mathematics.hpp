@@ -310,14 +310,14 @@ namespace Math
             inline bool try_arm64_covariance(long long a, long long b, long long c, long long &result, DWORD &error)
             {
                 static const ARM64CovarianceModule module;
-                if (module.function == nullptr)
+                if (module.function1 == nullptr)
                 {
                     error = module.error;
 
                     return false;
                 }
 
-                result = module.function(a, b, c);
+                result = module.function1(a, b, c);
                 return true;
             }
         }
@@ -1625,7 +1625,18 @@ namespace Math
 
     namespace Fortran
     {
-        //
+        inline bool handle_f90_math_add()
+        {
+            //
+        }
+    }
+
+    namespace COBOL
+    {
+        inline bool handle_COB_math_add()
+        {
+            //
+        }
     }
 
     const std::string math_re;
@@ -4872,6 +4883,79 @@ namespace Math
 
             return true;
         }
+        return false;
+    }
+
+    /**
+     * 
+     * @brief MathCorrelationCoefficient function.
+     * 
+     */
+    inline bool handle_math_correlation_coefficient(const std::string &line,
+                                                    std::map<std::string, double> &double_vars,
+                                                    std::map<std::string, int> &int_vars,
+                                                    ArrayVariables::Store &array_store,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathCorrelationCoefficient()");
+            return false;
+        }
+
+        static const std::regex correlation_coefficient_re(
+            "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+            "MathCorrelationCoefficient\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, correlation_coefficient_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            std::string c_str = trim(match[4].str());
+            long long a_val, b_val, c_val;
+
+            if (!math_arg_3(double_vars, int_vars, a_str, b_str, c_str, a_val, b_val, c_val, line_num, result_text, buffer, "MathConvariance", "'a'", "'b'", "'c'"))
+            {
+                return false;
+            }
+
+            int arr_size = static_cast<int>(c_val);
+            if (arr_size <= 0)
+            {
+                result_text = "Error: Invalid array size for MathConvariance";
+                return false;
+            }
+
+            int *arrX = new int[arr_size];
+            int *arrY = new int[arr_size];
+
+            for (int i = 0; i < arr_size; i++)
+            {
+                arrX[i] = static_cast<int>(a_val + i);
+                arrY[i] = static_cast<int>(b_val + i);
+            }
+
+            long double result = __convariance(arrX, arrY, arr_size);
+            delete[] arrX;
+            delete[] arrY;
+
+            std::vector<double> cov_array;
+            cov_array.push_back(static_cast<double>(result));
+
+            ArrayVariables::Variable var;
+            var.type = "double";
+            var.values = cov_array;
+            array_store.variables[var_name] = var;
+
+            return true;
+        }
+
         return false;
     }
 
