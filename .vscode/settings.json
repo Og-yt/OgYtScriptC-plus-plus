@@ -16,5 +16,18 @@
       "strings": false
     },
     "editor.suggestOnTriggerCharacters": true
-  }
+  },
+  "[fortran]": {
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true
+  },
+  "fortran.provide.autocomplete": "fortls",
+  "fortran.fortls.path": "fortls",
+  "fortran.fortls.directories": [
+    "src/logic/modules/Mathematics/Fortran"
+  ]
 }

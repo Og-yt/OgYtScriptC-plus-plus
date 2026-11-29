@@ -1,1 +1,26 @@
 # OgYtScriptC++ Fortran Mathematics modules
+
+The main application links `FORTRAN_ADD.f90` as an architecture-specific
+object. The default ARM64 build uses MSYS2 clangarm64 Flang
+(`C:\msys64\clangarm64\bin\flang.exe`); `ARCH=x86_64` uses `gfortran`.
+The compiler must match the application's architecture. The separate
+`fortran-add` target builds a DLL and is not required by the main application.
+
+## Generate a C-callable Fortran function
+
+From the repository root, run:
+
+```powershell
+python Scripts\generate_fortran_function.py `
+  --name multiply `
+  --arguments a,b `
+  --expression "a * b" `
+  --output src\logic\modules\Mathematics\Fortran\FORTRAN_MULTIPLY.f90
+```
+
+The generator creates `FORTRAN_MULTIPLY.f90` and the matching
+`FORTRAN_MULTIPLY.h`. The exported C function is `fortran_multiply_func` and
+takes pointers to `float`, matching the existing Fortran C interface. Output
+files are not overwritten unless `--force` is specified. Compile the generated
+source with the same architecture-matched compiler used for the application.
+For a function with no arguments, pass `--arguments=`.

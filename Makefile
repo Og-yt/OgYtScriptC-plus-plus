@@ -4,6 +4,8 @@ ifeq ($(ARCH),arm64)
 MSYS2_PREFIX = C:/msys64/clangarm64
 CXX = $(MSYS2_PREFIX)/bin/clang++.exe
 CC = $(MSYS2_PREFIX)/bin/clang.exe
+FC = $(MSYS2_PREFIX)/bin/flang.exe
+FORTRAN_MODULE_FLAGS = -module-dir dll
 PKG_CONFIG = $(MSYS2_PREFIX)/bin/pkg-config.exe
 export PKG_CONFIG_PATH := $(MSYS2_PREFIX)/lib/pkgconfig;$(MSYS2_PREFIX)/share/pkgconfig
 ASM_SRCS = src/logic/modules/Mathematics/aarch64.S \
@@ -19,6 +21,8 @@ else ifeq ($(ARCH),x86_64)
 export PKG_CONFIG_PATH := C:/msys64/mingw64/lib/pkgconfig;C:/msys64/mingw64/share/pkgconfig
 CXX = g++
 CC = gcc
+FC = gfortran
+FORTRAN_MODULE_FLAGS = -J dll
 PKG_CONFIG = pkg-config
 RPC_CFLAGS =
 ASM_SRCS = src/logic/modules/Mathematics/x86-64.ASM \
@@ -59,7 +63,9 @@ SRCS = main.cpp \
 ASM_OBJS = $(patsubst %.ASM,%.o,$(filter %.ASM,$(ASM_SRCS))) \
 	   $(patsubst %.asm,%.o,$(filter %.asm,$(ASM_SRCS))) \
 	   $(patsubst %.S,%.o,$(filter %.S,$(ASM_SRCS)))
-OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ)
+FORTRAN_DIR = src/logic/modules/Mathematics/Fortran
+FORTRAN_ADD_OBJ = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o
+OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_ADD_OBJ)
 
 ifeq ($(OS),Windows_NT)
 RM = cmd /C del /Q /F
@@ -105,6 +111,9 @@ $(SRCS:.cpp=.$(ARCH).o): $(RPC_HEADER)
 
 $(RPC_SERVER_STUB_OBJ): $(RPC_SERVER_STUB) $(RPC_HEADER)
 	$(CC) $(RPC_CFLAGS) -Isrc/logic/modules/WindowsAPIs/ServiceInterfacesController -c $< -o $@
+
+$(FORTRAN_ADD_OBJ): $(FORTRAN_DIR)/FORTRAN_ADD.f90 | dll
+	$(FC) $(FORTRAN_MODULE_FLAGS) -c $< -o $@
 
 # 個別のコンパイルルール
 %.arm64.o: %.cpp
@@ -153,8 +162,6 @@ else
 endif
 
 # Fortran DLLをビルド
-FORTRAN_DIR = src/logic/modules/Mathematics/Fortran
-
 fortran-add: | dll
 	powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(FORTRAN_DIR)/build_fortran_dll.ps1"
 
