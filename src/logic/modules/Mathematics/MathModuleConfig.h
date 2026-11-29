@@ -59,5 +59,6 @@ inline HMODULE LoadMathModuleDll(const char *dll_name)
 #include "MathModules/ARM64Move.h"
 #include "MathModules/ARM64Quartile.h"
 #include "MathModules/ARM64Covariance.h"
+#include "MathModules/ARM64CorrelationCoefficient.h"
 
 #endif // MATHMODULECONFIG_H
