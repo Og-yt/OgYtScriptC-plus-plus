@@ -1701,7 +1701,13 @@ namespace Math
 
     namespace Fortran
     {
-        inline bool handle_f90_math_add()
+        inline bool handle_f90_math_add(const std::string &line,
+                                        std::map<std::string, double> &double_vars,
+                                        std::map<std::string, int> &int_vars,
+                                        int line_num,
+                                        std::string &result_text,
+                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                        bool is_imported)
         {
             //
         }
