@@ -9,6 +9,26 @@ namespace __f90__
     {
         return fortran_add_func(&a, &b);
     }
+
+    static float __f90_sub(float a, float b)
+    {
+        return fortran_subtract_func(&a, &b);
+    }
+
+    static float __f90_product(float a, float b)
+    {
+        return fortran_product_func(&a, &b);
+    }
+
+    static float __f90_quotient_func(float a, float b);
+    {
+        return fortran_quotient_func(&a &b);
+    }
+
+    static float __f90_power_func(float a, float b)
+    {
+        return fortran_power_func(&a, &b);
+    }
 }
 
 #endif // FORTRANADD_H

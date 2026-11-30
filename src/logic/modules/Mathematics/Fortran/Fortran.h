@@ -1,0 +1,18 @@
+#ifndef FORTRAN_H
+#define FORTRAN_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+float fortran_add_func(float *a, float *b);
+float fortran_subtract_func(float *a, float *b);
+float fortran_product_func(float *a, float *b);
+float fortran_quotient_func(float *a, float *b);
+float fortran_power_func(float *a, float *b);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // FORTRAN_H

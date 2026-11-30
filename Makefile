@@ -64,8 +64,9 @@ ASM_OBJS = $(patsubst %.ASM,%.o,$(filter %.ASM,$(ASM_SRCS))) \
 	   $(patsubst %.asm,%.o,$(filter %.asm,$(ASM_SRCS))) \
 	   $(patsubst %.S,%.o,$(filter %.S,$(ASM_SRCS)))
 FORTRAN_DIR = src/logic/modules/Mathematics/Fortran
-FORTRAN_ADD_OBJ = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o
-OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_ADD_OBJ)
+FORTRAN_OBJS = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o \
+               $(FORTRAN_DIR)/FORTRAN_POWER.$(ARCH).o
+OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_OBJS)
 
 ifeq ($(OS),Windows_NT)
 RM = cmd /C del /Q /F
@@ -112,7 +113,7 @@ $(SRCS:.cpp=.$(ARCH).o): $(RPC_HEADER)
 $(RPC_SERVER_STUB_OBJ): $(RPC_SERVER_STUB) $(RPC_HEADER)
 	$(CC) $(RPC_CFLAGS) -Isrc/logic/modules/WindowsAPIs/ServiceInterfacesController -c $< -o $@
 
-$(FORTRAN_ADD_OBJ): $(FORTRAN_DIR)/FORTRAN_ADD.f90 | dll
+$(FORTRAN_DIR)/%.$(ARCH).o: $(FORTRAN_DIR)/%.f90 | dll
 	$(FC) $(FORTRAN_MODULE_FLAGS) -c $< -o $@
 
 # 個別のコンパイルルール
