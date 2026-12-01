@@ -1788,6 +1788,52 @@ namespace Math
 
             return false;
         }
+
+        /**
+         * 
+         * @brief F90MathProduct function
+         * 
+         */
+        inline bool handle_f90_math_product(const std::string &line,
+                                            std::map<std::string, double> &double_vars,
+                                            std::map<std::string, int> &int_vars,
+                                            int line_num,
+                                            std::string &result_text,
+                                            Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                            bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathProduct()");
+                return false;
+            }
+
+            static const std::regex f90_math_product_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathProduct\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, f90_math_product_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = match[2].str();
+                std::string b_str = match[3].str();
+                long long a_val, b_val;
+
+                if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "F90MathProduct", "'a'", "'b'"))
+                {
+                    return false;
+                }
+
+                float result = __f90__::__f90_product(a_val, b_val);
+                
+                double_vars[var_name] = result;
+
+                return true;
+            }
+
+            return false;
+        }
     }
 
     namespace COBOL

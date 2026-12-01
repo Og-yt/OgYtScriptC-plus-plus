@@ -66,6 +66,7 @@ ASM_OBJS = $(patsubst %.ASM,%.o,$(filter %.ASM,$(ASM_SRCS))) \
 FORTRAN_DIR = src/logic/modules/Mathematics/Fortran
 FORTRAN_OBJS = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o \
                $(FORTRAN_DIR)/FORTRAN_SUCTRACT.$(ARCH).o \
+			   $(FORTRAN_DIR)/FORTRAN_MULTIPLY.$(ARCH).o \
                $(FORTRAN_DIR)/FORTRAN_POWER.$(ARCH).o
 OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_OBJS)
 

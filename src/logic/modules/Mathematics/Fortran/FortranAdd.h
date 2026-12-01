@@ -17,7 +17,7 @@ namespace __f90__
 
     static float __f90_product(float a, float b)
     {
-        return fortran_product_func(&a, &b);
+        return fortran_multiply_func(&a, &b);
     }
 
     static float __f90_quotient_func(float a, float b)
