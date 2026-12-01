@@ -39,6 +39,11 @@ namespace __f90__
     {
         return fortran_cos_func(&a);
     }
+
+    static float __f90_tan_func(float a)
+    {
+        return fortran_tan_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H
