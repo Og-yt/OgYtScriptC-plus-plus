@@ -5,6 +5,7 @@
 /dll/fortran_add_module.mod
 /dll/fortran_power_module.mod
 /dll/fortran_subtract_module.mod
+/dll/fortran_linear_equation_module.mod
 __pycache__/
 /build/
 src/logic/modules/ServiceInterfaces/MyInterface.h

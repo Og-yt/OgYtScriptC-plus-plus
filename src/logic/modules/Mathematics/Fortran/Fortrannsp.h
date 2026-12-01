@@ -44,6 +44,11 @@ namespace __f90__
     {
         return fortran_tan_func(&a);
     }
+
+    static float __f90_linear_equation_func(float a, float b, float c, float d)
+    {
+        return fortran_linear_equation_func(&a, &b, &c, &d);
+    }
 }
 
 #endif // FORTRANADD_H

@@ -2065,6 +2065,55 @@ namespace Math
             MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathTan");
             return false;
         }
+
+        /**
+         * 
+         * @brief F90MathLinearEquation function
+         * 
+         */
+        inline bool handle_f90_math_linear_equation(const std::string &line,
+                                               std::map<std::string, double> &double_vars,
+                                               std::map<std::string, int> &int_vars,
+                                               int line_num,
+                                               std::string &result_text,
+                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                               bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathLinearEquation()");
+                return false;
+            }
+
+            static const std::regex f90_math_linear_equation_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLinearEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, f90_math_linear_equation_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                std::string c_str = trim(match[4].str());
+                std::string d_str = trim(match[5].str());
+                long long a_val, b_val, c_val, d_val;
+
+                if (!math_arg_4(double_vars, int_vars, a_str, b_str, c_str, d_str, a_val, b_val, c_val, d_val, line_num, result_text, buffer, "F90MathLinearEquation", "'a'", "'b'", "'c'", "'d'"))
+                {
+                    return false;
+                }
+
+                float result = __f90__::__f90_linear_equation_func(a_val, b_val, c_val, d_val);
+
+                double_vars[var_name] = result;
+
+                return true;
+            }
+
+            MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathLinearEquation");
+            return false;
+        }
     }
 
     namespace COBOL

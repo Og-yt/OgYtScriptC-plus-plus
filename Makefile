@@ -71,7 +71,8 @@ FORTRAN_OBJS = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o \
                $(FORTRAN_DIR)/FORTRAN_POWER.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_SIN.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_COS.$(ARCH).o \
-			   $(FORTRAN_DIR)/FORTRAN_TAN.$(ARCH).o 
+			   $(FORTRAN_DIR)/FORTRAN_TAN.$(ARCH).o \
+               $(FORTRAN_DIR)/FORTRAN_LINEAR_EQUATION.$(ARCH).o
 OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_OBJS)
 
 ifeq ($(OS),Windows_NT)
@@ -181,6 +182,10 @@ fortran-math-handler-test: $(FORTRAN_OBJS)
 	$(CXX) $(CXXFLAGS) -I. -o fortran_math_handler_test.exe $(FORTRAN_DIR)/fortran_math_handler_test.cpp $(FORTRAN_OBJS) $(LIBS)
 	.\fortran_math_handler_test.exe
 
+fortran-linear-equation-test: $(FORTRAN_DIR)/FORTRAN_LINEAR_EQUATION.$(ARCH).o
+	$(CC) -I$(FORTRAN_DIR) -o fortran_linear_equation_test.exe $(FORTRAN_DIR)/fortran_linear_equation_test.c $<
+	.\fortran_linear_equation_test.exe
+
 # Fortran C言語サンプルをコンパイル
 fortran-sample-c: fortran-add
 	gcc -o fortran_add_caller.exe $(FORTRAN_DIR)/fortran_add_caller.c -L./dll -lfortran_add
@@ -194,4 +199,4 @@ fortran-sample-cpp: fortran-add
 # Fortranすべてのターゲット
 fortran-all: fortran-add fortran-sample-c fortran-sample-cpp fortran-test
 
-.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-sample-c fortran-sample-cpp fortran-all
+.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-linear-equation-test fortran-sample-c fortran-sample-cpp fortran-all

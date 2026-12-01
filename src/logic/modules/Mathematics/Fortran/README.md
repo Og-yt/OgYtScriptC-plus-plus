@@ -17,6 +17,13 @@ double sine = F90MathSin(0.5);
 
 Run `mingw32-make fortran-math-handler-test` to test their argument handling.
 
+`fortran_linear_equation_func` solves `a*x + d = c*x + b` using
+`(b - d) / (a - c)`, following the existing linear-equation convention.
+Its C interface in `Fortran.h` takes pointers to four `float` values and
+returns a `float`. When `a == c`, it returns a quiet NaN for both no solution
+and infinitely many solutions. Run `mingw32-make fortran-linear-equation-test`
+to verify it.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
