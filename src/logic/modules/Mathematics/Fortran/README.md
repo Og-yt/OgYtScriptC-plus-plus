@@ -1,7 +1,7 @@
 # OgYtScriptC++ Fortran Mathematics modules
 
-The main application links `FORTRAN_ADD.f90` and `FORTRAN_POWER.f90` as
-architecture-specific objects. The default ARM64 build uses MSYS2 clangarm64 Flang
+The main application links `FORTRAN_ADD.f90`, `FORTRAN_SUCTRACT.f90` (subtraction),
+and `FORTRAN_POWER.f90` as architecture-specific objects. The default ARM64 build uses MSYS2 clangarm64 Flang
 (`C:\msys64\clangarm64\bin\flang.exe`); `ARCH=x86_64` uses `gfortran`.
 The compiler must match the application's architecture. The separate
 `fortran-add` target builds a DLL and is not required by the main application.
