@@ -29,6 +29,11 @@ namespace __f90__
     {
         return fortran_power_func(&a, &b);
     }
+
+    static float __f90_sin_func(float a)
+    {
+        return fortran_sin_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H

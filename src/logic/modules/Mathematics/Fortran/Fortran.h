@@ -10,6 +10,7 @@ float fortran_subtract_func(float *a, float *b);
 float fortran_multiply_func(float *a, float *b);
 float fortran_quotient_func(float *a, float *b);
 float fortran_power_func(float *a, float *b);
+float fortran_sin_func(float *a);
 
 #ifdef __cplusplus
 }
