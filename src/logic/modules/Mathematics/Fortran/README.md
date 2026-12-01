@@ -6,6 +6,17 @@ and `FORTRAN_POWER.f90` as architecture-specific objects. The default ARM64 buil
 The compiler must match the application's architecture. The separate
 `fortran-add` target builds a DLL and is not required by the main application.
 
+`F90MathPower` and `F90MathSin` accept integer or floating-point arguments;
+the Fortran functions calculate using single-precision floats. `F90MathSin`
+takes an angle in radians. For example:
+
+```text
+double root = F90MathPower(9, 0.5);
+double sine = F90MathSin(0.5);
+```
+
+Run `mingw32-make fortran-math-handler-test` to test their argument handling.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
