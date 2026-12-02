@@ -17,6 +17,7 @@ float fortran_asin_func(float *a);
 float fortran_acos_func(float *a);
 float fortran_atan_func(float *a);
 float fortran_linear_equation_func(float *a, float *b, float *c, float *d);
+float fortran_3power(float *a, float *b, float *c);
 
 #ifdef __cplusplus
 }

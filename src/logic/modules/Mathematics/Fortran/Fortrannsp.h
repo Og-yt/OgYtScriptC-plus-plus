@@ -64,6 +64,11 @@ namespace __f90__
     {
         return fortran_linear_equation_func(&a, &b, &c, &d);
     }
+
+    static float __f90_3power(float a, float b, float c)
+    {
+        return fortran_3power(&a, &b, &c);
+    }
 }
 
 #endif // FORTRANADD_H
