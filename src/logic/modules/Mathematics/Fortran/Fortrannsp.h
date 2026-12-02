@@ -94,6 +94,11 @@ namespace __f90__
     {
         return fortran_gamma_func(&a);
     }
+
+    static float __f90_aimag(float a)
+    {
+        return fortran_aimag_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H

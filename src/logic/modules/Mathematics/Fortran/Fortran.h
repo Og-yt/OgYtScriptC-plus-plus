@@ -24,6 +24,7 @@ float fortran_exp_func(float *a);
 float fortran_log_func(float *a);
 float fortran_log10_func(float *a);
 float fortran_gamma_func(float *a);
+float fortran_aimag_func(float *a);
 
 #ifdef __cplusplus
 }

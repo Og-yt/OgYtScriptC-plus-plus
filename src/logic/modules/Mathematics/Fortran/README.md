@@ -24,6 +24,10 @@ returns a `float`. When `a == c`, it returns a quiet NaN for both no solution
 and infinitely many solutions. Run `mingw32-make fortran-linear-equation-test`
 to verify it.
 
+`fortran_aimag_func` returns the imaginary part of a `complex(C_FLOAT_COMPLEX)`
+argument. Its C interface accepts a pointer to `float _Complex` and returns
+`float`; run `mingw32-make fortran-aimag-test` to test it.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
