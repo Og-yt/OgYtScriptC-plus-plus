@@ -89,6 +89,11 @@ namespace __f90__
     {
         return fortran_log10_func(&a);
     }
+
+    static float __f90_gamma(float a)
+    {
+        return fortran_gamma_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H
