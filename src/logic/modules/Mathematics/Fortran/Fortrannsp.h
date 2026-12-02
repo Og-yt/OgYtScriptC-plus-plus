@@ -74,6 +74,11 @@ namespace __f90__
     {
         return fortran_sqrt(&a);
     }
+
+    static float __f90_exp(float a)
+    {
+        return fortran_exp_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H

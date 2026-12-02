@@ -20,6 +20,7 @@ float fortran_linear_equation_func(float *a, float *b, float *c, float *d);
 float fortran_3power_func(float *a, float *b, float *c);
 
 float fortran_sqrt(float *a);
+float fortran_exp_func(float *a);
 
 #ifdef __cplusplus
 }
