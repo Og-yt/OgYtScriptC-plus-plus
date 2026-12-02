@@ -13,6 +13,7 @@ float fortran_power_func(float *a, float *b);
 float fortran_sin_func(float *a);
 float fortran_cos_func(float *a);
 float fortran_tan_func(float *a);
+float fortran_asin_func(float *a);
 float fortran_linear_equation_func(float *a, float *b, float *c, float *d);
 
 #ifdef __cplusplus

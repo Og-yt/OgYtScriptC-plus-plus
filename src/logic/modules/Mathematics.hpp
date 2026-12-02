@@ -2114,6 +2114,52 @@ namespace Math
             MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathLinearEquation");
             return false;
         }
+
+        /**
+         * 
+         * @brief F90MathAsin function
+         * 
+         */
+        inline bool handle_f90_math_asin(const std::string &line,
+                                         std::map<std::string, double> &double_vars,
+                                         std::map<std::string, int> &int_vars,
+                                         int line_num,
+                                         std::string &result_text,
+                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                         bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathAsin()");
+                return false;
+            }
+
+            static const std::regex f90_math_asin_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAsin\\s*\\(\\s*([^;]+)\\s*\\);"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, f90_math_asin_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                long long a_val;
+
+                if (!math_arg_1(double_vars, int_vars, a_str, a_val, line_num, result_text, buffer, "F90MathAsin", "'a'"))
+                {
+                    return false;
+                }
+
+                float result = __f90__::__f90_asin_func(a_val);
+
+                double_vars[var_name] = result;
+
+                return true;
+            }
+
+            MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathAsin");
+            return false;
+        }
     }
 
     namespace COBOL
