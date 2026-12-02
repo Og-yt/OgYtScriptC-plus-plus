@@ -213,7 +213,7 @@ private:
         std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient)\\b");
 
         // fortran 
-        std::regex __f90_math_re("\\b(F90MathAdd|F90MathSub|F90MathProduct|F90MathQuotient|F90MathPower|F90MathSin|F90MathCos|F90MathTan|F90MathLinearEquation|F90MathAsin|F90MathAcos)\\b");
+        std::regex __f90_math_re("\\b(F90MathAdd|F90MathSub|F90MathProduct|F90MathQuotient|F90MathPower|F90MathSin|F90MathCos|F90MathTan|F90MathLinearEquation|F90MathAsin|F90MathAcos|F90MathAtan)\\b");
 
         /* time関連 & 国コード(3桁)  */
         std::regex time_re("\\b(CurrentTime|CurrentWorldTime)\\b");
@@ -1077,6 +1077,13 @@ private:
             else if (line.find("F90MathAcos") != std::string::npos)
             {
                 if (!Math::Fortran::handle_f90_math_acos(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("F90MathAtan") != std::string::npos)
+            {
+                if (!Math::Fortran::handle_f90_math_atan(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
                 {
                     break;
                 }
