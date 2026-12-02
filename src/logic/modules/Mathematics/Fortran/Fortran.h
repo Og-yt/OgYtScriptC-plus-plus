@@ -22,6 +22,7 @@ float fortran_3power_func(float *a, float *b, float *c);
 float fortran_sqrt(float *a);
 float fortran_exp_func(float *a);
 float fortran_log_func(float *a);
+float fortran_log10_func(float *a);
 
 #ifdef __cplusplus
 }
