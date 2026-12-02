@@ -79,6 +79,11 @@ namespace __f90__
     {
         return fortran_exp_func(&a);
     }
+
+    static float __f90_log(float a)
+    {
+        return fortran_log_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H
