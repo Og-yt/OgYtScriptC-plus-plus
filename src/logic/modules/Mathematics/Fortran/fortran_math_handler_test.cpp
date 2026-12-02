@@ -16,7 +16,9 @@ int main()
         !Math::Fortran::handle_f90_math_sin("double s = F90MathSin(fraction);", doubles, ints, 1, errors, buffer, true) ||
         std::abs(doubles.at("s") - std::sin(0.5)) > 1e-5 ||
         !Math::Fortran::handle_f90_math_sin("double t = F90MathSin(0);", doubles, ints, 1, errors, buffer, true) ||
-        doubles.at("t") != 0.0)
+        doubles.at("t") != 0.0 ||
+        !Math::Fortran::handle_f90_math_3power("double cube = F90Math3Power(2, 3, 2);", doubles, ints, 1, errors, buffer, true) ||
+        std::abs(doubles.at("cube") - 512.0) > 1e-5)
     {
         std::cerr << "Numeric handler check failed: " << errors << "\n";
         return 1;

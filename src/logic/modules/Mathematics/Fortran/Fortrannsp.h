@@ -67,7 +67,12 @@ namespace __f90__
 
     static float __f90_3power(float a, float b, float c)
     {
-        return fortran_3power(&a, &b, &c);
+        return fortran_3power_func(&a, &b, &c);
+    }
+
+    static float __f90_sqrt(float a)
+    {
+        return fortran_sqrt(&a);
     }
 }
 
