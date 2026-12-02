@@ -17,6 +17,15 @@ float fortran_asin_func(float *a);
 float fortran_acos_func(float *a);
 float fortran_atan_func(float *a);
 float fortran_linear_equation_func(float *a, float *b, float *c, float *d);
+enum {
+    FORTRAN_QUADRATIC_TWO_ROOTS = 0,
+    FORTRAN_QUADRATIC_DOUBLE_ROOT = 1,
+    FORTRAN_QUADRATIC_NO_REAL_ROOTS = 2,
+    FORTRAN_QUADRATIC_NOT_QUADRATIC = 3,
+    FORTRAN_QUADRATIC_NONFINITE_INPUT = 4,
+    FORTRAN_QUADRATIC_ROOT_OUT_OF_RANGE = 5
+};
+int fortran_quadratic_equation_func(const float *a, const float *b, const float *c, float *root1, float *root2);
 float fortran_3power_func(float *a, float *b, float *c);
 
 float fortran_sqrt(float *a);

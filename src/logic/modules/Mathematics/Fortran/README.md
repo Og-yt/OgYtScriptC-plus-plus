@@ -28,6 +28,18 @@ to verify it.
 argument. Its C interface accepts a pointer to `float _Complex` and returns
 `float`; run `mingw32-make fortran-aimag-test` to test it.
 
+`fortran_quadratic_equation_func` solves `a*x*x + b*x + c = 0` for real
+roots. Its C interface is declared in `Fortran.h`: three input `float` pointers,
+two distinct output `float` pointers, and an `int` status. Roots are ordered
+from smallest to largest. `FORTRAN_QUADRATIC_TWO_ROOTS` and
+`FORTRAN_QUADRATIC_DOUBLE_ROOT` indicate success (both outputs are equal for
+a double root). Other statuses distinguish no real roots, `a == 0`, non-finite
+input, and roots outside the `float` range; both outputs are NaN in these cases.
+Coefficients and outputs must not alias. Computation uses double-precision
+intermediates, then rounds the roots to `float`.
+Run `mingw32-make fortran-quadratic-equation-test` to test it. This function
+is not yet exposed as an OgYtScript language function.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
