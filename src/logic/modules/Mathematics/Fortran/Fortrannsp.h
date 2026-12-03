@@ -114,6 +114,11 @@ namespace __f90__
     {
         return fortran_integral_func(&a, &b, &n);
     }
+
+    static double __f90_double_integral(double a, double b, double c, double d, int n)
+    {
+        return fortran_double_integral_func(&a, &b, &c, &d, &n);
+    }
 }
 
 #endif // FORTRANADD_H
