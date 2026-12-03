@@ -70,6 +70,11 @@ namespace __f90__
         return fortran_quadratic_equation_func(&a, &b, &c, &r1, &r2);
     }
 
+    static double __f90_cubic_equation_func(double a, double b, double c, double d, double x, double root, int iterations)
+    {
+        return fortran_cubic_equation_func(&a, &b, &c, &d, &x, &root, &iterations);
+    }
+
     static float __f90_3power(float a, float b, float c)
     {
         return fortran_3power_func(&a, &b, &c);

@@ -8,6 +8,7 @@
 /dll/fortran_linear_equation_module.mod
 /dll/fortran_aimag_module.mod
 /dll/fortran_quadratic_equation_module.mod
+/dll/fortran_cubic_equation_module.mod
 __pycache__/
 /build/
 src/logic/modules/ServiceInterfaces/MyInterface.h

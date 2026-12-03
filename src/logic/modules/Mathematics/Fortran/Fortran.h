@@ -26,6 +26,13 @@ enum {
     FORTRAN_QUADRATIC_ROOT_OUT_OF_RANGE = 5
 };
 int fortran_quadratic_equation_func(const float *a, const float *b, const float *c, float *root1, float *root2);
+enum {
+    FORTRAN_CUBIC_CONVERGED = 0,
+    FORTRAN_CUBIC_SMALL_DERIVATIVE = 1,
+    FORTRAN_CUBIC_NOT_CONVERGED = 2,
+    FORTRAN_CUBIC_NONFINITE = 3
+};
+int fortran_cubic_equation_func(const double *a, const double *b, const double *c, const double *d, const double *initial_x, double *root, int *iterations);
 float fortran_3power_func(float *a, float *b, float *c);
 
 float fortran_sqrt(float *a);

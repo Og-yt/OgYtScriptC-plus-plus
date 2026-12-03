@@ -40,6 +40,17 @@ intermediates, then rounds the roots to `float`.
 Run `mingw32-make fortran-quadratic-equation-test` to test it. This function
 is not yet exposed as an OgYtScript language function.
 
+`fortran_cubic_equation_func` applies Newton's method to
+`a*x^3 + b*x^2 + c*x + d = 0`, starting at `initial_x`. Its C interface in
+`Fortran.h` takes pointers to five `double` inputs and writes the current
+`double` estimate and the number of completed iterations. The returned status
+distinguishes convergence, a derivative smaller than `1e-12`, failure to
+converge within 100 iterations, and non-finite inputs or intermediate values.
+Convergence uses the original step-size threshold of `1e-9`; it does not
+guarantee a small residual or find all roots. Inputs and outputs must not
+alias. Run `mingw32-make fortran-cubic-equation-test` to test it.
+This function is not yet exposed as an OgYtScript language function.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
