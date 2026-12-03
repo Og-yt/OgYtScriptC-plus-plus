@@ -47,6 +47,8 @@ extern "C"
     float fortran_gamma_func(float *a);
     float fortran_aimag_func(float *a);
 
+    int fortran_summation_func(int *a);
+
 #ifdef __cplusplus
 }
 #endif

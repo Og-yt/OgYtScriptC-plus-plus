@@ -119,6 +119,11 @@ namespace __f90__
     {
         return fortran_double_integral_func(&a, &b, &c, &d, &n);
     }
+
+    static int __f90_summation(int a)
+    {
+        return fortran_summation_func(&a);
+    }
 }
 
 #endif // FORTRANADD_H
