@@ -51,6 +51,14 @@ guarantee a small residual or find all roots. Inputs and outputs must not
 alias. Run `mingw32-make fortran-cubic-equation-test` to test it.
 This function is not yet exposed as an OgYtScript language function.
 
+`fortran_integral_func` approximates the integral of `sin(x)` from `a` to `b`
+using the composite trapezoidal rule with `n` positive subintervals. Its C
+interface in `Fortran.h` takes pointers to two `double` bounds and an `int`
+count, and returns a `double`. It returns NaN for nonpositive `n`, non-finite
+bounds, or non-finite intermediate or final results. The function can be
+built and tested using `mingw32-make fortran-integral-test`; it is not linked
+into the main application or exposed as an OgYtScript language function.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:

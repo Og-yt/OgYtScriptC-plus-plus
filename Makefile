@@ -84,7 +84,8 @@ FORTRAN_OBJS = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_AIMAG.$(ARCH).o \
                $(FORTRAN_DIR)/FORTRAN_LINEAR_EQUATION.$(ARCH).o \
                $(FORTRAN_DIR)/FORTRAN_QUADRATIC_EQUATION.$(ARCH).o \
-               $(FORTRAN_DIR)/FORTRAN_CUBIC_EQUATION.$(ARCH).o
+               $(FORTRAN_DIR)/FORTRAN_CUBIC_EQUATION.$(ARCH).o \
+			   $(FORTRAN_DIR)/FORTRAN_INTEGRAL.$(ARCH).o
 OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_OBJS)
 
 ifeq ($(OS),Windows_NT)
@@ -210,6 +211,10 @@ fortran-cubic-equation-test: $(FORTRAN_DIR)/FORTRAN_CUBIC_EQUATION.$(ARCH).o
 	$(CC) -I$(FORTRAN_DIR) -o fortran_cubic_equation_test.exe $(FORTRAN_DIR)/fortran_cubic_equation_test.c $<
 	.\fortran_cubic_equation_test.exe
 
+fortran-integral-test: $(FORTRAN_DIR)/FORTRAN_INTEGRAL.$(ARCH).o
+	$(CC) -I$(FORTRAN_DIR) -o fortran_integral_test.exe $(FORTRAN_DIR)/fortran_integral_test.c $<
+	.\fortran_integral_test.exe
+
 # Fortran C言語サンプルをコンパイル
 fortran-sample-c: fortran-add
 	gcc -o fortran_add_caller.exe $(FORTRAN_DIR)/fortran_add_caller.c -L./dll -lfortran_add
@@ -223,4 +228,4 @@ fortran-sample-cpp: fortran-add
 # Fortranすべてのターゲット
 fortran-all: fortran-add fortran-sample-c fortran-sample-cpp fortran-test
 
-.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-linear-equation-test fortran-quadratic-equation-test fortran-cubic-equation-test fortran-aimag-test fortran-sample-c fortran-sample-cpp fortran-all
+.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-linear-equation-test fortran-quadratic-equation-test fortran-cubic-equation-test fortran-integral-test fortran-aimag-test fortran-sample-c fortran-sample-cpp fortran-all

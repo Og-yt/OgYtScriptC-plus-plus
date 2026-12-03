@@ -109,6 +109,11 @@ namespace __f90__
     {
         return fortran_aimag_func(&a);
     }
+
+    static double __f90_integral(double a, double b, int n)
+    {
+        return fortran_integral_func(&a, &b, &n);
+    }
 }
 
 #endif // FORTRANADD_H
