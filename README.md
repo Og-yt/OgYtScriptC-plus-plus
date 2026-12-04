@@ -20,6 +20,19 @@ The ARM64 build uses the ARM64 `ipv4.lib` and architecture-specific assembly
 sources. Architecture-specific object files prevent stale objects from another
 target being reused.
 
+## Numerical differentiation
+
+After importing `math`, `MathDifferentiate(a, b, c)` approximates the derivative
+of `f(x) = x*x + b*x + c` at `x = a` using a central difference with
+`h = 0.01`. Arguments may be numbers or numeric variables. As with numerical
+differentiation generally, floating-point cancellation can reduce accuracy.
+
+```text
+double slope = MathDifferentiate(1.25, 0.5, 2);
+```
+
+The resulting slope is approximately `3.0`.
+
 ## Go editor support
 
 Install the recommended Go extension (`golang.go`) in VS Code. Go completion

@@ -10,5 +10,6 @@
 #include "C/quartile.h"
 #include "C/covariance.h"
 #include "C/correlationcoefficient.h"
+#include "C/differentiate.h"
 
 #endif // MATHFUNCTIONTABLE_H

@@ -6026,7 +6026,7 @@ namespace Math
         }
 
         static const std::regex math_quartile_re(
-            "^Quartile\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
+            "^double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
             "MathQuartile\\s*\\(\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
         std::smatch match;
 
@@ -6201,6 +6201,99 @@ namespace Math
             return true;
         }
 
+        return false;
+    }
+
+    /**
+     *
+     * @brief MathDifferentiate function
+     *
+     */
+    inline bool handle_math_differentiate(const std::string &line,
+                                                           std::map<std::string, double> &double_vars,
+                                                           std::map<std::string, int> &int_vars,
+                                                           int line_num,
+                                                           std::string &result_text,
+                                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                           bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathDifferentiate()");
+            return false;
+        }
+
+        static const std::regex differentiate_re(
+            "^double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);$"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, differentiate_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            std::string c_str = trim(match[4].str());
+            double a_val, b_val, c_val;
+
+            auto parse_argument = [&](const std::string &text, double &value, const char *name)
+            {
+                if (!math_arg_1_double(double_vars, int_vars, text, value, line_num, result_text, buffer, "MathDifferentiate", name))
+                {
+                    return false;
+                }
+                if (!double_vars.count(text) && !int_vars.count(text))
+                {
+                    std::size_t parsed = 0;
+                    std::stod(text, &parsed);
+                    if (parsed != text.size())
+                    {
+                        result_text += ErrorLogic::build_msg(line_num, "Invalid argument " + std::string(name) + " for MathDifferentiate");
+                        ErrorLogic::highlight_line(buffer, line_num);
+                        return false;
+                    }
+                }
+                return true;
+            };
+
+            try
+            {
+                if (!parse_argument(a_str, a_val, "'a'") ||
+                    !parse_argument(b_str, b_val, "'b'") ||
+                    !parse_argument(c_str, c_val, "'c'"))
+                {
+                    return false;
+                }
+            }
+            catch (const std::out_of_range &)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Argument out of range for MathDifferentiate");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            constexpr double h = 0.01;
+            if (!std::isfinite(a_val) || !std::isfinite(b_val) || !std::isfinite(c_val) ||
+                a_val + h == a_val || a_val - h == a_val)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid argument or step size for MathDifferentiate");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double result = differentiate(differentiate_quadratic, a_val, h, b_val, c_val);
+            if (!std::isfinite(result))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Non-finite result for MathDifferentiate");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double_vars[var_name] = result;
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathDifferentiate");
         return false;
     }
 
