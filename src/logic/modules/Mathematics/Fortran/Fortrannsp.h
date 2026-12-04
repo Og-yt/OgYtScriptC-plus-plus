@@ -129,6 +129,11 @@ namespace __f90__
     {
         return fortran_summation_func(&a);
     }
+
+    static double __f90_differentiate(double (*func)(double, double, double), double x1, double h, double x2, double x3)
+    {
+        return fortran_differentiate_func(func, x1, h, x2, x3);
+    }
 }
 
 #endif // FORTRANADD_H

@@ -50,6 +50,8 @@ extern "C"
 
     int fortran_summation_func(int *a);
 
+    double fortran_differentiate_func(double (*func)(double, double, double), double x, double h, double x1, double x2);
+
 #ifdef __cplusplus
 }
 #endif

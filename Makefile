@@ -88,7 +88,8 @@ FORTRAN_OBJS = $(FORTRAN_DIR)/FORTRAN_ADD.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_INTEGRAL.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_DOUBLE_INTEGRAL.$(ARCH).o \
 			   $(FORTRAN_DIR)/FORTRAN_TRIPLE_INTEGRAL.$(ARCH).o \
-			   $(FORTRAN_DIR)/FORTRAN_SUMMATION.$(ARCH).o 
+			   $(FORTRAN_DIR)/FORTRAN_SUMMATION.$(ARCH).o \
+			   $(FORTRAN_DIR)/FORTRAN_DIFFERENTIATE.$(ARCH).o
 OBJS = $(SRCS:.cpp=.$(ARCH).o) $(ASM_OBJS) $(RPC_SERVER_STUB_OBJ) $(FORTRAN_OBJS)
 
 ifeq ($(OS),Windows_NT)
@@ -132,6 +133,9 @@ $(RPC_SERVER_STUB): $(RPC_IDL) $(RPC_HEADER)
 	$(WIDL) --win64 -s -o $@ $<
 
 $(SRCS:.cpp=.$(ARCH).o): $(RPC_HEADER)
+
+main.$(ARCH).o: src/ui/ui.hpp src/logic/modules/Mathematics.hpp \
+                $(FORTRAN_DIR)/Fortrannsp.h $(FORTRAN_DIR)/Fortran.h
 
 $(RPC_SERVER_STUB_OBJ): $(RPC_SERVER_STUB) $(RPC_HEADER)
 	$(CC) $(RPC_CFLAGS) -Isrc/logic/modules/WindowsAPIs/ServiceInterfacesController -c $< -o $@

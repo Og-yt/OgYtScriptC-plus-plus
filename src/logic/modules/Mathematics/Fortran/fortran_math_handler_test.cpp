@@ -40,6 +40,59 @@ int main()
         errors.empty())
         return 5;
 
+    errors.clear();
+    doubles["point"] = 1.25;
+    doubles["step"] = 0.01;
+    if (!Math::Fortran::handle_f90_math_differentiate(
+            "double derivative = F90MathDifferentiate(quadratic, point, step, fraction, exponent);",
+            doubles, ints, 1, errors, buffer, true) ||
+        std::abs(doubles.at("derivative") - 3.0) > 1e-10 ||
+        !Math::Fortran::handle_f90_math_differentiate(
+            "double negative = F90MathDifferentiate(quadratic, -1.5, -0.01, 0.25, 4.5);",
+            doubles, ints, 1, errors, buffer, true) ||
+        std::abs(doubles.at("negative") + 2.75) > 1e-10)
+    {
+        std::cerr << "Differentiation handler failed: " << errors << '\n';
+        return 6;
+    }
+
+    const char *invalid_differentiation[] = {
+        "double bad = F90MathDifferentiate(unknown, 1, 0.01, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, missing, 0.01, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1junk, 0.01, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1e999, 0.01, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1, 0, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1, nan, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1e20, 0.01, 2, 3);",
+        "double bad = F90MathDifferentiate(quadratic, 1, 0.01, 1e308, 1e308);",
+        "double bad = F90MathDifferentiate(quadratic, 1, 0.01, 2);"
+    };
+    for (const char *call : invalid_differentiation)
+    {
+        errors.clear();
+        if (Math::Fortran::handle_f90_math_differentiate(call, doubles, ints, 1, errors, buffer, true) ||
+            errors.empty() || doubles.count("bad") != 0)
+        {
+            std::cerr << "Invalid differentiation accepted: " << call << '\n';
+            return 7;
+        }
+    }
+    errors.clear();
+    if (Math::Fortran::handle_f90_math_differentiate(
+            "double bad = F90MathDifferentiate(quadratic, 1, 0.01, 2, 3);",
+            doubles, ints, 1, errors, buffer, false) || errors.empty())
+        return 8;
+
+    errors.clear();
+    if (!Math::handle_math_differentiate("double c_result = MathDifferentiate(point, fraction, exponent);",
+                                          doubles, ints, 1, errors, buffer, true) ||
+        std::abs(doubles.at("c_result") - 3.0) > 1e-10)
+        return 9;
+    errors.clear();
+    if (Math::handle_math_differentiate("double bad = MathDifferentiate(1junk, 0.5, 2);",
+                                        doubles, ints, 1, errors, buffer, true) || errors.empty())
+        return 10;
+
     std::cout << "Fortran handler checks passed\n";
     return 0;
 }

@@ -37,6 +37,40 @@ inline STEXT trim(CTEXT &s)
     return s.substr(start, (end - start) + 1);
 }
 
+inline bool parse_differentiation_argument(std::map<std::string, double> &double_vars,
+                                           const std::map<std::string, int> &int_vars,
+                                           const std::string &text, double &value,
+                                           int line_num, std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           const std::string &function_name, const char *name)
+{
+    try
+    {
+        if (!math_arg_1_double(double_vars, int_vars, text, value, line_num, result_text, buffer, function_name, name))
+        {
+            return false;
+        }
+        if (!double_vars.count(text) && !int_vars.count(text))
+        {
+            std::size_t parsed = 0;
+            std::stod(text, &parsed);
+            if (parsed != text.size())
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid argument " + std::string(name) + " for " + function_name);
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+        }
+    }
+    catch (const std::out_of_range &)
+    {
+        result_text += ErrorLogic::build_msg(line_num, "Argument out of range for " + function_name);
+        ErrorLogic::highlight_line(buffer, line_num);
+        return false;
+    }
+    return true;
+}
+
 namespace Math
 {
     namespace Assembly
@@ -2872,6 +2906,72 @@ namespace Math
             }
 
             MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathSummation");
+            return false;
+        }
+
+        extern "C" inline double f90_differentiate_quadratic(double x, double x1, double x2)
+        {
+            return differentiate_quadratic(x, x1, x2);
+        }
+
+        inline bool handle_f90_math_differentiate(const std::string &line,
+                                                  std::map<std::string, double> &double_vars,
+                                                  std::map<std::string, int> &int_vars,
+                                                  int line_num,
+                                                  std::string &result_text,
+                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                  bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathDifferentiate()");
+                return false;
+            }
+
+            static const std::regex f90_math_differentiate_re(
+                "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, f90_math_differentiate_re))
+            {
+                if (trim(match[2].str()) != "quadratic")
+                {
+                    result_text += ErrorLogic::build_msg(line_num, "Unknown function for F90MathDifferentiate; expected quadratic");
+                    ErrorLogic::highlight_line(buffer, line_num);
+                    return false;
+                }
+
+                double x, h, x1, x2;
+                if (!parse_differentiation_argument(double_vars, int_vars, trim(match[3].str()), x, line_num, result_text, buffer, "F90MathDifferentiate", "'x'") ||
+                    !parse_differentiation_argument(double_vars, int_vars, trim(match[4].str()), h, line_num, result_text, buffer, "F90MathDifferentiate", "'h'") ||
+                    !parse_differentiation_argument(double_vars, int_vars, trim(match[5].str()), x1, line_num, result_text, buffer, "F90MathDifferentiate", "'x1'") ||
+                    !parse_differentiation_argument(double_vars, int_vars, trim(match[6].str()), x2, line_num, result_text, buffer, "F90MathDifferentiate", "'x2'"))
+                {
+                    return false;
+                }
+
+                if (!std::isfinite(x) || !std::isfinite(h) || !std::isfinite(x1) || !std::isfinite(x2) ||
+                    h == 0.0 || !std::isfinite(2.0 * h) ||
+                    !std::isfinite(x + h) || !std::isfinite(x - h) || x + h == x || x - h == x)
+                {
+                    result_text += ErrorLogic::build_msg(line_num, "Invalid argument or step size for F90MathDifferentiate");
+                    ErrorLogic::highlight_line(buffer, line_num);
+                    return false;
+                }
+
+                double result = __f90__::__f90_differentiate(f90_differentiate_quadratic, x, h, x1, x2);
+                if (!std::isfinite(result))
+                {
+                    result_text += ErrorLogic::build_msg(line_num, "Non-finite result for F90MathDifferentiate");
+                    ErrorLogic::highlight_line(buffer, line_num);
+                    return false;
+                }
+                double_vars[match[1].str()] = result;
+                return true;
+            }
+
+            MathError::handle_math_invalid_call(line_num, result_text, buffer, "F90MathDifferentiate");
             return false;
         }
     }
@@ -6236,39 +6336,10 @@ namespace Math
             std::string c_str = trim(match[4].str());
             double a_val, b_val, c_val;
 
-            auto parse_argument = [&](const std::string &text, double &value, const char *name)
+            if (!parse_differentiation_argument(double_vars, int_vars, a_str, a_val, line_num, result_text, buffer, "MathDifferentiate", "'a'") ||
+                !parse_differentiation_argument(double_vars, int_vars, b_str, b_val, line_num, result_text, buffer, "MathDifferentiate", "'b'") ||
+                !parse_differentiation_argument(double_vars, int_vars, c_str, c_val, line_num, result_text, buffer, "MathDifferentiate", "'c'"))
             {
-                if (!math_arg_1_double(double_vars, int_vars, text, value, line_num, result_text, buffer, "MathDifferentiate", name))
-                {
-                    return false;
-                }
-                if (!double_vars.count(text) && !int_vars.count(text))
-                {
-                    std::size_t parsed = 0;
-                    std::stod(text, &parsed);
-                    if (parsed != text.size())
-                    {
-                        result_text += ErrorLogic::build_msg(line_num, "Invalid argument " + std::string(name) + " for MathDifferentiate");
-                        ErrorLogic::highlight_line(buffer, line_num);
-                        return false;
-                    }
-                }
-                return true;
-            };
-
-            try
-            {
-                if (!parse_argument(a_str, a_val, "'a'") ||
-                    !parse_argument(b_str, b_val, "'b'") ||
-                    !parse_argument(c_str, c_val, "'c'"))
-                {
-                    return false;
-                }
-            }
-            catch (const std::out_of_range &)
-            {
-                result_text += ErrorLogic::build_msg(line_num, "Argument out of range for MathDifferentiate");
-                ErrorLogic::highlight_line(buffer, line_num);
                 return false;
             }
 

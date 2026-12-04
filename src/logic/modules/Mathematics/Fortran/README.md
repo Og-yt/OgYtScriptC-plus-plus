@@ -67,6 +67,17 @@ final results. Its C interface is declared in `Fortran.h`; the function is
 linked into the main application and exposed as `F90MathTripleIntegral`.
 Run `mingw32-make fortran-triple-integral-test` to test it.
 
+`fortran_differentiate_func` approximates the derivative of a C callback
+`double f(double x, double x1, double x2)` at `x` using a central difference
+with step `h`. The callback must be valid and `h` must be nonzero. Its C
+interface takes the callback and all four `double` arguments by value.
+In OgYtScript, import `math` and use
+`F90MathDifferentiate(quadratic, x, h, x1, x2)` to differentiate
+`x*x + x1*x + x2`. The arguments after `quadratic` can be numbers or numeric
+variables. For example, `double slope = F90MathDifferentiate(quadratic, 1.25, 0.01, 0.5, 2);`
+produces approximately `3.0`. The step must be nonzero and large enough to
+change `x` in floating-point arithmetic; cancellation may reduce accuracy.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:
