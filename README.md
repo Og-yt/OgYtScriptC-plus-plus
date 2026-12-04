@@ -33,6 +33,11 @@ double slope = MathDifferentiate(1.25, 0.5, 2);
 
 The resulting slope is approximately `3.0`.
 
+`MathDoubleDifferentiate(cubic, x, h)` approximates the second derivative of
+`f(x) = x*x*x` at `x` using a central difference with nonzero step `h`.
+For example, `double curvature = MathDoubleDifferentiate(cubic, 1.5, 0.01);`
+produces approximately `9.0`. Floating-point cancellation can reduce accuracy.
+
 ## Go editor support
 
 Install the recommended Go extension (`golang.go`) in VS Code. Go completion

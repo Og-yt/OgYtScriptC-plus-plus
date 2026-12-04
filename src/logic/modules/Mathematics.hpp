@@ -6368,6 +6368,65 @@ namespace Math
         return false;
     }
 
+    inline bool handle_math_double_differentiate(const std::string &line,
+                                                  std::map<std::string, double> &double_vars,
+                                                  std::map<std::string, int> &int_vars,
+                                                  int line_num,
+                                                  std::string &result_text,
+                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                  bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathDoubleDifferentiate()");
+            return false;
+        }
+
+        static const std::regex double_differentiate_re(
+            "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDoubleDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, double_differentiate_re))
+        {
+            if (trim(match[2].str()) != "cubic")
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Unknown function for MathDoubleDifferentiate; expected cubic");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double x, h;
+            if (!parse_differentiation_argument(double_vars, int_vars, trim(match[3].str()), x, line_num, result_text, buffer, "MathDoubleDifferentiate", "'x'") ||
+                !parse_differentiation_argument(double_vars, int_vars, trim(match[4].str()), h, line_num, result_text, buffer, "MathDoubleDifferentiate", "'h'"))
+            {
+                return false;
+            }
+
+            if (!std::isfinite(x) || !std::isfinite(h) || h == 0.0 ||
+                !std::isfinite(h * h) || h * h == 0.0 ||
+                !std::isfinite(x + h) || !std::isfinite(x - h) || x + h == x || x - h == x)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid argument or step size for MathDoubleDifferentiate");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double result = double_differentiate(double_differentiate_cubic, x, h);
+            if (!std::isfinite(result))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Non-finite result for MathDoubleDifferentiate");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+            double_vars[match[1].str()] = result;
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathDoubleDifferentiate");
+        return false;
+    }
+
     /**
      *
      *
