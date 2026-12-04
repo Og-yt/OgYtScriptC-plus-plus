@@ -120,6 +120,11 @@ namespace __f90__
         return fortran_double_integral_func(&a, &b, &c, &d, &n);
     }
 
+    static double __f90_triple_integral(double a, double b, double c, double d, double e, double f, int n)
+    {
+        return fortran_triple_integral_func(&a, &b, &c, &d, &e, &f, &n);
+    }
+
     static int __f90_summation(int a)
     {
         return fortran_summation_func(&a);

@@ -38,6 +38,7 @@ extern "C"
     int fortran_cubic_equation_func(const double *a, const double *b, const double *c, const double *d, const double *initial_x, double *root, int *iterations);
     double fortran_integral_func(const double *a, const double *b, const int *n);
     double fortran_double_integral_func(const double *minX, const double *maxX, const double *minY, const double *maxY, int *n);
+    double fortran_triple_integral_func(const double *minX, const double *maxX, const double *minY, const double *maxY, const double *minZ, const double *maxZ, const int *n);
     float fortran_3power_func(float *a, float *b, float *c);
 
     float fortran_sqrt(float *a);

@@ -10,6 +10,7 @@
 /dll/fortran_quadratic_equation_module.mod
 /dll/fortran_cubic_equation_module.mod
 /dll/fortran_integral_module.mod
+/dll/fortran_triple_integral_module.mod
 __pycache__/
 /build/
 src/logic/modules/ServiceInterfaces/MyInterface.h

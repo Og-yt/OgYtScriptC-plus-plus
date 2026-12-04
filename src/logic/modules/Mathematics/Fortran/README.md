@@ -59,6 +59,14 @@ bounds, or non-finite intermediate or final results. The function can be
 built and tested using `mingw32-make fortran-integral-test`; it is not linked
 into the main application or exposed as an OgYtScript language function.
 
+`fortran_triple_integral_func` integrates `x*y*z` over the supplied bounds
+using a three-dimensional composite trapezoidal rule with `n` subintervals
+per axis. Reversed bounds reverse the sign for each reversed axis. It returns
+NaN for nonpositive `n`, non-finite bounds, or non-finite intermediate or
+final results. Its C interface is declared in `Fortran.h`; the function is
+not linked into the main application or exposed in OgYtScript.
+Run `mingw32-make fortran-triple-integral-test` to test it.
+
 ## Generate a C-callable Fortran function
 
 From the repository root, run:

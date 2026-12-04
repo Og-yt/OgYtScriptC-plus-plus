@@ -217,6 +217,10 @@ fortran-integral-test: $(FORTRAN_DIR)/FORTRAN_INTEGRAL.$(ARCH).o
 	$(CC) -I$(FORTRAN_DIR) -o fortran_integral_test.exe $(FORTRAN_DIR)/fortran_integral_test.c $<
 	.\fortran_integral_test.exe
 
+fortran-triple-integral-test: $(FORTRAN_DIR)/FORTRAN_TRIPLE_INTEGRAL.$(ARCH).o
+	$(CC) -I$(FORTRAN_DIR) -o fortran_triple_integral_test.exe $(FORTRAN_DIR)/fortran_triple_integral_test.c $<
+	.\fortran_triple_integral_test.exe
+
 # Fortran C言語サンプルをコンパイル
 fortran-sample-c: fortran-add
 	gcc -o fortran_add_caller.exe $(FORTRAN_DIR)/fortran_add_caller.c -L./dll -lfortran_add
@@ -230,4 +234,4 @@ fortran-sample-cpp: fortran-add
 # Fortranすべてのターゲット
 fortran-all: fortran-add fortran-sample-c fortran-sample-cpp fortran-test
 
-.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-linear-equation-test fortran-quadratic-equation-test fortran-cubic-equation-test fortran-integral-test fortran-aimag-test fortran-sample-c fortran-sample-cpp fortran-all
+.PHONY: all arm64-svd clean run network wifi swift-math fortran-add fortran-test fortran-math-handler-test fortran-linear-equation-test fortran-quadratic-equation-test fortran-cubic-equation-test fortran-integral-test fortran-triple-integral-test fortran-aimag-test fortran-sample-c fortran-sample-cpp fortran-all
