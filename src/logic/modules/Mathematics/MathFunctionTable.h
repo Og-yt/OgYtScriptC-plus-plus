@@ -12,5 +12,6 @@
 #include "C/correlationcoefficient.h"
 #include "C/differentiate.h"
 #include "C/doubledifferentiate.h"
+#include "C/quarticequation.h"
 
 #endif // MATHFUNCTIONTABLE_H
