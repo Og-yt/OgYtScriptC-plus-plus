@@ -1,0 +1,29 @@
+cabal-version:       2.4
+name:                haskell_arithmetic
+version:             1.0.0.0
+license:             MIT
+author:              Og-yt
+maintainer:          og-yt@example.com
+category:            Mathematics
+build-type:          Simple
+
+library
+    exposed-modules:  ArithmeticFFI
+    build-depends:    base >= 4.14 && < 5
+    hs-source-dirs:   .
+    default-language: Haskell2010
+    ghc-options:      -O2 -Wall -fPIC
+    cpp-options:      -DLIB
+
+    -- For building as a shared library
+    if os(windows)
+      -- Windows-specific options
+      ghc-options:    -shared -dynamic
+    else
+      -- Unix-like systems
+      ghc-options:    -shared
+
+    -- Foreign function interface
+    build-depends:
+        base,
+        containers >= 0.6
