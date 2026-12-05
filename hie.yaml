@@ -1,0 +1,11 @@
+-- | Haskell Language Server (HLS) configuration file
+-- This file enables IDE features like autocomplete, type hints, and suggestions
+-- Place this in the root of your Haskell project
+
+version: 0
+project:
+  targets:
+    haskell_arithmetic.cabal:
+      - path: src/logic/modules/Mathematics/Haskell/ArithmeticFFI.hs
+        component: lib:haskell_arithmetic
+      - path: src/logic/modules/Mathematics/Haskell/main.hs

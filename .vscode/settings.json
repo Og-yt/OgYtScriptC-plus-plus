@@ -29,5 +29,33 @@
   "fortran.fortls.path": "fortls",
   "fortran.fortls.directories": [
     "src/logic/modules/Mathematics/Fortran"
-  ]
+  ],
+  
+  "// ═══════════════════════════════════════════════════════════": "Haskell Language Server Configuration",
+  "[haskell]": {
+    "editor.defaultFormatter": "haskell.haskell",
+    "editor.formatOnSave": true,
+    "editor.suggestSelection": "first",
+    "editor.autoClosingBrackets": "always",
+    "editor.autoClosingQuotes": "always",
+    "editor.inlayHints.enabled": "on"
+  },
+  
+  "// Haskell Language Server Settings": "Enable HLS autocomplete and type hints",
+  "haskell.manageHLS": "GHCup",
+  "haskell.formatCommand": "ormolu",
+  "haskell.completionSnippetsOn": true,
+  "haskell.diagnosticsOnChange": true,
+  
+  "// Autocomplete behavior for Haskell": "",
+  "[haskell]": {
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.acceptSuggestionOnCommitCharacter": true,
+    "editor.acceptSuggestionOnEnter": "on"
+  }
 }
