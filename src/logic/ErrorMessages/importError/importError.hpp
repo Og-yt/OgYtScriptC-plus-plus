@@ -167,6 +167,17 @@ namespace ImportError
             return false;
         }
     }
+
+    inline bool is_graphic_imported(LINE line_num, MESSAGE result_text, BUFFER buffer, IMPORT is_graphic_imported, FUNCNAME graphic_func_name)
+    {
+        if (!is_graphic_imported)
+        {
+            result_text += ErrorLogic::build_msg(line_num, "The 'graphic' library is required to use '" + graphic_func_name + "'. Please add 'import \"graphic\"';");
+            ErrorLogic::highlight_line(buffer, line_num);
+
+            return false;
+        }
+    }
 }
 
 #endif // IMPORTERROR_HPP
