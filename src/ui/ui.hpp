@@ -210,7 +210,7 @@ private:
         std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx|GetFileTime|GetFileType|GetFinalPathNameByHandleW|GetFullPathNameW|Chtimes|CreateTemp|OpenFile|OpenFileAppend|OpenInRoot|ExpandEnv|GetEnv|LookupEnv)\\b");
 
         // x86-64 Assembly
-        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient)\\b");
+        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient|ARM64MathQuarticEquation)\\b");
 
         // fortran 
         std::regex __f90_math_re("\\b(F90MathAdd|F90MathSub|F90MathProduct|F90MathQuotient|F90MathPower|F90MathSin|F90MathCos|F90MathTan|F90MathLinearEquation|F90MathAsin|F90MathAcos|F90MathAtan|F90Math3Power|F90MathSqrt|F90MathExp|F90MathLog|F90MathLog10|F90MathGamma|F90MathAimag|F90MathQuadraticEquation|F90MathCubicEquation|F90MathIntegral|F90MathDoubleIntegral|F90MathSummation|F90MathTripleIntegral|F90MathDifferentiate)\\b");
@@ -1427,6 +1427,13 @@ private:
             else if (line.find("ARM64MathCorrelationCoefficient") != std::string::npos)
             {
                 if (!Math::Assembly::handle_arm64_math_correlation_coefficient(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("ARM64MathQuarticEquation") != std::string::npos)
+            {
+                if (!Math::Assembly::handle_arm64_math_quartic_equation(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
                 {
                     break;
                 }
