@@ -13,5 +13,6 @@
 #include "C/differentiate.h"
 #include "C/doubledifferentiate.h"
 #include "C/quarticequation.h"
+#include "C/normaldistributionpdf.h"
 
 #endif // MATHFUNCTIONTABLE_H
