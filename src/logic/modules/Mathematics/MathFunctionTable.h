@@ -15,5 +15,6 @@
 #include "C/quarticequation.h"
 #include "C/normaldistributionpdf.h"
 #include "C/normaldistributioncdf.h"
+#include "C/poissondistributionpmf.h"
 
 #endif // MATHFUNCTIONTABLE_H

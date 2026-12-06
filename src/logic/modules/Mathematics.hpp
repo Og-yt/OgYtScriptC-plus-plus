@@ -6789,6 +6789,53 @@ namespace Math
     }
 
     /**
+     * 
+     * @brief MathPoissonDistributionPMF function
+     * 
+     */
+    inline bool handle_math_poisson_distribution_pmf(const std::string &line,
+                                                     std::map<std::string, double> &double_vars,
+                                                     std::map<std::string, int> &int_vars,
+                                                     int line_num,
+                                                     std::string &result_text,
+                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                     bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathPoissonDistributionPMF()");
+            return false;
+        }
+
+        static const std::regex poisson_distribution_pmf_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, poisson_distribution_pmf_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            long long a_val, b_val;
+
+            if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "MathPoissonDistributionPMF", "'a'", "'b'"))
+            {
+                return false;
+            }
+
+            double result = __poisson_distribution_pmf(a_val, b_val);
+
+            double_vars[var_name] = result;
+
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathPoissonDistribution");
+        return false;
+    }
+
+    /**
      *
      *
      * @bug Mathematics
