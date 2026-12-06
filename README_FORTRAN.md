@@ -1,143 +1,142 @@
-# Fortran DLL 足し算プログラム - 実装完了
+# Fortran DLL Addition Program - Implementation Complete
 
-## 🎯 プロジェクト概要
+## 🎯 Project Overview
 
-このプロジェクトでは、**Fortranで足し算を行う関数を作成し、Windows DLLとしてコンパイルしてC/C++から呼び出せるようにした**実装を提供しています。
+This project provides an implementation in which a function that performs addition is written in **Fortran**, compiled as a **Windows DLL**, and made callable from **C/C++**. ## ✨ Key Features
 
-## ✨ 主な機能
+- ✅ Addition implemented in Fortran
+- ✅ C-compatible interface using `ISO_C_BINDING`
+- ✅ Supports compilation as a DLL (`.dll` format)
+- ✅ Directly callable from C
+- ✅ Includes a C++ wrapper class
+- ✅ Comprehensive test suite
+- ✅ Automated build scripts
 
-- ✅ Fortlan で足し算を実装
-- ✅ ISO_C_BINDING を使用したC互換インターフェース
-- ✅ DLL化対応（.dll 形式）
-- ✅ C言語から直接呼び出し可能
-- ✅ C++ラッパークラス提供
-- ✅ 包括的なテストスイート
-- ✅ ビルドスクリプト自動化
+## 📦 List of Provided Files
 
-## 📦 提供ファイル一覧
-
-### Fortran ソースコード
-| ファイル | 説明 |
+### Fortran Source Code
+| File | Description |
 |---------|------|
-| `src/logic/modules/Mathematics/Fortran/FORTRAN_ADD.f90` | Fortran DLL ソース（ISO_C_BINDING対応） |
+| `src/logic/modules/Mathematics/Fortran/FORTRAN_ADD.f90` | Fortran DLL source code (with `ISO_C_BINDING`) |
 
-### C/C++ インターフェース
-| ファイル | 説明 |
+### C/C++ Interfaces
+| File | Description |
 |---------|------|
-| `fortran_add.h` | C/C++ ヘッダファイル（関数プロトタイプ） |
-| `src\logic\modules\Mathematics\Fortran\fortran_add_caller.c` | C言語 サンプルプログラム |
-| `src\logic\modules\Mathematics\Fortran\fortran_add_caller_cpp.cpp` | C++ サンプルプログラム（ラッパークラス付き） |
+| `fortran_add.h` | C/C++ header file (function prototypes) |
+| `src\logic\modules\Mathematics\Fortran\fortran_add_caller.c` | C sample program |
+| `src\logic\modules\Mathematics\Fortran\fortran_add_caller_cpp.cpp` | C++ sample program (includes a wrapper class) |
 
-### ビルド・テスト
-| ファイル | 説明 |
+### Build & Test
+| File | Description |
 |---------|------|
-| `src\logic\modules\Mathematics\Fortran\build_fortran_dll.bat` | Windows バッチスクリプト |
-| `src\logic\modules\Mathematics\Fortran\build_fortran_dll.ps1` | PowerShell 自動ビルドスクリプト |
-| `src\logic\modules\Mathematics\Fortran\fortran_add_test.c` | 自動テストスイート |
-| `Makefile` | Fortran DLLターゲット追加済み |
+| `src\logic\modules\Mathematics\Fortran\build_fortran_dll.bat` | Windows batch script |
+| `src\logic\modules\Mathematics\Fortran\build_fortran_dll.ps1` | PowerShell automated build script |
+| `src\logic\modules\Mathematics\Fortran\fortran_add_test.c` | Automated test suite |
+| `Makefile` | Includes a target for the Fortran DLL |
 
-### ドキュメント
-| ファイル | 説明 |
+### Documentation
+| File | Description |
 |---------|------|
-| `FORTRAN_DLL_BUILD_GUIDE.md` | 詳細ビルドガイド |
-| `FORTRAN_DLL_IMPLEMENTATION.md` | 実装概要と使用方法 |
-| `README_FORTRAN.md` | このファイル |
+| `FORTRAN_DLL_BUILD_GUIDE.md` | Detailed build guide |
+| | `FORTRAN_DLL_IMPLEMENTATION.md` | Implementation Overview and Usage |
+| `README_FORTRAN.md` | This file |
 
-## 🚀 クイックスタート
+## 🚀 Quick Start
 
-### ステップ1: 前提条件のインストール
+### Step 1: Install Prerequisites
 
-Fortran コンパイラをインストールしてください（以下のいずれか）:
+Install a Fortran compiler (choose one of the following):
 
-**MinGW-w64（無料・推奨）**
+**MinGW-w64 (Free, Recommended)**
 ```powershell
-# 以下のURLからダウンロード
+# Download from the following URL:
 # https://www.mingw-w64.org/
 
-# インストール後、PowerShell で確認
+# After installation, verify in PowerShell:
 gfortran --version
 ```
 
-**Intel OneAPI（有料・高性能）**
+**Intel OneAPI (Paid, High-Performance)**
 ```powershell
-# 以下のURLからダウンロード
+# Download from the following URL:
 # https://www.intel.com/developer/tools/oneapi
 
-# インストール後、PowerShell で確認
+# After installation, verify in PowerShell:
 ifort --version
 ```
 
-### ステップ2: Fortran DLL をビルド
+### Step 2: Build the Fortran DLL
 
-**方法A: Makefile を使用（推奨）**
+**Method A: Using Makefile (Recommended)**
 ```bash
-# 自動ビルド
+# Automatic build
 make fortran-add
 
-# テスト実行
+# Run tests
 make fortran-test
 
-# サンプルプログラムのコンパイル
-make fortran-sample-c    # C言語版
-make fortran-sample-cpp  # C++版
+# Compile sample programs
+make fortran-sample-c    # C version
+make fortran-sample-cpp  # C++ version
 
-# すべてビルド
+# Build all
 make fortran-all
 ```
 
-**方法B: PowerShell スクリプト**
+**Method B: PowerShell Script**
 ```powershell
 .\src\logic\modules\Mathematics\Fortran\build_fortran_dll.ps1
 ```
 
-**方法C: バッチスクリプト**
+**Method C: Batch Script**
 ```cmd
 .\src\logic\modules\Mathematics\Fortran\build_fortran_dll.bat
 ```
 
-### ステップ3: サンプルプログラムを実行
+### Step 3: Run Sample Programs
 
 ```bash
-# C言語版
+# C version
 make fortran-sample-c
 .\fortran_add_caller.exe
 
-# C++版
+# C++ version
 make fortran-sample-cpp
 .\fortran_add_caller_cpp.exe
 ```
 
-## 📚 使用方法
+## 📚 Usage
 
-### C言語での使用
+### Using with C
 
 ```c
-#include <stdio.h>
+#include
+``` <stdio.h>
 #include "fortran_add.h"
 
 int main() {
-    float a = 10.5f;
-    float b = 20.3f;
-    float result = 0.0f;
-    
-    // Subroutine版
-    fortran_add(&a, &b, &result);
-    printf("結果: %.1f\n", result);  // 30.8
-    
-    // Function版
-    float result2 = fortran_add_func(&a, &b);
-    printf("結果: %.1f\n", result2); // 30.8
-    
-    return 0;
+float a = 10.5f;
+float b = 20.3f;
+float result = 0.0f;
+
+// Subroutine version
+fortran_add(&a, &b, &result);
+printf("Result: %.1f\n", result);  // 30.8
+
+// Function version
+float result2 = fortran_add_func(&a, &b);
+printf("Result: %.1f\n", result2); // 30.8
+
+return 0;
 }
 ```
 
-**コンパイル:**
+**Compilation:**
 ```bash
 gcc -o my_program.exe my_program.c -L./dll -lfortran_add
 ```
 
-### C++ での使用
+### Usage in C++
 
 ```cpp
 #include <iostream>
@@ -145,122 +144,122 @@ gcc -o my_program.exe my_program.c -L./dll -lfortran_add
 
 class MathUtils {
 public:
-    static float add(float a, float b) {
-        float result = 0.0f;
-        fortran_add(&a, &b, &result);
-        return result;
-    }
+static float add(float a, float b) {
+float result = 0.0f;
+fortran_add(&a, &b, &result);
+return result;
+}
 };
 
 int main() {
-    float result = MathUtils::add(10.5f, 20.3f);
-    std::cout << "結果: " << result << std::endl;  // 30.8
-    return 0;
+float result = MathUtils::add(10.5f, 20.3f);
+std::cout << "Result: " << result << std::endl;  // 30.8
+return 0;
 }
 ```
 
-**コンパイル:**
+**Compilation:**
 ```bash
 g++ -o my_program.exe my_program.cpp -L./dll -lfortran_add
 ```
 
-## 🔧 Fortran ソースコードの詳細
+## 🔧 Details of the Fortran Source Code
 
 ```fortran
 ! Module: fortran_add_module
-! 説明: C言語から呼び出し可能な足し算関数
+! Description: Addition function callable from C
 
 MODULE fortran_add_module
-    USE, INTRINSIC :: ISO_C_BINDING
-    IMPLICIT NONE
+USE, INTRINSIC :: ISO_C_BINDING
+IMPLICIT NONE
 
 CONTAINS
-    ! Subroutine版: 結果をポインタで返す
-    SUBROUTINE fortran_add(a, b, result) BIND(C, NAME="fortran_add")
-        REAL(C_FLOAT), INTENT(IN) :: a, b
-        REAL(C_FLOAT) :: result
-        result = a + b
-    END SUBROUTINE fortran_add
+! Subroutine version: Returns the result via a pointer 
+SUBROUTINE fortran_add(a, b, result) BIND(C, NAME="fortran_add")
+REAL(C_FLOAT), INTENT(IN) :: a, b
+REAL(C_FLOAT) :: result
+result = a + b
+END SUBROUTINE fortran_add
 
-    ! Function版: 結果を戻り値で返す
-    FUNCTION fortran_add_func(a, b) BIND(C, NAME="fortran_add_func")
-        REAL(C_FLOAT), INTENT(IN) :: a, b
-        REAL(C_FLOAT) :: fortran_add_func
-        fortran_add_func = a + b
-    END FUNCTION fortran_add_func
+! Function version: returns the result as a return value
+FUNCTION fortran_add_func(a, b) BIND(C, NAME="fortran_add_func")
+REAL(C_FLOAT), INTENT(IN) :: a, b
+REAL(C_FLOAT) :: fortran_add_func
+fortran_add_func = a + b
+END FUNCTION fortran_add_func
 
 END MODULE fortran_add_module
 ```
 
-**重要な特徴:**
-- `ISO_C_BINDING`: C言語との相互運用性を実現
-- `BIND(C, NAME="...")`: C互換の名前を指定（ネーム・マングリングなし）
-- `REAL(C_FLOAT)`: C言語の float（32-bit）に対応
-- `INTENT(IN)`: 入力引数を参照渡し
+**Key Features:**
+- `ISO_C_BINDING`: Enables interoperability with the C language.
+- `BIND(C, NAME="...")`: Specifies a C-compatible name (no name mangling).
+- `REAL(C_FLOAT)`: Corresponds to the C `float` type (32-bit).
+- `INTENT(IN)`: Specifies input arguments passed by reference.
 
-## 🧪 テスト
+## 🧪 Testing
 
-### 自動テストの実行
+### Running Automated Tests
 
 ```bash
 make fortran-test
 ```
 
-テストケース:
-- ✅ ゼロ + ゼロ = 0
-- ✅ 1 + 2 = 3（正の整数）
-- ✅ -1 + -2 = -3（負の整数）
-- ✅ -1 + 2 = 1（混合符号）
-- ✅ 3.5 + 2.5 = 6.0（小数）
-- ✅ 1.5 + (-1.5) = 0（対称な負の数）
-- ✅ 100.5 + 50.25 = 150.75（大きな数）
+Test Cases:
+- ✅ Zero + Zero = 0
+- ✅ 1 + 2 = 3 (positive integers)
+- ✅ -1 + -2 = -3 (negative integers)
+- ✅ -1 + 2 = 1 (mixed signs)
+- ✅ 3.5 + 2.5 = 6.0 (decimals)
+- ✅ 1.5 + (-1.5) = 0 (symmetric negative numbers)
+- ✅ 100.5 + 50.25 = 150.75 (larger numbers)
 
-## 📊 生成されるファイル
+## 📊 Generated Files
 
-ビルド後、以下のファイルが生成されます:
+After the build, the following files are generated:
 
 ```
 dll/
-├── fortran_add.dll      # メインのDLLファイル
-└── (libfortran_add.a)   # MinGWの場合のスタティックライブラリ
+├── fortran_add.dll
+``` # Main DLL file
+└── (libfortran_add.a)   # Static library (for MinGW)
 ```
 
-## ⚠️ トラブルシューティング
+## ⚠️ Troubleshooting
 
-### エラー: "gfortran/ifort not found"
+### Error: "gfortran/ifort not found"
 ```powershell
-# PowerShell を再起動してから実行してください
-# またはコンパイラのインストールを確認してください
+# Please restart PowerShell and try again
+# Or verify that the compiler is installed
 gfortran --version
 ifort --version
 ```
 
-### エラー: "DLL not found"
+### Error: "DLL not found"
 ```powershell
-# PATHに dll ディレクトリを追加
+# Add the 'dll' directory to your PATH
 $env:PATH += ";$(pwd)\dll"
 
-# または同じディレクトリにコピー
+# Alternatively, copy the file to the current directory
 Copy-Item dll\fortran_add.dll .
 ```
 
-### エラー: "undefined reference to `fortran_add'"
+### Error: "undefined reference to `fortran_add'"
 ```bash
-# リンクオプションを確認
-# -L./dll -lfortran_add が指定されているか確認
+# Check your linking options
+# Ensure that -L./dll -lfortran_add is specified
 
-# DLLが正しくビルドされたか確認
+# Verify that the DLL was built correctly
 dir dll\fortran_add.dll
 ```
 
-## 🔗 ファイル関連図
+## 🔗 File Relationship Diagram
 
 ```
 ┌─────────────────────────────────────────────┐
 │   FORTRAN_ADD.f90                           │
-│   (Fortran ソースコード)                    │
+│   (Fortran source code)                     │
 └────────────────┬────────────────────────────┘
-                 │ gfortran/ifort でコンパイル
                  ↓
 ┌─────────────────────────────────────────────┐
 │   dll/fortran_add.dll                       │
@@ -269,20 +268,20 @@ dir dll\fortran_add.dll
                  │
         ┌────────┴─────────────┬──────────────┐
         ↓                      ↓              ↓
-   ┌────────────┐      ┌──────────────┐   ┌──────────────┐
-   │ C Program  │      │ C++ Program  │   │ Test Program │
-   │ (gcc)      │      │ (g++)        │   │ (gcc)        │
-   └────────────┘      └──────────────┘   └──────────────┘
+┌────────────┐      ┌──────────────┐   ┌──────────────┐
+│ C Program  │      │ C++ Program  │   │ Test Program │
+│ (gcc)      │      │ (g++)        │   │ (gcc)        │
+└────────────┘      └──────────────┘   └──────────────┘
 ```
 
-## 📖 関連ドキュメント
+## 📖 Related Documentation
 
-詳細な情報は以下のドキュメントを参照してください:
+For detailed information, please refer to the following documents:
 
-1. **FORTRAN_DLL_BUILD_GUIDE.md** - 詳細なビルド方法
-2. **FORTRAN_DLL_IMPLEMENTATION.md** - 実装詳細と使用方法
+1. **FORTRAN_DLL_BUILD_GUIDE.md** - Detailed build instructions
+2. **FORTRAN_DLL_IMPLEMENTATION.md** - Implementation details and usage
 
-## 🎓 学習リソース
+## 🎓 Learning Resources
 
 ### Fortran ISO_C_BINDING
 - [GNU Fortran - ISO_C_BINDING](https://gcc.gnu.org/onlinedocs/gfortran/ISO_Binding.html)
@@ -292,54 +291,54 @@ dir dll\fortran_add.dll
 - [MinGW-w64 Official Site](https://www.mingw-w64.org/)
 - [Installation Guide](https://www.mingw-w64.org/online-installer/)
 
-### Windows DLL プログラミング
+### Windows DLL Programming
 - [Microsoft - Create DLLs](https://learn.microsoft.com/en-us/cpp/build/dlls-cpp)
 - [Windows DLL Export/Import](https://learn.microsoft.com/en-us/cpp/build/exporting-from-a-dll)
 
-## 💡 次のステップ
+## 💡 Next Steps
 
-このプロジェクトを拡張するアイデア:
+Ideas for extending this project:
 
-1. **数学関数の追加**
-   - 引き算、掛け算、割り算
-   - 三角関数（sin, cos, tan）
-   - 統計関数（平均、標準偏差など）
+1. **Adding Mathematical Functions**
+- Subtraction, multiplication, and division
+- Trigonometric functions (sin, cos, tan)
+- Statistical functions (mean, standard deviation, etc.)
 
-2. **配列操作**
-   - 配列の要素ごとの演算
-   - 行列演算
+2. **Array Operations**
+- Element-wise array operations
+- Matrix operations
 
-3. **パフォーマンス最適化**
-   - SIMD最適化
-   - 並列化（OpenMP）
+3. **Performance Optimization**
+- SIMD optimization
+- Parallelization (OpenMP)
 
-4. **型のサポート拡張**
-   - 倍精度（REAL(C_DOUBLE)）
-   - 複素数（COMPLEX）
+4. **Extended Type Support**
+- Double precision (`REAL(C_DOUBLE)`)
+- Complex numbers (`COMPLEX`)
 
-## ✅ チェックリスト
+## ✅ Checklist
 
-実装完了した項目:
+Implemented items:
 
-- ✅ Fortran ソースコード（ISO_C_BINDING対応）
-- ✅ DLL ビルドスクリプト（PowerShell / Batch）
-- ✅ C言語 サンプルプログラム
-- ✅ C++ サンプルプログラム（ラッパークラス）
-- ✅ ヘッダファイル
-- ✅ 自動テストスイート
-- ✅ Makefile統合
-- ✅ 詳細ドキュメント
+- ✅ Fortran source code (with `ISO_C_BINDING` support)
+- ✅ DLL build scripts (PowerShell / Batch)
+- ✅ C sample program
+- ✅ C++ sample program (wrapper class)
+- ✅ Header files
+- ✅ Automated test suite
+- ✅ Makefile integration
+- ✅ Detailed documentation
 
-## 📝 ライセンス
+## 📝 License
 
-このプロジェクトは MIT ライセンス下で提供されています。
+This project is provided under the MIT License.
 
-## 🤝 貢献
+## 🤝 Contributing
 
-改善提案やバグ報告は、プロジェクトのIssueページにお願いします。
+Please submit improvement suggestions or bug reports via the project's Issues page.
 
 ---
 
-**最終更新**: 2026-11-29
-**作成者**: Copilot SDK in VS Code
-**プロジェクト**: OgYtScriptC++ / Og-yt
+**Last Updated**: 2026-11-29
+**Created by**: Copilot SDK in VS Code
+**Project**: OgYtScriptC++ / Og-yt
