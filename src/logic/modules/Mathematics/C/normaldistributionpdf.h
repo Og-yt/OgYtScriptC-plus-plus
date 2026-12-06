@@ -1,7 +1,6 @@
 #ifndef NORMALDISTRIBUTIONPDF_H
 #define NORMALDISTRIBUTIONPDF_H
 
-#include <iomanip>
 #include <cmath>
 
 double __normal_distribution_pdf(int x, int mean, int stdDev)
