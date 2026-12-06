@@ -1,6 +1,6 @@
-# OgYtScriptC++ 説明書
+# OgYtScriptC++ Documentation
 
-Flaskで動作するローカル説明書です。初回のみConda環境を作成します。
+This is a local documentation system powered by Flask. You will need to create a Conda environment—this only needs to be done once.
 
 ```powershell
 cd C:\MyProject\OgYtScriptC++\docs\README
@@ -9,22 +9,22 @@ conda activate ogyt_env
 python app.py
 ```
 
-ブラウザーで <http://127.0.0.1:5000> を開きます。終了するときはサーバーを起動した端末で `Ctrl+C` を押し、その後 `conda deactivate` を実行します。次回は `conda activate ogyt_env` の後に `python app.py` を実行してください。
+Open <http://127.0.0.1:5000> in your web browser. To shut down, press `Ctrl+C` in the terminal where the server is running, then execute `conda deactivate`. For subsequent sessions, simply run `conda activate ogyt_env` followed by `python app.py`.
 
-`ogytMath.py` などのPythonファイルを保存すると、サーバーが自動で再起動して変更が反映されます。
+If you save changes to Python files (such as `ogytMath.py`), the server will automatically restart to reflect those updates.
 
-環境定義を更新した場合は、環境を有効化してから次のコマンドを実行します。
+If you update the environment definition, activate the environment and run the following command:
 
 ```powershell
 conda env update -f environment.yml --prune
 ```
 
-`conda` コマンドが見つからない場合は、Miniforge Promptを使うか、Miniforgeのインストール後に `conda init powershell` を実行してPowerShellを再起動してください。PowerShellから「スクリプトの実行が無効」と表示された場合は、ユーザー単位で次を設定してからPowerShellを再起動します。
+If the `conda` command is not found, please use the "Miniforge Prompt," or—after installing Miniforge—run `conda init powershell` and restart PowerShell. If PowerShell displays an error stating that "script execution is disabled," run the following command (scoped to the current user) and then restart PowerShell:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-`RemoteSigned` はローカルスクリプトを許可し、インターネットから取得したスクリプトには署名を要求します。実行ポリシーを変更したくない場合は、Miniforge Promptを使用してください。
+The `RemoteSigned` policy allows local scripts to run while requiring a digital signature for scripts downloaded from the internet. If you prefer not to change your execution policy, please use the Miniforge Prompt instead.
 
-Flaskの開発サーバーはこのPC内から説明書を見るためのものです。外部公開には使用しないでください。
+The Flask development server is intended solely for viewing the documentation from within this PC. Do not use it for public-facing deployment.
