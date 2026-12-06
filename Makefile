@@ -100,21 +100,8 @@ endif
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS) $(ARM64_SVD_DLL) $(SWIFT_MATH_DLL) $(SWIFT_MATH_IMPORT_LIB) Makefile
+$(TARGET): $(OBJS) $(ARM64_SVD_DLL) Makefile
 	$(CXX) $(OBJS) -o $(TARGET) $(LIBS)
-ifeq ($(ARCH),arm64)
-	cmd /C copy /Y dll\swift_math.dll swift_math.dll
-endif
-
-ifeq ($(ARCH),arm64)
-$(SWIFT_MATH_IMPORT_LIB): $(SWIFT_MATH_SOURCE) $(SWIFT_MATH_BUILD_SCRIPT) | dll
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(SWIFT_MATH_BUILD_SCRIPT)"
-
-$(SWIFT_MATH_DLL): $(SWIFT_MATH_IMPORT_LIB)
-	cmd /C if not exist dll\swift_math.dll powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(SWIFT_MATH_BUILD_SCRIPT)"
-
-swift-math: $(SWIFT_MATH_DLL) $(SWIFT_MATH_IMPORT_LIB)
-endif
 
 # ARM64 SVD assembly DLL
 $(ARM64_SVD_DLL): src/logic/modules/Mathematics/Assembly/__arm64_svd.asm | dll
