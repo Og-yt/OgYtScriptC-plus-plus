@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target
+*.rlib
+*.rmeta
+
+# Cargo lock file
+Cargo.lock
+
+# IDE and editor directories
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Keep only src directory visible
+# All other directories are ignored above

@@ -1,0 +1,6 @@
+[build]
+target = "aarch64-pc-windows-msvc"
+
+[target.aarch64-pc-windows-msvc]
+linker = "link.exe"
+rustflags = ["--remap-path-prefix", "C:\\Users\\Ogiyama Yuto=C:\\"]
