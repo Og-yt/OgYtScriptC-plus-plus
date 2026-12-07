@@ -17,5 +17,6 @@
 #include "C/normaldistributioncdf.h"
 #include "C/poissondistributionpmf.h"
 #include "C/gammadistribution.h"
+#include "C/betadistribution.h"
 
 #endif // MATHFUNCTIONTABLE_H
