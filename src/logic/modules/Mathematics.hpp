@@ -412,6 +412,20 @@ namespace Math
                 result = module.function(a, b, c);
                 return true;
             }
+
+            inline bool try_arm64_poisson_distribution_pmf(long long a, long long b, long long &result, DWORD &error)
+            {
+                static const ARM64PoissonDistributionPMFModule module;
+                if (module.function == nullptr)
+                {
+                    error = module.error;
+
+                    return false;
+                }
+
+                result = module.function(a, b);
+                return true;
+            }
         }
 
         namespace Integral
@@ -1915,6 +1929,67 @@ namespace Math
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathNormalDistributionCDF");
                 return false;
 #endif
+            }
+
+            // Invalid call.
+            return false;
+        }
+
+        /**
+         * 
+         * @brief ARM64MathPoissonDistributionPMF function.
+         * 
+         */
+        inline bool handle_arm64_math_poisson_distribution_pmf(const std::string &line,
+                                                               std::map<std::string, double> &double_vars,
+                                                               std::map<std::string, int> &int_vars,
+                                                               int line_num,
+                                                               std::string &result_text,
+                                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                               bool is_imported)
+        {
+            if (!is_imported)
+            {
+                ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "ARM64MathPoissonDistributionPMF()");
+                return false;
+            }
+
+            static const std::regex arm64_math_poisson_distribution_pmf_re(
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathPoissonDistributionPMF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
+            );
+            std::smatch match;
+
+            if (std::regex_search(line, match, arm64_math_poisson_distribution_pmf_re))
+            {
+                std::string var_name = match[1].str();
+                std::string a_str = trim(match[2].str());
+                std::string b_str = trim(match[3].str());
+                long long a_val, b_val;
+
+                if (!math_arg_2(double_vars, int_vars, a_str, b_str, a_val, b_val, line_num, result_text, buffer, "ARM64MathPoissonDistributionPMF", "'a'", "'b'"))
+                {
+                    return false;
+                }
+#if defined(_M_ARM64) || defined(__aarch64__)
+                long long result;
+                DWORD dll_error = ERROR_SUCCESS;
+
+                if (!Module::try_arm64_poisson_distribution_pmf(a_val, b_val, result, dll_error))
+                {
+                    MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_poisson_distribution_pmf", "__arm64_poisson_distribution_pmf");
+                    return false;
+                }
+
+                if (!var_name.empty())
+                {
+                    double_vars[var_name] = result;
+                }
+
+                return true;
+#else
+                MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathPoissonDistribution");
+                return false;
+#endif 
             }
 
             // Invalid call.
