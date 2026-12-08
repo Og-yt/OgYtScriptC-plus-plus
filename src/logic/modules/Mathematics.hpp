@@ -471,7 +471,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_t_distribution_(long long a, long long b, long long &result, DWORD &error)
+            inline bool try_arm64_t_distribution(long long a, long long b, long long &result, DWORD &error)
             {
                 static const ARM64TDistributionModule module;
 
