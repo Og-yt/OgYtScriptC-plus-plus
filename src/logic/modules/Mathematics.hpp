@@ -357,7 +357,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_correlation_coefficient(long long a, long long b, long long c, long long &result, DWORD& error)
+            inline bool try_arm64_correlation_coefficient(long long a, long long b, long long c, long long &result, DWORD &error)
             {
                 static const ARM64CorrelationCoefficientModule module;
                 if (module.function == nullptr)
@@ -371,7 +371,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_quartic_equation(long long a, long long b, long long c, long long d, long long e, long long &result, DWORD& error)
+            inline bool try_arm64_quartic_equation(long long a, long long b, long long c, long long d, long long e, long long &result, DWORD &error)
             {
                 static const ARM64QuarticEquationModule module;
                 if (module.function == nullptr)
@@ -385,7 +385,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_normal_distribution_pdf(long long a, long long b, long long c, long long& result, DWORD &error)
+            inline bool try_arm64_normal_distribution_pdf(long long a, long long b, long long c, long long &result, DWORD &error)
             {
                 static const ARM64NormalDistributionPDFModule module;
                 if (module.function == nullptr)
@@ -459,7 +459,7 @@ namespace Math
             inline bool try_arm64_chi_squared_distribution(long long a, long long b, long long &result, DWORD &error)
             {
                 static const ARM64MathChiSquaredDistributionModule module;
-                
+
                 if (module.function == nullptr)
                 {
                     error = module.error;
@@ -471,7 +471,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_t_distribution_(long long a, long long b, long long& result, DWORD& error)
+            inline bool try_arm64_t_distribution_(long long a, long long b, long long &result, DWORD &error)
             {
                 static const ARM64TDistributionModule module;
 
@@ -1745,9 +1745,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathCorrelationCoefficient function.
-         * 
+         *
          */
         inline bool handle_arm64_math_correlation_coefficient(const std::string &line,
                                                               std::map<std::string, double> &double_vars,
@@ -1807,17 +1807,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathQuarticEquation function.
-         * 
+         *
          */
         inline bool handle_arm64_math_quartic_equation(const std::string &line,
-                                                                                std::map<std::string, double> &double_vars,
-                                                                                std::map<std::string, int> &int_vars,
-                                                                                int line_num,
-                                                                                std::string &result_text,
-                                                                                Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                                bool is_imported)
+                                                       std::map<std::string, double> &double_vars,
+                                                       std::map<std::string, int> &int_vars,
+                                                       int line_num,
+                                                       std::string &result_text,
+                                                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                       bool is_imported)
         {
             if (!is_imported)
             {
@@ -1826,8 +1826,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_quartic_equation_re(
-                "long\\s+long\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathQuarticEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "long\\s+long\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathQuarticEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_quartic_equation_re))
@@ -1871,9 +1870,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathNormalDistributionPDF function
-         * 
+         *
          */
         inline bool handle_arm64_math_normal_distribution_pdf(const std::string &line,
                                                               std::map<std::string, double> &double_vars,
@@ -1890,8 +1889,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_normal_distribution_pdf_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNormalDistributionPDF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNormalDistributionPDF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_normal_distribution_pdf_re))
@@ -1916,7 +1914,7 @@ namespace Math
                     return false;
                 }
 
-                if  (!var_name.empty())
+                if (!var_name.empty())
                 {
                     double_vars[var_name] = result;
                 }
@@ -1933,13 +1931,13 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathNormalDistributionCDF function.
-         * 
+         *
          */
         inline bool handle_arm64_math_normal_distribution_cdf(const std::string &line,
                                                               std::map<std::string, double> &double_vars,
-                                                              std::map<std::string, int> &int_vars, 
+                                                              std::map<std::string, int> &int_vars,
                                                               int line_num,
                                                               std::string &result_text,
                                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
@@ -1952,8 +1950,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_distribution_cdf_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNormalDistributionCDF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNormalDistributionCDF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_distribution_cdf_re))
@@ -1995,9 +1992,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathPoissonDistributionPMF function.
-         * 
+         *
          */
         inline bool handle_arm64_math_poisson_distribution_pmf(const std::string &line,
                                                                std::map<std::string, double> &double_vars,
@@ -2014,8 +2011,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_poisson_distribution_pmf_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathPoissonDistributionPMF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathPoissonDistributionPMF\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_poisson_distribution_pmf_re))
@@ -2048,7 +2044,7 @@ namespace Math
 #else
                 MathError::AssemblyError::handle_architecture_support_error(line_num, result_text, buffer, "ARM64MathPoissonDistribution");
                 return false;
-#endif 
+#endif
             }
 
             // Invalid call.
@@ -2056,9 +2052,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathGammaDistribution function
-         * 
+         *
          */
         inline bool handle_arm64_math_gamma_distribution(const std::string &line,
                                                          std::map<std::string, double> &double_vars,
@@ -2075,8 +2071,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_gamma_distribution_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathGammaDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathGammaDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_gamma_distribution_re))
@@ -2118,9 +2113,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathBetaDistribution function
-         * 
+         *
          */
         inline bool handle_arm64_math_beta_distribution(const std::string &line,
                                                         std::map<std::string, double> &double_vars,
@@ -2137,8 +2132,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_beta_distribution_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathBetaDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathBetaDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_beta_distribution_re))
@@ -2180,9 +2174,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathChiSquaredDistribution function
-         * 
+         *
          */
         inline bool handle_arm64_math_chi_squared_distribution(const std::string &line,
                                                                std::map<std::string, double> &double_vars,
@@ -2199,8 +2193,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_chi_squared_distribution_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathChiSquaredDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathChiSquaredDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_chi_squared_distribution_re))
@@ -2241,9 +2234,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathTDistribution function
-         * 
+         *
          */
         inline bool handle_arm64_math_t_distribution(const std::string &line,
                                                      std::map<std::string, double> &double_vars,
@@ -2260,8 +2253,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_t_distribution_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathTDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathTDistribution\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_t_distribution_re))
@@ -2302,7 +2294,6 @@ namespace Math
         }
     }
 
-
     namespace Fortran
     {
         inline bool handle_f90_math_add(const std::string &line,
@@ -2320,8 +2311,7 @@ namespace Math
             }
 
             static const std::regex f90_add_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAdd\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAdd\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_add_re))
@@ -2347,9 +2337,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathSub function
-         * 
+         *
          */
         inline bool handle_f90_math_sub(const std::string &line,
                                         std::map<std::string, double> &double_vars,
@@ -2365,8 +2355,7 @@ namespace Math
             }
 
             static const std::regex f90_math_sub_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSub\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSub\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_sub_re))
@@ -2392,9 +2381,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathProduct function
-         * 
+         *
          */
         inline bool handle_f90_math_product(const std::string &line,
                                             std::map<std::string, double> &double_vars,
@@ -2411,8 +2400,7 @@ namespace Math
             }
 
             static const std::regex f90_math_product_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathProduct\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathProduct\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_product_re))
@@ -2428,7 +2416,7 @@ namespace Math
                 }
 
                 float result = __f90__::__f90_product(a_val, b_val);
-                
+
                 double_vars[var_name] = result;
 
                 return true;
@@ -2438,9 +2426,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathQuotient function
-         * 
+         *
          */
         inline bool handle_f90_math_quotient(const std::string &line,
                                              std::map<std::string, double> &double_vars,
@@ -2455,10 +2443,9 @@ namespace Math
                 ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathQuotient()");
                 return false;
             }
-            
+
             static const std::regex f90_math_quotient_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathQuotient\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathQuotient\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_quotient_re))
@@ -2484,9 +2471,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathPower function
-         * 
+         *
          */
         inline bool handle_f90_math_power(const std::string &line,
                                           std::map<std::string, double> &double_vars,
@@ -2503,8 +2490,7 @@ namespace Math
             }
 
             static const std::regex f90_math_power_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathPower\\s*\\(\\s*([^,();]+)\\s*,\\s*([^,();]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathPower\\s*\\(\\s*([^,();]+)\\s*,\\s*([^,();]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_power_re))
@@ -2531,9 +2517,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathSin function
-         * 
+         *
          */
         inline bool handle_f90_math_sin(const std::string &line,
                                         std::map<std::string, double> &double_vars,
@@ -2550,8 +2536,7 @@ namespace Math
             }
 
             static const std::regex f90_math_sin_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSin\\s*\\(\\s*([^,();]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSin\\s*\\(\\s*([^,();]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_sin_re))
@@ -2577,9 +2562,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathCos function
-         * 
+         *
          */
         inline bool handle_f90_math_cos(const std::string &line,
                                         std::map<std::string, double> &double_vars,
@@ -2596,8 +2581,7 @@ namespace Math
             }
 
             static const std::regex f90_math_cos_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathCos\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathCos\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_cos_re))
@@ -2623,9 +2607,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathTan function
-         * 
+         *
          */
         inline bool handle_f90_math_tan(const std::string &line,
                                         std::map<std::string, double> &double_vars,
@@ -2642,8 +2626,7 @@ namespace Math
             }
 
             static const std::regex f90_math_tan_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathTan\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathTan\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_tan_re))
@@ -2669,17 +2652,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathLinearEquation function
-         * 
+         *
          */
         inline bool handle_f90_math_linear_equation(const std::string &line,
-                                               std::map<std::string, double> &double_vars,
-                                               std::map<std::string, int> &int_vars,
-                                               int line_num,
-                                               std::string &result_text,
-                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                               bool is_imported)
+                                                    std::map<std::string, double> &double_vars,
+                                                    std::map<std::string, int> &int_vars,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
         {
             if (!is_imported)
             {
@@ -2688,8 +2671,7 @@ namespace Math
             }
 
             static const std::regex f90_math_linear_equation_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLinearEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLinearEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_linear_equation_re))
@@ -2718,17 +2700,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathQuadraticEquation function
-         * 
+         *
          */
         inline bool handle_f90_math_quadratic_equation(const std::string &line,
-                                                                               std::map<std::string, double> &double_vars,
-                                                                               std::map<std::string, int> &int_vars,
-                                                                               int line_num,
-                                                                               std::string &result_text,
-                                                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                               bool is_imported)
+                                                       std::map<std::string, double> &double_vars,
+                                                       std::map<std::string, int> &int_vars,
+                                                       int line_num,
+                                                       std::string &result_text,
+                                                       Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                       bool is_imported)
         {
             if (!is_imported)
             {
@@ -2737,8 +2719,7 @@ namespace Math
             }
 
             static const std::regex f90_math_quadratic_equation_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathQuadraticEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathQuadraticEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_quadratic_equation_re))
@@ -2768,17 +2749,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathCubisEquation function
-         * 
+         *
          */
         inline bool handle_f90_math_cubic_equation(const std::string &line,
-                                                                         std::map<std::string, double> &double_vars,
-                                                                         std::map<std::string, int> &int_vars,
-                                                                         int line_num,
-                                                                         std::string &result_text,
-                                                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                         bool is_imported)
+                                                   std::map<std::string, double> &double_vars,
+                                                   std::map<std::string, int> &int_vars,
+                                                   int line_num,
+                                                   std::string &result_text,
+                                                   Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                   bool is_imported)
         {
             if (!is_imported)
             {
@@ -2787,8 +2768,7 @@ namespace Math
             }
 
             static const std::regex f90_math_cubic_equation_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathCubicEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathCubicEquation\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_cubic_equation_re))
@@ -2820,9 +2800,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathAsin function
-         * 
+         *
          */
         inline bool handle_f90_math_asin(const std::string &line,
                                          std::map<std::string, double> &double_vars,
@@ -2839,8 +2819,7 @@ namespace Math
             }
 
             static const std::regex f90_math_asin_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAsin\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAsin\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_asin_re))
@@ -2866,17 +2845,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathAcos function.
-         * 
+         *
          */
         inline bool handle_f90_math_acos(const std::string &line,
-                                                          std::map<std::string, double> &double_vars,
-                                                          std::map<std::string, int> &int_vars,
-                                                          int line_num,
-                                                          std::string &result_text,
-                                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                          bool is_imported)
+                                         std::map<std::string, double> &double_vars,
+                                         std::map<std::string, int> &int_vars,
+                                         int line_num,
+                                         std::string &result_text,
+                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                         bool is_imported)
         {
             if (!is_imported)
             {
@@ -2885,8 +2864,7 @@ namespace Math
             }
 
             static const std::regex f90_math_acos_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAcos\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAcos\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_acos_re))
@@ -2912,27 +2890,26 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathAtan function
-         * 
+         *
          */
         inline bool handle_f90_math_atan(const std::string &line,
-                                                          std::map<std::string, double> &double_vars,
-                                                          std::map<std::string, int> &int_vars,
-                                                          int line_num,
-                                                          std::string &result_text,
-                                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                          bool is_imported)
+                                         std::map<std::string, double> &double_vars,
+                                         std::map<std::string, int> &int_vars,
+                                         int line_num,
+                                         std::string &result_text,
+                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                         bool is_imported)
         {
-            if(!is_imported)
+            if (!is_imported)
             {
                 ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "F90MathAtan()");
                 return false;
             }
 
             static const std::regex f90_math_atan_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAtan\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAtan\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_atan_re))
@@ -2958,17 +2935,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90Math3Power function
-         * 
+         *
          */
         inline bool handle_f90_math_3power(const std::string &line,
-                                                              std::map<std::string, double> &double_vars,
-                                                              std::map<std::string, int> &int_vars,
-                                                              int line_num,
-                                                              std::string &result_text,
-                                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                              bool is_imported)
+                                           std::map<std::string, double> &double_vars,
+                                           std::map<std::string, int> &int_vars,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool is_imported)
         {
             if (!is_imported)
             {
@@ -2977,8 +2954,7 @@ namespace Math
             }
 
             static const std::regex f90_math_3power_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90Math3Power\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90Math3Power\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_3power_re))
@@ -3006,17 +2982,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathSqrt function
-         * 
+         *
          */
         inline bool handle_f90_math_sqrt(const std::string &line,
-                                                         std::map<std::string, double> &double_vars,
-                                                         std::map<std::string, int> &int_vars,
-                                                         int line_num,
-                                                         std::string &result_text,
-                                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                         bool is_imported)
+                                         std::map<std::string, double> &double_vars,
+                                         std::map<std::string, int> &int_vars,
+                                         int line_num,
+                                         std::string &result_text,
+                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                         bool is_imported)
         {
             if (!is_imported)
             {
@@ -3025,8 +3001,7 @@ namespace Math
             }
 
             static const std::regex f90_math_sqrt_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSqrt\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathSqrt\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_sqrt_re))
@@ -3052,17 +3027,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathExp function
-         * 
+         *
          */
         inline bool handle_f90_math_exp(const std::string &line,
-                                                         std::map<std::string, double> &double_vars,
-                                                         std::map<std::string, int> &int_vars,
-                                                         int line_num,
-                                                         std::string &result_text,
-                                                         Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                         bool is_imported)
+                                        std::map<std::string, double> &double_vars,
+                                        std::map<std::string, int> &int_vars,
+                                        int line_num,
+                                        std::string &result_text,
+                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                        bool is_imported)
         {
             if (!is_imported)
             {
@@ -3071,8 +3046,7 @@ namespace Math
             }
 
             static const std::regex f90_math_exp_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathExp\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathExp\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_exp_re))
@@ -3098,17 +3072,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathLog function
-         * 
+         *
          */
         inline bool handle_f90_math_log(const std::string &line,
-                                                        std::map<std::string, double> &double_vars,
-                                                        std::map<std::string, int> &int_vars,
-                                                        int line_num,
-                                                        std::string &result_text,
-                                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                        bool is_imported)
+                                        std::map<std::string, double> &double_vars,
+                                        std::map<std::string, int> &int_vars,
+                                        int line_num,
+                                        std::string &result_text,
+                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                        bool is_imported)
         {
             if (!is_imported)
             {
@@ -3117,8 +3091,7 @@ namespace Math
             }
 
             static const std::regex f90_math_log_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLog\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLog\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_log_re))
@@ -3144,17 +3117,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathLog10 function
-         * 
+         *
          */
         inline bool handle_f90_math_log10(const std::string &line,
-                                                            std::map<std::string, double> &double_vars,
-                                                            std::map<std::string, int> &int_vars,
-                                                            int line_num,
-                                                            std::string &result_text,
-                                                            Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                            bool is_imported)
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
         {
             if (!is_imported)
             {
@@ -3163,8 +3136,7 @@ namespace Math
             }
 
             static const std::regex f90_math_log10_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLog10\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathLog10\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_log10_re))
@@ -3190,17 +3162,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathGamma function
-         * 
+         *
          */
         inline bool handle_f90_math_gamma(const std::string &line,
-                                                              std::map<std::string, double> &double_vars,
-                                                              std::map<std::string, int> &int_vars,
-                                                              int line_num,
-                                                              std::string &result_text,
-                                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                              bool is_imported)
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
         {
             if (!is_imported)
             {
@@ -3209,8 +3181,7 @@ namespace Math
             }
 
             static const std::regex f90_math_gamma_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathGamma\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathGamma\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_gamma_re))
@@ -3236,17 +3207,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathAimag function
-         * 
+         *
          */
         inline bool handle_f90_math_aimag(const std::string &line,
-                                                            std::map<std::string, double> &double_vars,
-                                                            std::map<std::string, int> &int_vars,
-                                                            int line_num,
-                                                            std::string &result_text,
-                                                            Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                            bool is_imported)
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
         {
             if (!is_imported)
             {
@@ -3255,8 +3226,7 @@ namespace Math
             }
 
             static const std::regex f90_math_aimag_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAimag\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathAimag\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_aimag_re))
@@ -3282,17 +3252,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathIntegral function
-         * 
+         *
          */
         inline bool handle_f90_math_integral(const std::string &line,
-                                                               std::map<std::string, double> &double_vars,
-                                                               std::map<std::string, int> &int_vars,
-                                                               int line_num,
-                                                               std::string &result_text,
-                                                               Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                               bool is_imported)
+                                             std::map<std::string, double> &double_vars,
+                                             std::map<std::string, int> &int_vars,
+                                             int line_num,
+                                             std::string &result_text,
+                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                             bool is_imported)
         {
             if (!is_imported)
             {
@@ -3301,8 +3271,7 @@ namespace Math
             }
 
             static const std::regex f90_math_integral_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_integral_re))
@@ -3330,17 +3299,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathDoubleIntegral function
-         * 
+         *
          */
         inline bool handle_f90_math_double_integral(const std::string &line,
-                                                                          std::map<std::string, double> &double_vars,
-                                                                          std::map<std::string, int> &int_vars, 
-                                                                          int line_num,
-                                                                          std::string &result_text,
-                                                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                          bool is_imported)
+                                                    std::map<std::string, double> &double_vars,
+                                                    std::map<std::string, int> &int_vars,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
         {
             if (!is_imported)
             {
@@ -3349,8 +3318,7 @@ namespace Math
             }
 
             static const std::regex f90_math_double_integral_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDoubleIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDoubleIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_double_integral_re))
@@ -3380,17 +3348,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathTripleIntegral function
-         * 
+         *
          */
         inline bool handle_f90_math_triple_integral(const std::string &line,
-                                                                        std::map<std::string, double> &double_vars,
-                                                                        std::map<std::string, int> &int_vars,
-                                                                        int line_num,
-                                                                        std::string &result_text,
-                                                                        Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                        bool is_imported)
+                                                    std::map<std::string, double> &double_vars,
+                                                    std::map<std::string, int> &int_vars,
+                                                    int line_num,
+                                                    std::string &result_text,
+                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                    bool is_imported)
         {
             if (!is_imported)
             {
@@ -3399,8 +3367,7 @@ namespace Math
             }
 
             static const std::regex f90_math_triple_integral_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathTripleIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathTripleIntegral\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_triple_integral_re))
@@ -3432,17 +3399,17 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief F90MathSummation function
-         * 
+         *
          */
         inline bool handle_f90_math_summation(const std::string &line,
-                                                                    std::map<std::string, double> &double_vars,
-                                                                    std::map<std::string, int> &int_vars,
-                                                                    int line_num,
-                                                                    std::string &result_text,
-                                                                    Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                    bool is_imported)
+                                              std::map<std::string, double> &double_vars,
+                                              std::map<std::string, int> &int_vars,
+                                              int line_num,
+                                              std::string &result_text,
+                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                              bool is_imported)
         {
             if (!is_imported)
             {
@@ -3451,8 +3418,7 @@ namespace Math
             }
 
             static const std::regex f90_math_summation_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDoubleIntegral\\s*\\(\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDoubleIntegral\\s*\\(\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_summation_re))
@@ -3497,8 +3463,7 @@ namespace Math
             }
 
             static const std::regex f90_math_differentiate_re(
-                "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$"
-            );
+                "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*F90MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$");
             std::smatch match;
 
             if (std::regex_search(line, match, f90_math_differentiate_re))
@@ -6800,9 +6765,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathCorrelationCoefficient function.
-     * 
+     *
      */
     inline bool handle_math_correlation_coefficient(const std::string &line,
                                                     std::map<std::string, double> &double_vars,
@@ -6821,8 +6786,7 @@ namespace Math
 
         static const std::regex correlation_coefficient_re(
             "^Array\\s*<\\s*double\\s*>\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*"
-            "MathCorrelationCoefficient\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$"
-        );
+            "MathCorrelationCoefficient\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^\\)]+)\\s*\\);$");
         std::smatch match;
 
         if (std::regex_search(line, match, correlation_coefficient_re))
@@ -6878,12 +6842,12 @@ namespace Math
      *
      */
     inline bool handle_math_differentiate(const std::string &line,
-                                                           std::map<std::string, double> &double_vars,
-                                                           std::map<std::string, int> &int_vars,
-                                                           int line_num,
-                                                           std::string &result_text,
-                                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                           bool is_imported)
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
     {
         if (!is_imported)
         {
@@ -6892,8 +6856,7 @@ namespace Math
         }
 
         static const std::regex differentiate_re(
-            "^double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);$"
-        );
+            "^double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);$");
         std::smatch match;
 
         if (std::regex_search(line, match, differentiate_re))
@@ -6937,12 +6900,12 @@ namespace Math
     }
 
     inline bool handle_math_double_differentiate(const std::string &line,
-                                                  std::map<std::string, double> &double_vars,
-                                                  std::map<std::string, int> &int_vars,
-                                                  int line_num,
-                                                  std::string &result_text,
-                                                  Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                  bool is_imported)
+                                                 std::map<std::string, double> &double_vars,
+                                                 std::map<std::string, int> &int_vars,
+                                                 int line_num,
+                                                 std::string &result_text,
+                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                                 bool is_imported)
     {
         if (!is_imported)
         {
@@ -6951,8 +6914,7 @@ namespace Math
         }
 
         static const std::regex double_differentiate_re(
-            "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDoubleDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$"
-        );
+            "^\\s*double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDoubleDifferentiate\\s*\\(\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*,\\s*([^,()]+)\\s*\\);\\s*$");
         std::smatch match;
 
         if (std::regex_search(line, match, double_differentiate_re))
@@ -6996,17 +6958,17 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathQuarticEquation function
-     * 
+     *
      */
     inline bool handle_math_quartic_equation(const std::string &line,
-                                                                 std::map<std::string, double> &double_vars,
-                                                                 std::map<std::string, int> &int_vars,
-                                                                 int line_num,
-                                                                 std::string &result_text,
-                                                                 Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                 bool is_imported)
+                                             std::map<std::string, double> &double_vars,
+                                             std::map<std::string, int> &int_vars,
+                                             int line_num,
+                                             std::string &result_text,
+                                             Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                             bool is_imported)
     {
         if (!is_imported)
         {
@@ -7015,8 +6977,7 @@ namespace Math
         }
 
         static const std::regex math_quartic_equation_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathQuarticEquation\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathQuarticEquation\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, math_quartic_equation_re))
@@ -7073,9 +7034,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief NormalDistributionPDF function
-     * 
+     *
      */
     inline bool handle_normal_distribution_pdf(const std::string &line,
                                                std::map<std::string, double> &double_vars,
@@ -7092,8 +7053,7 @@ namespace Math
         }
 
         static const std::regex normal_distribution_pdf_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, normal_distribution_pdf_re))
@@ -7121,9 +7081,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathNormalDistributionCDF function.
-     * 
+     *
      */
     inline bool handle_normal_distribution_cdf(const std::string &line,
                                                std::map<std::string, double> &double_vars,
@@ -7138,10 +7098,9 @@ namespace Math
             ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathNormalDistributionCDF()");
             return false;
         }
-        
+
         static const std::regex normal_distribution_cdf_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, normal_distribution_cdf_re))
@@ -7169,9 +7128,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathPoissonDistributionPMF function
-     * 
+     *
      */
     inline bool handle_math_poisson_distribution_pmf(const std::string &line,
                                                      std::map<std::string, double> &double_vars,
@@ -7188,8 +7147,7 @@ namespace Math
         }
 
         static const std::regex poisson_distribution_pmf_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNormalDistributionPDF\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, poisson_distribution_pmf_re))
@@ -7216,9 +7174,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathGammaDistribution function
-     * 
+     *
      */
     inline bool handle_math_gamma_distribution(const std::string &line,
                                                std::map<std::string, double> &double_vars,
@@ -7235,8 +7193,7 @@ namespace Math
         }
 
         static const std::regex gamma_distribution_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathGammaDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathGammaDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, gamma_distribution_re))
@@ -7264,17 +7221,17 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathBetaDistribution function
-     * 
+     *
      */
     inline bool handle_math_beta_distribution(const std::string &line,
-                                                                     std::map<std::string, double> &double_vars,
-                                                                     std::map<std::string, int> &int_vars,
-                                                                     int line_num,
-                                                                     std::string &result_text,
-                                                                     Glib::RefPtr<Gtk::TextBuffer> buffer,
-                                                                     bool is_imported)
+                                              std::map<std::string, double> &double_vars,
+                                              std::map<std::string, int> &int_vars,
+                                              int line_num,
+                                              std::string &result_text,
+                                              Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                              bool is_imported)
     {
         if (!is_imported)
         {
@@ -7283,8 +7240,7 @@ namespace Math
         }
 
         static const std::regex beta_distirbution_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathGammaDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathGammaDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, beta_distirbution_re))
@@ -7312,9 +7268,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathChiSquaredDistribution function
-     * 
+     *
      */
     inline bool handle_math_chi_squared_distribution(const std::string &line,
                                                      std::map<std::string, double> &double_vars,
@@ -7331,8 +7287,7 @@ namespace Math
         }
 
         static const std::regex chi_squared_distribution_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathChiSquaredDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathChiSquaredDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, chi_squared_distribution_re))
@@ -7359,9 +7314,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathTDistribution function
-     * 
+     *
      */
     inline bool handle_math_t_distribution(const std::string &line,
                                            std::map<std::string, double> &double_vars,
@@ -7378,8 +7333,7 @@ namespace Math
         }
 
         static const std::regex math_t_distribution_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathTDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathTDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, math_t_distribution_re))
@@ -7395,13 +7349,60 @@ namespace Math
             }
 
             double result = __t_distribution(a_val, b_val);
-            
+
             double_vars[var_name] = result;
 
             return true;
         }
 
         MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathTDistribution");
+        return false;
+    }
+
+    /**
+     *
+     * @brief MathFDistribution function
+     *
+     */
+    inline bool handle_math_f_distribution(const std::string &line,
+                                           std::map<std::string, double> &double_vars,
+                                           std::map<std::string, int> &int_vars,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathFDistribution()");
+            return false;
+        }
+
+        static const std::regex math_f_distribution_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathFDistribution\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, math_f_distribution_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            std::string c_str = trim(match[4].str());
+            long long a_val, b_val, c_val;
+
+            if (!math_arg_3(double_vars, int_vars, a_str, b_str, c_str, a_val, b_val, c_val, line_num, result_text, buffer, "MathFDistribution", "'a'", "'b'", "'c'"))
+            {
+                return false;
+            }
+
+            double result = __f_distribution(a_val, b_val, c_val);
+
+            double_vars[var_name] = result;
+
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathFDistribution");
         return false;
     }
 

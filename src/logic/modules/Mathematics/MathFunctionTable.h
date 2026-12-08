@@ -20,5 +20,6 @@
 #include "C/betadistribution.h"
 #include "C/chisquareddistribution.h"
 #include "C/tdistribution.h"
+#include "C/fditribution.h"
 
 #endif // MATHFUNCTIONTABLE_H
