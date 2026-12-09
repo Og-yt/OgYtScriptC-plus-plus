@@ -7482,6 +7482,99 @@ namespace Math
     }
 
     /**
+     * 
+     * @brief MathNewtonMethod function
+     * 
+     */
+    inline bool handle_math_newton_method(const std::string &line,
+                                          std::map<std::string, double> &double_vars,
+                                          std::map<std::string, int> &int_vars,
+                                          int line_num,
+                                          std::string &result_text,
+                                          Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                          bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathNewtonMethod()");
+            return false;
+        }
+
+        static const std::regex newton_method_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathNewtonMethod\\s*\\(\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
+        std::smatch match;
+
+        if (std::regex_search(line, match, newton_method_re))
+        {
+            std::string var_name = match[1].str();
+            std::string initial_str = trim(match[2].str());
+            std::string tolerance_str = trim(match[3].str());
+            
+            double initial_value, tolerance;
+            
+            if (!parse_differentiation_argument(double_vars, int_vars, initial_str, initial_value, line_num, result_text, buffer, "MathNewtonMethod", "'initial'") ||
+                !parse_differentiation_argument(double_vars, int_vars, tolerance_str, tolerance, line_num, result_text, buffer, "MathNewtonMethod", "'tolerance'"))
+            {
+                return false;
+            }
+
+            if (!std::isfinite(initial_value) || !std::isfinite(tolerance) || tolerance <= 0.0)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid arguments for MathNewtonMethod: initial value and tolerance must be finite, and tolerance must be positive");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            const int max_iterations = 100;
+            double x = initial_value;
+            double h = 1e-5;
+            bool converged = false;
+
+            for (int i = 0; i < max_iterations; ++i)
+            {
+                double fx = x * x - 2.0;
+
+                if (std::fabs(fx) < tolerance)
+                {
+                    converged = true;
+                    break;
+                }
+
+                double derivative = (std::pow(x + h, 2) - 2.0 - (std::pow(x - h, 2) - 2.0)) / (2.0 * h);
+
+                if (derivative == 0.0)
+                {
+                    break;
+                }
+
+                double next_x = x - fx / derivative;
+
+                if (std::fabs(next_x - x) < tolerance)
+                {
+                    x = next_x;
+                    converged = true;
+                    break;
+                }
+
+                x = next_x;
+            }
+
+            if (!std::isfinite(x))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "MathNewtonMethod: Non-finite result");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double_vars[var_name] = x;
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathNewtonMethod");
+        return false;
+    }
+
+    /**
      *
      *
      * @bug Mathematics

@@ -21,5 +21,6 @@
 #include "C/chisquareddistribution.h"
 #include "C/tdistribution.h"
 #include "C/fditribution.h"
+#include "C/newtonmethod.h"
 
 #endif // MATHFUNCTIONTABLE_H
