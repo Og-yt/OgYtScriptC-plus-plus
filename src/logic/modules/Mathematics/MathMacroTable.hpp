@@ -58,7 +58,6 @@
 #include "MathMacroTables/fDistribution.hpp"
 #include "MathMacroTables/numericalIntegral.hpp"
 #include "MathMacroTables/numericalDifferentiation.hpp"
-#include "MathMacroTables/newtonMethod.hpp"
 #include "MathMacroTables/dichotomy.hpp"
 #include "MathMacroTables/simpsonsMethod.hpp"
 #include "MathMacroTables/trapezoidFormula.hpp"
