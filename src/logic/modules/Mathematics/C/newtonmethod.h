@@ -8,12 +8,12 @@
 #define NEWTON_TOLERANCE      1e-7
 #define NEWTON_MAX_ITERATIONS 100
 
-typedef struct
+typedef struct _NEWTONRESULT
 {
     double ROOT;
     int ITERATIONS;
     bool CONVERGED;
-} NEWTONRESULT;
+} NEWTONRESULT, *PNEWTONRESULT;
 
 static inline double numerical_derivative(
     double (*f)(double), double x)
@@ -22,7 +22,7 @@ static inline double numerical_derivative(
            / (2.0 * NEWTON_H);
 }
 
-static inline NEWTONRESULT newton_method(
+inline NEWTONRESULT newton_method(
     double (*f)(double), double initial)
 {
     NEWTONRESULT result = {initial, 0, false};
