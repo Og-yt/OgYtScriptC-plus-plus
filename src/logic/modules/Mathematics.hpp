@@ -7652,6 +7652,80 @@ namespace Math
     }
 
     /**
+     * 
+     * @brief MathDichotomy function
+     * 
+     */
+    inline bool handle_math_dichotomy(const std::string &line,
+                                      std::map<std::string, double> &double_vars,
+                                      std::map<std::string, int> &int_vars,
+                                      int line_num,
+                                      std::string &result_text,
+                                      Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                      bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathDichotomy()");
+            return false;
+        }
+
+        static const std::regex math_dichotomy_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDichotomy\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, math_dichotomy_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            std::string tolerance_str = trim(match[4].str());
+            double a_val, b_val, tolerance;
+
+            if (!parse_differentiation_argument(double_vars, int_vars, a_str, a_val, line_num, result_text, buffer, "MathDichotomy", "'a'") ||
+                !parse_differentiation_argument(double_vars, int_vars, b_str, b_val, line_num, result_text, buffer, "MathDichotomy", "'b'") ||
+                !parse_differentiation_argument(double_vars, int_vars, tolerance_str, tolerance, line_num, result_text, buffer, "MathDichotomy", "'tolerance'"))
+            {
+                return false;
+            }
+
+            if (!std::isfinite(a_val) || !std::isfinite(b_val) || !std::isfinite(tolerance))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid arguments for MathDichotomy: a, b, and tolerance must be finite");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            if (tolerance <= 0.0)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid tolerance for MathDichotomy: tolerance must be positive");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            if (a_val == b_val)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid interval for MathDichotomy: a and b must be different");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            const int max_iterations = 100;
+            double a = a_val;
+            double b = b_val;
+            double c = __dichotomy(a, b, max_iterations, tolerance, line_num, result_text, buffer);
+
+            double_vars[var_name] = c;
+
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathDichotomy");
+        return false;
+    }
+
+    /**
      *
      *
      * @bug Mathematics

@@ -22,5 +22,6 @@
 #include "C/tdistribution.h"
 #include "C/fditribution.h"
 #include "C/newtonmethod.h"
+#include "C/dichotomy.h"
 
 #endif // MATHFUNCTIONTABLE_H

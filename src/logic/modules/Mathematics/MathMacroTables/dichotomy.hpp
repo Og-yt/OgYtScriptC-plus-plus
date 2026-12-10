@@ -1,6 +1,7 @@
 #ifndef DICHOTOMY_HPP
 #define DICHOTOMY_HPP
 
+/*
 #include <iomanip>
 #include <cmath>
 #include "../../../ErrorLogic.hpp"
@@ -51,5 +52,5 @@ struct DICHOTOMYRESULT
     RESULT.ROOT = C;\
     RESULT.SUCCESS = true;\
     return RESULT; }()
-
+*/
 #endif // DICHOTOMY_HPP
