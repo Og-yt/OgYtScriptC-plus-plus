@@ -49,6 +49,8 @@ installation at `C:\Program Files\Go`. If Go is installed elsewhere, update `go.
 
 ## Fortran editor support
 
+## NASM editor support
+
 ## OgYtScriptC++ manual
 
 A searchable Japanese language guide is available as a local Flask app. See
