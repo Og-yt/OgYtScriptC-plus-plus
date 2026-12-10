@@ -23,5 +23,6 @@
 #include "C/fditribution.h"
 #include "C/newtonmethod.h"
 #include "C/dichotomy.h"
+#include "C/simpsonsmethod.h"
 
 #endif // MATHFUNCTIONTABLE_H

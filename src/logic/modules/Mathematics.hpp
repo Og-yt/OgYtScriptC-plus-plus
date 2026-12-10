@@ -501,7 +501,7 @@ namespace Math
                 return true;
             }
 
-            inline bool try_arm64_newton_method(long long a, long long b, long long c, long long& result, DWORD &error)
+            inline bool try_arm64_newton_method(long long a, long long b, long long c, long long &result, DWORD &error)
             {
                 static const ARM64MathNewtonMethodModule module;
 
@@ -2339,9 +2339,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathFDistribution function
-         * 
+         *
          */
         inline bool handle_arm64_math_f_distribution(const std::string &line,
                                                      std::map<std::string, double> &double_vars,
@@ -2399,9 +2399,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathNewtonMethod function
-         * 
+         *
          */
         inline bool handle_arm64_math_newton_method(const std::string &line,
                                                     std::map<std::string, double> &double_vars,
@@ -2418,8 +2418,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_newton_method_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNewtonMethod\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathNewtonMethod\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_newton_method_re))
@@ -2461,9 +2460,9 @@ namespace Math
         }
 
         /**
-         * 
+         *
          * @brief ARM64MathDichotomy function
-         * 
+         *
          */
         inline bool handle_arm64_math_dichotomy(const std::string &line,
                                                 std::map<std::string, double> &double_vars,
@@ -2480,8 +2479,7 @@ namespace Math
             }
 
             static const std::regex arm64_math_dichotomy_re(
-                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathDichotomy\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);"
-            );
+                "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*ARM64MathDichotomy\\s*\\(\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\,\\s*([^;]+)\\s*\\);");
             std::smatch match;
 
             if (std::regex_search(line, match, arm64_math_dichotomy_re))
@@ -7636,9 +7634,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathNewtonMethod function
-     * 
+     *
      */
     inline bool handle_math_newton_method(const std::string &line,
                                           std::map<std::string, double> &double_vars,
@@ -7663,9 +7661,9 @@ namespace Math
             std::string var_name = match[1].str();
             std::string initial_str = trim(match[2].str());
             std::string tolerance_str = trim(match[3].str());
-            
+
             double initial_value, tolerance;
-            
+
             if (!parse_differentiation_argument(double_vars, int_vars, initial_str, initial_value, line_num, result_text, buffer, "MathNewtonMethod", "'initial'") ||
                 !parse_differentiation_argument(double_vars, int_vars, tolerance_str, tolerance, line_num, result_text, buffer, "MathNewtonMethod", "'tolerance'"))
             {
@@ -7729,9 +7727,9 @@ namespace Math
     }
 
     /**
-     * 
+     *
      * @brief MathDichotomy function
-     * 
+     *
      */
     inline bool handle_math_dichotomy(const std::string &line,
                                       std::map<std::string, double> &double_vars,
@@ -7748,8 +7746,7 @@ namespace Math
         }
 
         static const std::regex math_dichotomy_re(
-            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDichotomy\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
-        );
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathDichotomy\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);");
         std::smatch match;
 
         if (std::regex_search(line, match, math_dichotomy_re))
@@ -7799,6 +7796,115 @@ namespace Math
         }
 
         MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathDichotomy");
+        return false;
+    }
+
+    /**
+     *
+     * @brief MathSimpsonsMethod function
+     *
+     */
+    inline bool handle_math_simpson_method(const std::string &line,
+                                           std::map<std::string, double> &double_vars,
+                                           std::map<std::string, int> &int_vars,
+                                           int line_num,
+                                           std::string &result_text,
+                                           Glib::RefPtr<Gtk::TextBuffer> buffer,
+                                           bool is_imported)
+    {
+        if (!is_imported)
+        {
+            ImportError::is_math_imported(line_num, result_text, buffer, is_imported, "MathSimpsonMethod()");
+            return false;
+        }
+
+        static const std::regex math_simpson_re(
+            "double\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*MathSimpsonMethod\\s*\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)]+?)\\s*\\);"
+        );
+        std::smatch match;
+
+        if (std::regex_search(line, match, math_simpson_re))
+        {
+            std::string var_name = match[1].str();
+            std::string a_str = trim(match[2].str());
+            std::string b_str = trim(match[3].str());
+            std::string sub_str = trim(match[4].str());
+            std::string tolerance_str = trim(match[5].str());
+            
+            double a_val, b_val, tolerance_val;
+            long long sub_val = 0;
+
+            if (!parse_differentiation_argument(double_vars, int_vars, a_str, a_val, line_num, result_text, buffer, "MathSimpsonMethod", "'a'") ||
+                !parse_differentiation_argument(double_vars, int_vars, b_str, b_val, line_num, result_text, buffer, "MathSimpsonMethod", "'b'") ||
+                !parse_differentiation_argument(double_vars, int_vars, tolerance_str, tolerance_val, line_num, result_text, buffer, "MathSimpsonMethod", "'tolerance'"))
+            {
+                return false;
+            }
+
+            try
+            {
+                if (int_vars.count(sub_str))
+                {
+                    sub_val = int_vars[sub_str];
+                }
+                else if (double_vars.count(sub_str))
+                {
+                    sub_val = static_cast<long long>(double_vars[sub_str]);
+                }
+                else
+                {
+                    std::size_t parsed = 0;
+                    sub_val = std::stoll(sub_str, &parsed);
+                    if (parsed != sub_str.size())
+                    {
+                        result_text += ErrorLogic::build_msg(line_num, "Invalid argument 'sub' for MathSimpsonMethod");
+                        ErrorLogic::highlight_line(buffer, line_num);
+                        return false;
+                    }
+                }
+            }
+            catch (const std::exception &)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid argument 'sub' for MathSimpsonMethod");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            if (!std::isfinite(a_val) || !std::isfinite(b_val) || !std::isfinite(tolerance_val))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid arguments for MathSimpsonMethod: a, b, and tolerance must be finite");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            if (sub_val < 2 || sub_val % 2 != 0)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid subdivision count for MathSimpsonMethod: sub must be even and >= 2");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            if (a_val == b_val)
+            {
+                result_text += ErrorLogic::build_msg(line_num, "Invalid interval for MathSimpsonMethod: a and b must be different");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double result = __simpsons_method(a_val, b_val, sub_val);
+
+            if (!std::isfinite(result))
+            {
+                result_text += ErrorLogic::build_msg(line_num, "MathSimpsonMethod: Non-finite result");
+                ErrorLogic::highlight_line(buffer, line_num);
+                return false;
+            }
+
+            double_vars[var_name] = result;
+            return true;
+        }
+
+        MathError::handle_math_invalid_call(line_num, result_text, buffer, "MathSimpsonMethod");
         return false;
     }
 
