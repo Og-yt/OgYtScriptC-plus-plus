@@ -11,6 +11,7 @@ export PKG_CONFIG_PATH := $(MSYS2_PREFIX)/lib/pkgconfig;$(MSYS2_PREFIX)/share/pk
 ASM_SRCS = src/logic/modules/Mathematics/aarch64.S \
 	   src/logic/modules/Assemblys/Print/AsmPrint-aarch64.S
 ARM64_SVD_DLL = dll/__arm64_svd.dll
+ARM64_DICHOTOMY_DLL = dll/__arm64_dichotomy.dll
 IPV4_IMPORT_LIB = src/logic/modules/WindowsAPIs/NetWorkController/Assembly/core/ipv4.lib
 SWIFT_MATH_DLL = dll/swift_math.dll
 SWIFT_MATH_IMPORT_LIB = dll/swift_math.lib
@@ -100,11 +101,15 @@ endif
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS) $(ARM64_SVD_DLL) Makefile
+$(TARGET): $(OBJS) $(ARM64_SVD_DLL) $(ARM64_DICHOTOMY_DLL) Makefile
 	$(CXX) $(OBJS) -o $(TARGET) $(LIBS)
 
 # ARM64 SVD assembly DLL
 $(ARM64_SVD_DLL): src/logic/modules/Mathematics/Assembly/__arm64_svd.asm | dll
+	$(CXX) -shared -x assembler -Wl,--export-all-symbols -o $@ $<
+
+# ARM64 Dichotomy assembly DLL
+$(ARM64_DICHOTOMY_DLL): src/logic/modules/Mathematics/Assembly/__arm64_dichotomy.asm | dll
 	$(CXX) -shared -x assembler -Wl,--export-all-symbols -o $@ $<
 
 arm64-svd: $(ARM64_SVD_DLL)
@@ -155,6 +160,7 @@ clean:
 		src/logic/modules/WindowsAPIs/ServiceInterfacesController/MyInterface_s.arm64.o \
 		src/logic/modules/Mathematics/x86-64.o src/logic/modules/Mathematics/aarch64.o \
 		dll/__arm64_svd.dll \
+		dll/__arm64_dichotomy.dll \
 		src/logic/modules/Assemblys/Print/AsmPrint.o \
 		src/logic/modules/Assemblys/Print/AsmPrint-aarch64.o \
 		$(TARGET) $(RPC_HEADER) $(RPC_SERVER_STUB)
