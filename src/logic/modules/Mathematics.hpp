@@ -2500,7 +2500,7 @@ namespace Math
                 long long result;
                 DWORD dll_error;
 
-                if (!Module::try_arm64_arm64_math_dichotomy(a_val, b_val, c_val, result, dll_error))
+                if (!Module::try_arm64_math_dichotomy(a_val, b_val, c_val, result, dll_error))
                 {
                     MathError::AssemblyError::handle_math_library_dll_error(line_num, result_text, buffer, dll_error, "dll\\__arm64_dichotomy", "__arm64_dichotomy");
                     return false;
