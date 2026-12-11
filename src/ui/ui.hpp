@@ -160,7 +160,7 @@ private:
         std::string raw_text = text.raw();
 
         // キーワード (Blue: #569cd6)
-        std::regex keyword_re("\\b(int|uint|sint|double|udouble|sdouble|string|Array|float|ufloat|sfloat|long|ulong|slong|long long|ulong long|slong long|short|ushort|sshort|char|noexcept|override|Oclass|public|private|assemble|static|void|NULL|to_String|to_Int|to_double|HKEY_CLASSES_ROOT|HKEY_CURRENT_USER|HKEY_LOCAL_MACHINE|HKEY_USERS|HKEY_CURRENT_CONFIG|DISKPART|CMD|function|const|let|var|SELECT|AS|CURSOR|UNION|TABLE|FILE_GENERIC_READ)\\b");
+        std::regex keyword_re("\\b(int|uint|sint|double|udouble|sdouble|string|Array|float|ufloat|sfloat|long|ulong|slong|long long|ulong long|slong long|short|ushort|sshort|char|noexcept|override|Oclass|sizeof|size_t|public|private|assemble|static|void|NULL|to_String|to_Int|to_double|HKEY_CLASSES_ROOT|HKEY_CURRENT_USER|HKEY_LOCAL_MACHINE|HKEY_USERS|HKEY_CURRENT_CONFIG|DISKPART|CMD|function|const|let|var|SELECT|AS|CURSOR|UNION|TABLE|FILE_GENERIC_READ)\\b");
 
         // スペシャル (Green: #4ec9b0)
         std::regex special_re("\\b(!|sInp|input|HTML|CSS|JavaScript|SQL|BAT|OGPS_1|BigInt|BigBase|Regex|BIN|OCT|HEX|to_BIN|to_OCT|to_HEX|__Base_num_[3-9]__|__Big__Base_num_[3-9]__|__Base_num_[1-5][0-9]__|__Big__Base_num_[1-5][0-9]__|__Base_num_6[0-2]__|__Big_Base_num_6[0-2]__|exception|showHTML|document|MosqSoundStart|MosqSoundStop|DOREMI|AutoScript|misleep|ssleep|msleep|hsleep|Python)\\b");
@@ -210,7 +210,7 @@ private:
         std::regex file_re("\\b(AreFileApisANSI|CompareFileTime|CreateDirectory2W|CreateFileW|DeleteFileW|FileTimeToLocalFileTime|FindChangeNotification|FindFirstFileExW|FindFirstStreamW|FindFirstVolumeW|GetCompressedFileSizeW|GetDiskFreeSpaceExW|GetDiskFreeSpaceW|GetDriveTypeW|GetFileAttributesExW|GetFileAttributesW|GetFileSizeEx|GetFileTime|GetFileType|GetFinalPathNameByHandleW|GetFullPathNameW|Chtimes|CreateTemp|OpenFile|OpenFileAppend|OpenInRoot|ExpandEnv|GetEnv|LookupEnv)\\b");
 
         // x86-64 Assembly
-        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient|ARM64MathQuarticEquation|ARM64MathNormalDistributionPDF|ARM64MathNormalDistributionCDF|ARM64MathPoissonDistributionPMF|ARM64MathGammaDistribution|ARM64MathBetaDistribution|ARM64MathChiSquaredDistribution|ARM64MathTDistribution|ARM64MathFDistribution|ARM64MathNewtonMethod|ARM64MathDichotomy)\\b");
+        std::regex x86_64_asm_code_re("\\b(x86_64MathSin|x86_64WlanGetProfile|ARM64MathIntegralInt|ARM64DoubleMathIntegralIntEx1|ARM64MathDoubleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTripleIntegralIntFast|ARM64MathTetraIntegralIntEx|ARM64TetraMathIntegralIntFast|ARM64MathPentaIntegralIntEx|ARM64MathLinearEquation|ARM64Add|ARM64MathFactorial|ARM64MathMobius|ARM64MathGamma|ARM64MathPhi|ARM64MathExtGCD|MathStdDeviation|ARM64MathMove|ARM64MathQuartile|ARM64MathCovariance|ARM64MathCorrelationCoefficient|ARM64MathQuarticEquation|ARM64MathNormalDistributionPDF|ARM64MathNormalDistributionCDF|ARM64MathPoissonDistributionPMF|ARM64MathGammaDistribution|ARM64MathBetaDistribution|ARM64MathChiSquaredDistribution|ARM64MathTDistribution|ARM64MathFDistribution|ARM64MathNewtonMethod|ARM64MathDichotomy|ARM64MathSimpsonsMethod)\\b");
 
         // fortran 
         std::regex __f90_math_re("\\b(F90MathAdd|F90MathSub|F90MathProduct|F90MathQuotient|F90MathPower|F90MathSin|F90MathCos|F90MathTan|F90MathLinearEquation|F90MathAsin|F90MathAcos|F90MathAtan|F90Math3Power|F90MathSqrt|F90MathExp|F90MathLog|F90MathLog10|F90MathGamma|F90MathAimag|F90MathQuadraticEquation|F90MathCubicEquation|F90MathIntegral|F90MathDoubleIntegral|F90MathSummation|F90MathTripleIntegral|F90MathDifferentiate)\\b");
@@ -1504,6 +1504,13 @@ private:
             else if (line.find("ARM64MathDichotomy") != std::string::npos)
             {
                 if (!Math::Assembly::handle_arm64_math_dichotomy(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
+                {
+                    break;
+                }
+            }
+            else if (line.find("ARM64MathSimpsonsMethod") != std::string::npos)
+            {
+                if (!Math::Assembly::handle_arm64_math_simpsons_method(line, double_vars, vars, lineCount, resultText, buffer, math_imported))
                 {
                     break;
                 }

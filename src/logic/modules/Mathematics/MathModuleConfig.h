@@ -71,5 +71,6 @@ inline HMODULE LoadMathModuleDll(const char *dll_name)
 #include "MathModules/ARM64FDistribution.h"
 #include "MathModules/ARM64MathNewtonMethod.h"
 #include "MathModules/ARM64MathDichotomy.h"
+#include "MathModules/ARM64SimpsonsMethod.h"
 
 #endif // MATHMODULECONFIG_H
